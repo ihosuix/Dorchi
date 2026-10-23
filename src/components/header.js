@@ -1,0 +1,30 @@
+export function header() {
+    return ` 
+    <header>
+        <div class="site-container">
+      <div class="flex flex-row justify-between items-center pt-8">
+
+        <div>
+          <img class="h-14"  src="/public/pic/logo.png" alt="">
+        </div>
+
+        <div>
+          <nav class="flex gap-x-16 items-center">
+            <a href="#" class="font-estedad font-semibold text-xs">صفحه اصلی</a>
+            <a href="#" class="font-estedad font-semibold text-xs">دوره ها</a>
+            <a href="#" class="font-estedad font-semibold text-xs">خدمات</a>
+            <a href="#" class="font-estedad font-semibold text-xs">بلاگ</a>
+            <a href="#" class="font-estedad font-semibold text-xs">درباره‌ما</a>
+          </nav>
+        </div>
+
+        <div class="flex flex-row justify-between items-center gap-x-8">
+          <img class="h-6" src="/public/pic/search-icon.svg" alt="search icon">
+          <button type="button" class="h-14 w-[130px] font-pelak font-semibold text-xs border border-gray-400 rounded-2xl"><a href="#">ورود کاربران</a></button>
+        </div>
+
+     </div>
+     </div>
+    </header>
+    `;
+}

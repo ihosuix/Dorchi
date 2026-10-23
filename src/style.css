@@ -74,4 +74,12 @@
     --color-blue1: #2B56DD;
     --color-blue2: #EFF3FF;
     --color-yellow: #FFD220;
+
 }
+
+.site-container {
+        width: 100%;
+        max-width: 1320px;
+        margin-inline: auto;
+        padding-inline: 16px;
+    }
