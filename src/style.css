@@ -66,6 +66,12 @@
 
 
 @theme {
+    /* fonts */
     --font-estedad: "Estedad", sans-serif;
     --font-pelak: "Pelak", sans-serif;
+
+    /* colors */
+    --color-blue1: #2B56DD;
+    --color-blue2: #EFF3FF;
+    --color-yellow: #FFD220;
 }
