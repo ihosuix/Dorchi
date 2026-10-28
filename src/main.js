@@ -5,3 +5,5 @@ import { eventcard } from './components/eventcard';
 document.querySelector('#eventcard').innerHTML = eventcard();
 import { blogcard } from './components/blogcard';
 document.querySelector('#blogcard').innerHTML = blogcard();
+import { footer } from './components/footer';
+document.querySelector('#footer').innerHTML = footer();
