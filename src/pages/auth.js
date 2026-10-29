@@ -54,9 +54,15 @@ authForm.addEventListener('submit', function (event) {
     //password.value = '';
 
     if (authMode === 'login') {
+        //ذخیره موقت اطلاعات با لوکال استوریج
+        localStorage.setItem('isLoggedIn', 'true');
+
         window.location.href = './dashboard.html';
         console.log(' کاربر قصد ورود دارد');
     } else if (authMode === 'signup') {
+         //ذخیره موقت اطلاعات با لوکال استوریج
+        localStorage.setItem('isLoggedIn', 'true');
+
         window.location.href = './dashboard.html';
         console.log('کاربر قصد ثبت نام دارد');
         
