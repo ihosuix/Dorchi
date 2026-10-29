@@ -54,8 +54,10 @@ authForm.addEventListener('submit', function (event) {
     //password.value = '';
 
     if (authMode === 'login') {
+        window.location.href = './dashboard.html';
         console.log(' کاربر قصد ورود دارد');
     } else if (authMode === 'signup') {
+        window.location.href = './dashboard.html';
         console.log('کاربر قصد ثبت نام دارد');
         
     }

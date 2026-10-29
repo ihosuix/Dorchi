@@ -20,7 +20,7 @@ export function header() {
 
         <div class="flex flex-row justify-between items-center gap-x-8">
           <img class="h-6" src="/public/pic/search-icon.svg" alt="search icon">
-          <button type="button" class="h-14 w-[130px] font-pelak font-semibold text-xs border border-gray-400 rounded-2xl"><a href="#">ورود کاربران</a></button>
+          <button type="button" class="h-14 w-[130px] font-pelak font-semibold text-xs border border-gray-400 rounded-2xl"><a href="../src/pages/auth.html">ورود کاربران</a></button>
         </div>
 
      </div>
