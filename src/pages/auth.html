@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css">
+    <title>ورود و ثبت نام | دورچی</title>
+</head>
+<body>
+
+    <main class="h-screen">
+
+        <div class="flex flex-row justify-center items-center pt-32">
+            <img class="h-10" src="../../public/pic/logo2.png" alt="">
+        </div>
+
+        <section class="relative flex flex-col justify-center mx-auto w-[500px] mt-[72px]">
+
+        <div class="absolute right-0 -top-10 flex flex-row justify-start items-center">
+             <img class="w-5 h-5" src="../../public/pic/arrow-right.svg" alt="">
+             <a class="font-pelak font-medium text-[16px]" href="../../index.html">بازگشت</a>
+        </div>
+
+        <div class="flex flex-col max-w-[500px] w-[500px] h-[510px] py-12 rounded-4xl border border-gray-300">
+
+            <div class="flex flex-row justify-center gap-x-8">
+                <button id="login-tab" class="bg-blue1 font-pelak font-medium text-lg text-white rounded-full px-9 py-4" >ورود</button>
+                <button id="signup-tab" class=" font-pelak font-medium text-lg  rounded-full px-9 py-4">ثبت نام</button>
+            </div>
+
+            <form id="auth-form" action="" class="flex flex-col items-center gap-y-8 mt-16">
+
+                <div class="flex flex-col items-center gap-y-4">
+                    <input id="username" type="text" placeholder="نام کاربری" class="w-[380px] h-16 pr-6 border border-gray-300 rounded-2xl focus:outline-none font-estedad font-medium text-xl placeholder:font-pelak placeholder:font-normal placeholder:text-sm">
+                    <input id="password" type="password" placeholder="رمز عبور" class="w-[380px] h-16 pr-6 border border-gray-300 rounded-2xl focus:outline-none font-estedad font-medium text-xl placeholder:font-pelak placeholder:font-normal placeholder:text-sm">
+                </div>
+
+                <button id="auth-submit" class="w-[380px] h-16 bg-blue1 rounded-2xl font-pelak font-medium text-[16px] text-white">ادامه</button>
+
+                <div>
+                    <a href="#" class="font-estedad font-normal text-sm underline">پشتیبانی</a>
+                </div>
+            </form>
+
+        </div>
+        
+        </section>
+
+    </main>
+    
+    <script type="module" src="./auth.js"></script>
+</body>
+</html>
