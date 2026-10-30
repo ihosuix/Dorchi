@@ -6,41 +6,41 @@ export function dashboardsidebar() {
         </div>
 
         <nav class=" flex flex-col px-6 mt-14 gap-y-1 overflow-y-auto scrollbar-none">
-            <a class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5 bg-blue1" href="#">
+            <a data-page="dashboard" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5 bg-blue1" href="#">
                 <img src="../../public/pic/3dcube.svg" alt="">
                 <span class="font-pelak font-medium text-sm text-white">داشبورد</span>
             </a>
-            <a class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
+            <a data-page="myCourses" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
                 <img src="../../public/pic/signpost.svg" alt="">
                 <span class="font-pelak font-medium text-sm ">دوره های من</span>
             </a>
-            <a class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
+            <a data-page="favorites" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
                 <img src="../../public/pic/signpost.svg" alt="">
                 <span class="font-pelak font-medium text-sm ">علاقه مندی ها</span>
             </a>
-            <a class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
+            <a data-page="notification" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
                 <img src="../../public/pic/signpost.svg" alt="">
                 <span class="font-pelak font-medium text-sm ">اعلان ها</span>
             </a>
-            <a class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
+            <a data-page="accountInfo" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
                 <img src="../../public/pic/signpost.svg" alt="">
                 <span class="font-pelak font-medium text-sm ">اطلاعات حساب</span>
             </a>
             
             <span class="font-pelak font-semibold text-[16px] flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5">برگزار کنندگان</span>
             
-            <a class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
+            <a data-page="createEvent" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
                 <img src="../../public/pic/signpost.svg" alt="">
                 <span class="font-pelak font-medium text-sm ">ایجاد دوره و رویداد</span>
             </a>
-            <a class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
+            <a data-page="manageEvents" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
                 <img src="../../public/pic/signpost.svg" alt="">
                 <span class="font-pelak font-medium text-sm ">مدیریت دوره و رویدادها</span>
             </a>
 
             <span class="font-pelak font-semibold text-[16px] flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5">سایر</span>
 
-            <a class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
+            <a data-page="accountRequest" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
                 <img src="../../public/pic/signpost.svg" alt="">
                 <span class="font-pelak font-medium text-sm ">درخواست تغییر حساب  </span>
             </a>
