@@ -5,7 +5,7 @@ export function dashboardsidebar() {
         <img src="../../public/pic/logo2.png" alt="" class="h-10">
         </div>
 
-        <nav class=" flex flex-col px-6 mt-14 gap-y-1">
+        <nav class=" flex flex-col px-6 mt-14 gap-y-1 overflow-y-auto scrollbar-none">
             <a class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5 bg-blue1" href="#">
                 <img src="../../public/pic/3dcube.svg" alt="">
                 <span class="font-pelak font-medium text-sm text-white">داشبورد</span>
