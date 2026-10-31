@@ -1,11 +1,11 @@
 export function dashboardsidebar() {
     return`
-    <aside class="flex flex-col w-80 h-screen rounded-3xl py-6 bg-blue2 scrollbar-none">
-        <div class="flex justify-center items-center sticky top-0 bg-blue2">
+    <aside class="flex flex-col shrink-0 w-80 h-[calc(100vh-4rem)] min-h-0 rounded-3xl py-6 bg-blue2 scrollbar-none">
+        <div class="flex justify-center items-center bg-blue2">
         <img src="../../public/pic/logo2.png" alt="" class="h-10">
         </div>
 
-        <nav class=" flex flex-col px-6 mt-14 gap-y-1 overflow-y-auto scrollbar-none">
+        <nav class=" flex flex-col flex-1 min-h-0 px-6 mt-8 pb-6 gap-y-1 overflow-y-auto scrollbar-none">
             <a data-page="dashboard" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5 bg-blue1" href="#">
                   <img
                   src="/pic/signpost.svg"
