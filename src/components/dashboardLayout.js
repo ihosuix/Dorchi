@@ -11,7 +11,7 @@ export function dashboardLayout() {
 
         <div class="flex flex-col flex-1 min-w-0">
             ${dashboardheader()}
-            <main id="dashboard-content" class="flex-1">
+            <main id="dashboard-content" class="flex-1 py-8">
 
             </main>
         </div>
