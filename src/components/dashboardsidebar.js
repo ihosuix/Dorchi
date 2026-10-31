@@ -7,50 +7,100 @@ export function dashboardsidebar() {
 
         <nav class=" flex flex-col px-6 mt-14 gap-y-1 overflow-y-auto scrollbar-none">
             <a data-page="dashboard" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5 bg-blue1" href="#">
-                <img src="../../public/pic/3dcube.svg" alt="">
-                <span class="font-pelak font-medium text-sm text-white">داشبورد</span>
+                  <img
+                  src="/pic/signpost.svg"
+                  data-icon-default="../../public/pic/3dcube2.svg"
+                  data-icon-active="../../public/pic/3dcube.svg"
+                  alt=""
+                  >
+                <span class="font-estedad font-medium text-xs text-white">داشبورد</span>
             </a>
             <a data-page="myCourses" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
-                <img src="../../public/pic/signpost.svg" alt="">
-                <span class="font-pelak font-medium text-sm ">دوره های من</span>
+                <img
+                  src="/pic/signpost.svg"
+                  data-icon-default="../../public/pic/signpost.svg"
+                  data-icon-active="../../public/pic/signpost2.svg"
+                  alt=""
+                  >
+                <span class="font-estedad font-medium text-xs ">دوره های من</span>
             </a>
             <a data-page="favorites" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
-                <img src="../../public/pic/signpost.svg" alt="">
-                <span class="font-pelak font-medium text-sm ">علاقه مندی ها</span>
+                <img
+                  src="/pic/signpost.svg"
+                  data-icon-default="../../public/pic/signpost.svg"
+                  data-icon-active="../../public/pic/signpost2.svg"
+                  alt=""
+                  >
+                  <span class="font-estedad  font-medium text-xs ">علاقه مندی ها</span>
             </a>
             <a data-page="notification" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
-                <img src="../../public/pic/signpost.svg" alt="">
-                <span class="font-pelak font-medium text-sm ">اعلان ها</span>
+                <img
+                  src="/pic/signpost.svg"
+                  data-icon-default="../../public/pic/signpost.svg"
+                  data-icon-active="../../public/pic/signpost2.svg"
+                  alt=""
+                  >
+                <span class="font-estedad  font-medium text-xs ">اعلان ها</span>
             </a>
             <a data-page="accountInfo" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
-                <img src="../../public/pic/signpost.svg" alt="">
-                <span class="font-pelak font-medium text-sm ">اطلاعات حساب</span>
+                <img
+                  src="/pic/signpost.svg"
+                  data-icon-default="../../public/pic/signpost.svg"
+                  data-icon-active="../../public/pic/signpost2.svg"
+                  alt=""
+                  >
+                <span class="font-estedad  font-medium text-xs ">اطلاعات حساب</span>
             </a>
             
             <span class="font-pelak font-semibold text-[16px] flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5">برگزار کنندگان</span>
             
             <a data-page="createEvent" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
-                <img src="../../public/pic/signpost.svg" alt="">
-                <span class="font-pelak font-medium text-sm ">ایجاد دوره و رویداد</span>
+                <img
+                  src="/pic/signpost.svg"
+                  data-icon-default="../../public/pic/signpost.svg"
+                  data-icon-active="../../public/pic/signpost2.svg"
+                  alt=""
+                  >
+                <span class="font-estedad  font-medium text-xs ">ایجاد دوره و رویداد</span>
             </a>
             <a data-page="manageEvents" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
-                <img src="../../public/pic/signpost.svg" alt="">
-                <span class="font-pelak font-medium text-sm ">مدیریت دوره و رویدادها</span>
+                <img
+                  src="/pic/signpost.svg"
+                  data-icon-default="../../public/pic/signpost.svg"
+                  data-icon-active="../../public/pic/signpost2.svg"
+                  alt=""
+                  >
+                <span class="font-estedad  font-medium text-xs ">مدیریت دوره و رویدادها</span>
             </a>
 
             <span class="font-pelak font-semibold text-[16px] flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5">سایر</span>
 
             <a data-page="accountRequest" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
-                <img src="../../public/pic/signpost.svg" alt="">
-                <span class="font-pelak font-medium text-sm ">درخواست تغییر حساب  </span>
+                <img
+                  src="/pic/signpost.svg"
+                  data-icon-default="../../public/pic/signpost.svg"
+                  data-icon-active="../../public/pic/signpost2.svg"
+                  alt=""
+                  >
+                <span class="font-estedad  font-medium text-xs ">درخواست تغییر حساب  </span>
             </a>
             <a class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
-                <img src="../../public/pic/signpost.svg" alt="">
-                <span class="font-pelak font-medium text-sm ">بازگشت به سایت</span>
+                <img
+                  src="/pic/signpost.svg"
+                  data-icon-default="../../public/pic/signpost.svg"
+                  data-icon-active="../../public/pic/signpost2.svg"
+                  alt=""
+                  >
+                <span class="font-estedad  font-medium text-xs ">بازگشت به سایت</span>
             </a>
             <a class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
-                <img src="../../public/pic/signpost.svg" alt="">
-                <span class="font-pelak font-medium text-sm ">خروج از حساب</span>
+                <img
+                  src="/pic/signpost.svg"
+                  data-icon-default="../../public/pic/signpost.svg"
+                  data-icon-active="../../public/pic/signpost2.svg"
+                  alt=""
+                  >
+                <span class="font-estedad  font-medium text-xs ">خروج از حساب</span>
             </a>
 
         </nav>

@@ -42,20 +42,32 @@ const content = document.querySelector('#dashboard-content');
 
 content.innerHTML = overviewSection();
 
-document.querySelectorAll('[data-page]').forEach(link => {
+const dashboardLink = document.querySelector('[data-page="dashboard"]');
 
-    link.addEventListener('click', (event) => {
+dashboardLink.classList.add('bg-blue1');
+dashboardLink.querySelector('span').classList.add('text-white');
 
-        event.preventDefault();
+const dashboardIcon = dashboardLink.querySelector('img');
+dashboardIcon.src = dashboardIcon.dataset.iconActive;
+document.querySelectorAll('[data-page]').forEach(link => { link.addEventListener('click', (event) => { event.preventDefault();
+    const page = link.dataset.page;
 
-        const page = link.dataset.page;
+    document.querySelectorAll('[data-page]').forEach(item => {
+        item.classList.remove('bg-blue1');
+        item.querySelector('span').classList.remove('text-white');
 
-        if (pages[page]) {
-
-            content.innerHTML = pages[page]();
-
-        }
-
+        const icon = item.querySelector('img');
+        icon.src = icon.dataset.iconDefault;
     });
 
+    link.classList.add('bg-blue1');
+    link.querySelector('span').classList.add('text-white');
+
+    const activeIcon = link.querySelector('img');
+    activeIcon.src = activeIcon.dataset.iconActive;
+
+    if (pages[page]) {
+        content.innerHTML = pages[page]();
+    }
+});
 });
