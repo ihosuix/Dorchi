@@ -8,8 +8,8 @@ export function header() {
 
     <div>
       <nav class="flex gap-x-16 items-center">
-        <a href="#" class="font-estedad font-semibold text-xs">صفحه اصلی</a>
-        <a href="#" class="font-estedad font-semibold text-xs">دوره ها</a>
+        <a href="../../index.html" class="font-estedad font-semibold text-xs">صفحه اصلی</a>
+        <a href="../src/pages/courses.html" class="font-estedad font-semibold text-xs">دوره ها</a>
         <a href="#" class="font-estedad font-semibold text-xs">خدمات</a>
         <a href="#" class="font-estedad font-semibold text-xs">بلاگ</a>
         <a href="#" class="font-estedad font-semibold text-xs">درباره‌ما</a>
