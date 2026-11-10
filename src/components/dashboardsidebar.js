@@ -93,7 +93,7 @@ export function dashboardsidebar() {
                   >
                 <span class="font-estedad  font-medium text-xs ">بازگشت به سایت</span>
             </a>
-            <a class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
+            <a id="logout-btn" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
                 <img
                   src="/pic/signpost.svg"
                   data-icon-default="../../public/pic/signpost.svg"
