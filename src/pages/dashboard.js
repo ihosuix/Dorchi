@@ -5,7 +5,7 @@ import { myCoursesSection } from "../sections/myCourses.js";
 import { favoritesSection } from "../sections/favorites.js";
 import { notificationSection } from "../sections/notifications.js";
 import { accountInfoSection } from "../sections/accountInfo.js";
-import { createEventSection } from "../sections/createEvent.js";
+import { createEventSection, initCreateEventDatepickers } from "../sections/createEvent.js";
 import { manageEventsSection } from "../sections/manageEvents.js";
 import { accountRequestSection } from "../sections/accountRequest.js";
 
@@ -57,6 +57,10 @@ document.querySelectorAll('[data-page]').forEach(link => {
 
         if (pages[page]) {
             content.innerHTML = pages[page]();
+
+            if (page === 'createEvent') {
+                initCreateEventDatepickers();
+            }
         }
     });
 });
@@ -68,8 +72,8 @@ logoutButton.addEventListener('click', async (event) => {
     event.preventDefault();
 
     if (!confirm('آیا مطمئن هستید که می‌خواهید از حساب خود خارج شوید؟')) {
-    return;
-}
+        return;
+    }
 
     const token = localStorage.getItem('token');
 
@@ -79,7 +83,7 @@ logoutButton.addEventListener('click', async (event) => {
             {
                 method: 'POST',
                 headers: {
-                    'Authorization': `Token ${token}`
+                    'Authorization': 'Token ' + token
                 }
             }
         );

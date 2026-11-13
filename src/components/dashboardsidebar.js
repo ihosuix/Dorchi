@@ -13,7 +13,7 @@ export function dashboardsidebar() {
                   data-icon-active="../../public/pic/3dcube.svg"
                   alt=""
                   >
-                <span class="font-estedad font-medium text-xs text-white">داشبورد</span>
+                <span class="font-estedad font-semibold text-xs text-white">داشبورد</span>
             </a>
             <a data-page="myCourses" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
                 <img
@@ -22,7 +22,7 @@ export function dashboardsidebar() {
                   data-icon-active="../../public/pic/signpost2.svg"
                   alt=""
                   >
-                <span class="font-estedad font-medium text-xs ">دوره های من</span>
+                <span class="font-estedad font-semibold text-xs ">دوره های من</span>
             </a>
             <a data-page="favorites" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
                 <img
@@ -31,7 +31,7 @@ export function dashboardsidebar() {
                   data-icon-active="../../public/pic/signpost2.svg"
                   alt=""
                   >
-                  <span class="font-estedad  font-medium text-xs ">علاقه مندی ها</span>
+                  <span class="font-estedad  font-semibold text-xs ">علاقه مندی ها</span>
             </a>
             <a data-page="notification" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
                 <img
@@ -40,7 +40,7 @@ export function dashboardsidebar() {
                   data-icon-active="../../public/pic/signpost2.svg"
                   alt=""
                   >
-                <span class="font-estedad  font-medium text-xs ">اعلان ها</span>
+                <span class="font-estedad  font-semibold text-xs ">اعلان ها</span>
             </a>
             <a data-page="accountInfo" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
                 <img
@@ -49,10 +49,10 @@ export function dashboardsidebar() {
                   data-icon-active="../../public/pic/signpost2.svg"
                   alt=""
                   >
-                <span class="font-estedad  font-medium text-xs ">اطلاعات حساب</span>
+                <span class="font-estedad  font-semibold text-xs ">اطلاعات حساب</span>
             </a>
             
-            <span class="font-pelak font-semibold text-[16px] flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5">برگزار کنندگان</span>
+            <span class="font-pelak font-bold text-[16px] flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5">برگزار کنندگان</span>
             
             <a data-page="createEvent" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
                 <img
@@ -61,7 +61,7 @@ export function dashboardsidebar() {
                   data-icon-active="../../public/pic/signpost2.svg"
                   alt=""
                   >
-                <span class="font-estedad  font-medium text-xs ">ایجاد دوره و رویداد</span>
+                <span class="font-estedad  font-semibold text-xs ">ایجاد دوره و رویداد</span>
             </a>
             <a data-page="manageEvents" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
                 <img
@@ -70,10 +70,10 @@ export function dashboardsidebar() {
                   data-icon-active="../../public/pic/signpost2.svg"
                   alt=""
                   >
-                <span class="font-estedad  font-medium text-xs ">مدیریت دوره و رویدادها</span>
+                <span class="font-estedad  font-semibold text-xs ">مدیریت دوره و رویدادها</span>
             </a>
 
-            <span class="font-pelak font-semibold text-[16px] flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5">سایر</span>
+            <span class="font-pelak font-bold text-[16px] flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5">سایر</span>
 
             <a data-page="accountRequest" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
                 <img
@@ -82,7 +82,7 @@ export function dashboardsidebar() {
                   data-icon-active="../../public/pic/signpost2.svg"
                   alt=""
                   >
-                <span class="font-estedad  font-medium text-xs ">درخواست تغییر حساب  </span>
+                <span class="font-estedad font-semibold text-xs ">درخواست تغییر حساب  </span>
             </a>
             <a class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
                 <img
@@ -91,7 +91,7 @@ export function dashboardsidebar() {
                   data-icon-active="../../public/pic/signpost2.svg"
                   alt=""
                   >
-                <span class="font-estedad  font-medium text-xs ">بازگشت به سایت</span>
+                <span class="font-estedad font-semibold text-xs">بازگشت به سایت</span>
             </a>
             <a id="logout-btn" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
                 <img
@@ -100,7 +100,7 @@ export function dashboardsidebar() {
                   data-icon-active="../../public/pic/signpost2.svg"
                   alt=""
                   >
-                <span class="font-estedad  font-medium text-xs ">خروج از حساب</span>
+                <span class="font-estedad font-semibold text-xs">خروج از حساب</span>
             </a>
 
         </nav>
