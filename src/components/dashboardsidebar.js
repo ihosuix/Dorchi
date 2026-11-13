@@ -33,7 +33,7 @@ export function dashboardsidebar() {
                   >
                   <span class="font-estedad  font-semibold text-xs ">علاقه مندی ها</span>
             </a>
-            <a data-page="notification" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
+            <a data-page="notifications" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
                 <img
                   src="/pic/signpost.svg"
                   data-icon-default="../../public/pic/signpost.svg"
