@@ -6,25 +6,25 @@ export function adminSidebar() {
         </div>
 
         <nav class=" flex flex-col flex-1 min-h-0 px-6 mt-8 pb-6 gap-y-1 overflow-y-auto scrollbar-none">
-            <a data-page="dashboard" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5 bg-blue1" href="#">
+            <a data-page="overview" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5 bg-blue1" href="#">
                   <img
-                  src="/pic/signpost.svg"
+                  src="/pic/3dcube2.svg"
                   data-icon-default="/pic/3dcube.svg"
                   data-icon-active="/pic/3dcube2.svg"
                   alt=""
                   >
                 <span class="font-estedad font-semibold text-xs text-white">داشبورد</span>
             </a>
-            <a data-page="myCourses" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
+            <a data-page="users" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
                 <img
-                  src="/pic/pic/profile-2user.svg"
+                  src="/pic/profile-2user.svg"
                   data-icon-default="pic/profile-2user.svg"
                   data-icon-active="pic/profile-2user2.svg"
                   alt=""
                   >
                 <span class="font-estedad font-semibold text-xs ">کاربران</span>
             </a>
-            <a data-page="favorites" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
+            <a data-page="organizerRequests" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
                 <img
                   src="/pic/tick-circle.svg"
                   data-icon-default="/pic/tick-circle.svg"
@@ -33,7 +33,7 @@ export function adminSidebar() {
                   >
                   <span class="font-estedad  font-semibold text-xs ">درخواست ها</span>
             </a>
-            <a data-page="notifications" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
+            <a data-page="courses" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
                 <img
                   src="/pic/weight.svg"
                   data-icon-default="/pic/weight.svg"
@@ -42,7 +42,7 @@ export function adminSidebar() {
                   >
                 <span class="font-estedad  font-semibold text-xs ">دوره ها</span>
             </a>
-            <a data-page="accountInfo" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
+            <a data-page="events" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
                 <img
                   src="/pic/coffee.svg"
                   data-icon-default="/pic/coffee.svg"
@@ -52,7 +52,7 @@ export function adminSidebar() {
                 <span class="font-estedad  font-semibold text-xs ">رویدادها</span>
             </a>
             
-            <a data-page="createEvent" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
+            <a data-page="registrations" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
                 <img
                   src="/pic/verify.svg"
                   data-icon-default="/pic/verify.svg"
@@ -61,7 +61,7 @@ export function adminSidebar() {
                   >
                 <span class="font-estedad  font-semibold text-xs ">ثبت نام ها</span>
             </a>
-            <a data-page="manageEvents" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
+            <a data-page="categories" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
                 <img
                   src="/pic/filter.svg"
                   data-icon-default="/pic/filter.svg"
@@ -71,7 +71,7 @@ export function adminSidebar() {
                 <span class="font-estedad  font-semibold text-xs ">دسته بندی ها</span>
             </a>
 
-            <a data-page="accountRequest" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
+            <a data-page="notifications" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
                 <img
                   src="/pic/notification.svg"
                   data-icon-default="/pic/notification.svg"

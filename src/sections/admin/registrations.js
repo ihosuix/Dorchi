@@ -1,0 +1,5 @@
+export function registrationsSection() {
+    return`
+    
+    `;
+}
