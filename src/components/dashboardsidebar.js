@@ -1,7 +1,7 @@
 
 export function dashboardsidebar() {
     return `
-    <aside class="flex flex-col shrink-0 w-80 h-[calc(100vh-4rem)] min-h-0 rounded-3xl py-6 bg-blue2 scrollbar-none">
+    <aside class="flex flex-col shrink-0 w-80 h-screen min-h-0 pb-6 pt-14 bg-blue2 scrollbar-none">
 
         <div class="flex justify-center items-center bg-blue2">
             <img src="../../public/pic/logo2.png" alt="" class="h-10">
