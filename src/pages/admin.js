@@ -31,9 +31,14 @@ import {
     initCategories
 } from "../sections/admin/categories.js";
 
-import { notificationsSection } from "../sections/admin/notifications.js";
+import {
+    adminNotificationsSection,
+    initAdminNotifications
+} from "../sections/admin/notifications.js";
+
 
 const API_URL = "http://127.0.0.1:8000/api/accounts/admin/account-requests/";
+
 
 // Admin pages
 const pages = {
@@ -44,11 +49,13 @@ const pages = {
     events: eventsSection,
     registrations: registrationsSection,
     categories: categoriesSection,
-    notifications: notificationsSection,
+    notifications: adminNotificationsSection,
 };
+
 
 // بررسی دسترسی مدیر
 async function checkAdminAccess() {
+
     const token = localStorage.getItem("adminToken");
 
     if (!token) {
@@ -57,6 +64,7 @@ async function checkAdminAccess() {
     }
 
     try {
+
         const response = await fetch(API_URL, {
             headers: {
                 "Authorization": `Token ${token}`
@@ -64,8 +72,10 @@ async function checkAdminAccess() {
         });
 
         if (response.status === 401 || response.status === 403) {
+
             localStorage.removeItem("adminToken");
             window.location.href = "./admin-login.html";
+
             return false;
         }
 
@@ -77,37 +87,47 @@ async function checkAdminAccess() {
         return true;
 
     } catch (error) {
+
         console.error(error);
         alert("ارتباط با سرور برقرار نشد.");
+
         return false;
     }
 }
 
+
 // ساخت پنل مدیریت
 function initAdminPanel() {
+
     document.querySelector("#admin-root").innerHTML = adminLayout();
 
     const logoutButton = document.querySelector("#admin-logout");
 
     logoutButton.addEventListener("click", async (event) => {
+
         event.preventDefault();
 
         const token = localStorage.getItem("adminToken");
 
         try {
+
             await fetch("http://127.0.0.1:8000/api/accounts/logout/", {
                 method: "POST",
                 headers: {
                     "Authorization": `Token ${token}`
                 }
             });
+
         } catch (error) {
+
             console.error(error);
         }
 
         localStorage.removeItem("adminToken");
         window.location.href = "./admin-login.html";
+
     });
+
 
     const content = document.querySelector("#admin-content");
 
@@ -115,12 +135,18 @@ function initAdminPanel() {
         "#admin-sidebar [data-page]"
     );
 
+
     // تغییر صفحه
     function changePage(page, link) {
+
         if (!pages[page]) return;
 
+
+        // حذف وضعیت فعال از سایدبار
         sidebarLinks.forEach((item) => {
+
             item.classList.remove("bg-blue1");
+
             item.querySelector("span")?.classList.remove("text-white");
 
             const icon = item.querySelector("img");
@@ -128,9 +154,13 @@ function initAdminPanel() {
             if (icon) {
                 icon.src = icon.dataset.iconDefault;
             }
+
         });
 
+
+        // فعال کردن گزینه انتخاب‌شده
         link.classList.add("bg-blue1");
+
         link.querySelector("span")?.classList.add("text-white");
 
         const activeIcon = link.querySelector("img");
@@ -139,7 +169,10 @@ function initAdminPanel() {
             activeIcon.src = activeIcon.dataset.iconActive;
         }
 
+
+        // نمایش محتوای صفحه
         content.innerHTML = pages[page]();
+
 
         // راه‌اندازی بخش‌های تعاملی
         if (page === "organizerRequests") {
@@ -161,15 +194,27 @@ function initAdminPanel() {
         if (page === "categories") {
             initCategories();
         }
+
+        if (page === "notifications") {
+            initAdminNotifications();
+        }
+
     }
+
 
     // مدیریت کلیک منو
     sidebarLinks.forEach((link) => {
+
         link.addEventListener("click", (event) => {
+
             event.preventDefault();
+
             changePage(link.dataset.page, link);
+
         });
+
     });
+
 
     // صفحه پیش‌فرض
     const defaultLink = document.querySelector(
@@ -179,11 +224,15 @@ function initAdminPanel() {
     if (defaultLink) {
         changePage("overview", defaultLink);
     }
+
 }
+
 
 // اجرای بررسی و راه‌اندازی پنل
 checkAdminAccess().then((hasAccess) => {
+
     if (hasAccess) {
         initAdminPanel();
     }
+
 });

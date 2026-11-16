@@ -9,7 +9,12 @@ import {
 import { overviewSection } from "../sections/overview.js";
 import { myCoursesSection } from "../sections/myCourses.js";
 import { favoritesSection } from "../sections/favorites.js";
-import { notificationSection } from "../sections/notifications.js";
+
+import {
+    notificationSection,
+    initNotifications
+} from "../sections/notifications.js";
+
 import { accountInfoSection } from "../sections/accountInfo.js";
 
 import {
@@ -182,6 +187,7 @@ document.addEventListener('click', (event) => {
 
     // نمایش صفحه
     if (pages[page]) {
+
         content.innerHTML = pages[page]();
 
         // مقداردهی اولیه فرم ایجاد دوره و رویداد
@@ -197,6 +203,11 @@ document.addEventListener('click', (event) => {
         // مقداردهی اولیه مدیریت دوره‌ها و رویدادها
         if (page === 'manageEvents') {
             initManageEvents();
+        }
+
+        // دریافت و نمایش اعلان‌های کاربر از بک‌اند
+        if (page === 'notifications') {
+            initNotifications();
         }
     }
 
