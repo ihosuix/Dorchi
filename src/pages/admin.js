@@ -25,7 +25,12 @@ import {
 } from "../sections/admin/events.js";
 
 import { registrationsSection } from "../sections/admin/registrations.js";
-import { categoriesSection } from "../sections/admin/categories.js";
+
+import {
+    categoriesSection,
+    initCategories
+} from "../sections/admin/categories.js";
+
 import { notificationsSection } from "../sections/admin/notifications.js";
 
 const API_URL = "http://127.0.0.1:8000/api/accounts/admin/account-requests/";
@@ -136,6 +141,7 @@ function initAdminPanel() {
 
         content.innerHTML = pages[page]();
 
+        // راه‌اندازی بخش‌های تعاملی
         if (page === "organizerRequests") {
             initOrganizerRequests();
         }
@@ -150,6 +156,10 @@ function initAdminPanel() {
 
         if (page === "events") {
             initEvents();
+        }
+
+        if (page === "categories") {
+            initCategories();
         }
     }
 

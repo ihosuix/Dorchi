@@ -1,16 +1,47 @@
-from rest_framework import generics
+
+from django.db.models import ProtectedError
+
+from rest_framework import generics, status
 from rest_framework.permissions import IsAuthenticated, AllowAny, IsAdminUser
 from rest_framework.exceptions import PermissionDenied
+from rest_framework.response import Response
 
 from .models import Program, Category
 from .serializers import ProgramSerializer, CategorySerializer
-
 
 
 class CategoryListView(generics.ListAPIView):
     queryset = Category.objects.all()
     serializer_class = CategorySerializer
     permission_classes = [AllowAny]
+
+
+# مدیریت دسته‌بندی‌ها توسط مدیر
+class AdminCategoryListCreateView(generics.ListCreateAPIView):
+    queryset = Category.objects.all().order_by('name')
+    serializer_class = CategorySerializer
+    permission_classes = [IsAdminUser]
+
+
+class AdminCategoryDetailView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Category.objects.all()
+    serializer_class = CategorySerializer
+    permission_classes = [IsAdminUser]
+
+    def destroy(self, request, *args, **kwargs):
+        instance = self.get_object()
+
+        try:
+            self.perform_destroy(instance)
+        except ProtectedError:
+            return Response(
+                {
+                    "detail": "این دسته‌بندی در برنامه‌های ثبت‌شده استفاده شده و قابل حذف نیست."
+                },
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class ProgramListView(generics.ListAPIView):
@@ -61,7 +92,7 @@ class AdminProgramDecisionView(generics.UpdateAPIView):
     serializer_class = ProgramSerializer
     permission_classes = [IsAdminUser]
     http_method_names = ['patch']
-    
+
     def perform_update(self, serializer):
         status_value = self.request.data.get('status')
 
@@ -74,4 +105,3 @@ class AdminProgramDecisionView(generics.UpdateAPIView):
 class AdminProgramDeleteView(generics.DestroyAPIView):
     queryset = Program.objects.all()
     permission_classes = [IsAdminUser]
-
