@@ -1,13 +1,24 @@
+
 import { dashboardLayout } from "../components/dashboardLayout.js";
 
-import {accountRequestSection,initAccountRequest} from "../sections/accountRequest.js";
+import {
+    accountRequestSection,
+    initAccountRequest
+} from "../sections/accountRequest.js";
+
 import { overviewSection } from "../sections/overview.js";
 import { myCoursesSection } from "../sections/myCourses.js";
 import { favoritesSection } from "../sections/favorites.js";
 import { notificationSection } from "../sections/notifications.js";
 import { accountInfoSection } from "../sections/accountInfo.js";
-import { createEventSection, initCreateEventDatepickers } from "../sections/createEvent.js";
+
+import {
+    createEventSection,
+    initCreateEventDatepickers
+} from "../sections/createEvent.js";
+
 import { manageEventsSection } from "../sections/manageEvents.js";
+
 
 const pages = {
     dashboard: overviewSection,
@@ -20,12 +31,21 @@ const pages = {
     accountRequest: accountRequestSection,
 };
 
+
 document.querySelector('#dashboard-root').innerHTML = dashboardLayout();
 
 const content = document.querySelector('#dashboard-content');
 
+
+// دریافت اطلاعات کاربر
 async function loadDashboardUser() {
     const token = localStorage.getItem('token');
+
+    if (!token) {
+        localStorage.removeItem('isLoggedIn');
+        window.location.href = './auth.html';
+        return;
+    }
 
     try {
         const response = await fetch(
@@ -36,6 +56,14 @@ async function loadDashboardUser() {
                 }
             }
         );
+
+        if (response.status === 401 || response.status === 403) {
+            localStorage.removeItem('token');
+            localStorage.removeItem('isLoggedIn');
+
+            window.location.href = './auth.html';
+            return;
+        }
 
         if (!response.ok) {
             throw new Error('دریافت اطلاعات کاربر ناموفق بود.');
@@ -52,46 +80,49 @@ async function loadDashboardUser() {
             ? 'برگزارکننده'
             : 'کاربر عادی';
 
-            const organizerLinks = document.querySelectorAll('[data-organizer-only]');
 
-organizerLinks.forEach(link => {
-    if (user.user_type === 'organizer') {
+        const organizerLinks = document.querySelectorAll('[data-organizer-only]');
 
-        link.classList.remove(
-            'bg-gray-100',
-            'border',
-            'border-gray-200',
-            'opacity-60',
-            'cursor-not-allowed',
-            'pointer-events-none'
-        );
+        organizerLinks.forEach(link => {
+            if (user.user_type === 'organizer') {
 
-        link.classList.add('cursor-pointer');
+                link.classList.remove(
+                    'bg-gray-100',
+                    'border',
+                    'border-gray-200',
+                    'opacity-60',
+                    'cursor-not-allowed',
+                    'pointer-events-none'
+                );
 
-        link.removeAttribute('aria-disabled');
-        link.removeAttribute('title');
+                link.classList.add('cursor-pointer');
 
-        const badge = link.children[1];
+                link.removeAttribute('aria-disabled');
+                link.removeAttribute('title');
 
-        if (badge) {
-            badge.remove();
-        }
+                const badge = link.children[1];
 
-        const text = link.querySelector('span');
+                if (badge) {
+                    badge.remove();
+                }
 
-        if (text) {
-            text.classList.remove('text-gray-500');
-        }
+                const text = link.querySelector('span');
 
-    }
-});
+                if (text) {
+                    text.classList.remove('text-gray-500');
+                }
+            }
+        });
 
     } catch (error) {
         console.error(error);
     }
 }
+
 loadDashboardUser();
 
+
+// صفحه پیش‌فرض داشبورد
 content.innerHTML = overviewSection();
 
 const dashboardLink = document.querySelector('[data-page="dashboard"]');
@@ -101,6 +132,7 @@ dashboardLink.querySelector('span').classList.add('text-white');
 
 const dashboardIcon = dashboardLink.querySelector('img');
 dashboardIcon.src = dashboardIcon.dataset.iconActive;
+
 
 // مدیریت صفحات داشبورد
 document.querySelectorAll('[data-page]').forEach(link => {
@@ -124,18 +156,19 @@ document.querySelectorAll('[data-page]').forEach(link => {
         activeIcon.src = activeIcon.dataset.iconActive;
 
         if (pages[page]) {
-    content.innerHTML = pages[page]();
+            content.innerHTML = pages[page]();
 
-    if (page === 'createEvent') {
-        initCreateEventDatepickers();
-    }
+            if (page === 'createEvent') {
+                initCreateEventDatepickers();
+            }
 
-    if (page === 'accountRequest') {
-        initAccountRequest();
-    }
-}
+            if (page === 'accountRequest') {
+                initAccountRequest();
+            }
+        }
     });
 });
+
 
 // خروج از حساب
 const logoutButton = document.getElementById('logout-btn');

@@ -1,4 +1,5 @@
 
+from django.contrib.auth.models import User
 from django.db.models import Case, When, Value, IntegerField
 from django.shortcuts import get_object_or_404
 
@@ -8,7 +9,11 @@ from rest_framework.authtoken.views import ObtainAuthToken
 from rest_framework.views import APIView
 from rest_framework.response import Response
 
-from .serializers import RegisterSerializer, AccountRequestSerializer
+from .serializers import (
+    RegisterSerializer,
+    AccountRequestSerializer,
+    AdminUserSerializer
+)
 from .models import AccountRequest, UserProfile
 
 
@@ -118,3 +123,59 @@ class MyAccountRequestView(APIView):
         serializer = AccountRequestSerializer(account_request)
 
         return Response(serializer.data)
+
+
+# Admin User Management
+
+class AdminUserListView(generics.ListAPIView):
+    queryset = User.objects.filter(
+        is_superuser=False,
+        is_staff=False
+    ).order_by('-date_joined')
+
+    serializer_class = AdminUserSerializer
+    permission_classes = [IsAdminUser]
+
+
+class AdminUserStatusView(APIView):
+    permission_classes = [IsAdminUser]
+
+    def patch(self, request, pk):
+        user = get_object_or_404(
+            User,
+            pk=pk,
+            is_staff=False,
+            is_superuser=False
+        )
+
+        is_active = request.data.get('is_active')
+
+        if not isinstance(is_active, bool):
+            return Response(
+                {'message': 'وضعیت ارسالی نامعتبر است.'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        user.is_active = is_active
+        user.save(update_fields=['is_active'])
+
+        return Response({
+            'message': 'وضعیت حساب با موفقیت تغییر کرد.',
+            'is_active': user.is_active
+        }, status=status.HTTP_200_OK)
+
+
+class AdminUserDeleteView(APIView):
+    permission_classes = [IsAdminUser]
+
+    def delete(self, request, pk):
+        user = get_object_or_404(
+            User,
+            pk=pk,
+            is_staff=False,
+            is_superuser=False
+        )
+
+        user.delete()
+
+        return Response(status=status.HTTP_204_NO_CONTENT)

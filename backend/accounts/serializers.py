@@ -1,3 +1,4 @@
+
 from django.contrib.auth.models import User
 from rest_framework import serializers
 from .models import UserProfile, AccountRequest
@@ -44,3 +45,25 @@ class AccountRequestSerializer(serializers.ModelSerializer):
             user=self.context['request'].user,
             **validated_data
         )
+
+
+class AdminUserSerializer(serializers.ModelSerializer):
+    user_type = serializers.SerializerMethodField()
+
+    class Meta:
+        model = User
+        fields = [
+            'id',
+            'username',
+            'date_joined',
+            'is_active',
+            'user_type',
+        ]
+
+    def get_user_type(self, obj):
+        profile = UserProfile.objects.filter(user=obj).first()
+
+        if profile:
+            return profile.user_type
+
+        return 'normal'

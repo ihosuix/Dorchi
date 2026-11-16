@@ -8,6 +8,9 @@ from .views import (
     AccountRequestDecisionView,
     CurrentUserView,
     MyAccountRequestView,
+    AdminUserListView,
+    AdminUserStatusView,
+    AdminUserDeleteView,
 )
 
 urlpatterns = [
@@ -40,4 +43,22 @@ urlpatterns = [
         AccountRequestDecisionView.as_view(),
         name='admin-account-request-decision'
     ),
+
+    path(
+    'admin/users/',
+    AdminUserListView.as_view(),
+    name='admin-users'
+    ),
+
+    path(
+    'admin/users/<int:pk>/status/',
+    AdminUserStatusView.as_view(),
+    name='admin-user-status'
+    ),
+
+    path(
+    'admin/users/<int:pk>/',
+    AdminUserDeleteView.as_view(),
+    name='admin-user-delete'
+),
 ]

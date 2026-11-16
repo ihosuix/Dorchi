@@ -6,11 +6,12 @@ import { overviewSection } from "../sections/admin/overview.js";
 import {
     usersSection,
     initUsers
-} from "../sections/admin/users.js";
-import {
+} 
+from "../sections/admin/users.js";import {
     organizerRequestsSection,
     initOrganizerRequests
-} from "../sections/admin/organizerRequests.js";
+} 
+from "../sections/admin/organizerRequests.js";
 import { coursesSection } from "../sections/admin/courses.js";
 import { eventsSection } from "../sections/admin/events.js";
 import { registrationsSection } from "../sections/admin/registrations.js";
@@ -128,9 +129,8 @@ logoutButton.addEventListener("click", async (event) => {
         if (page === "organizerRequests") {
             initOrganizerRequests();
         }
-
         if (page === "users") {
-           initUsers();
+        initUsers();
         }
     }
 
