@@ -1,12 +1,15 @@
-from rest_framework import generics
-from rest_framework.permissions import AllowAny, IsAuthenticated
+
+from django.db.models import Case, When, Value, IntegerField
+from django.shortcuts import get_object_or_404
+
+from rest_framework import generics, status
+from rest_framework.permissions import AllowAny, IsAuthenticated, IsAdminUser
 from rest_framework.authtoken.views import ObtainAuthToken
-from rest_framework.authtoken.models import Token
 from rest_framework.views import APIView
 from rest_framework.response import Response
-from rest_framework import status
 
-from .serializers import RegisterSerializer
+from .serializers import RegisterSerializer, AccountRequestSerializer
+from .models import AccountRequest, UserProfile
 
 
 class RegisterView(generics.CreateAPIView):
@@ -27,3 +30,91 @@ class LogoutView(APIView):
             {'message': 'با موفقیت خارج شدید.'},
             status=status.HTTP_200_OK
         )
+
+
+class AccountRequestCreateView(generics.CreateAPIView):
+    serializer_class = AccountRequestSerializer
+    permission_classes = [IsAuthenticated]
+
+
+class AccountRequestListView(generics.ListAPIView):
+    serializer_class = AccountRequestSerializer
+    permission_classes = [IsAdminUser]
+
+    def get_queryset(self):
+        return AccountRequest.objects.annotate(
+            status_order=Case(
+                When(status='pending', then=Value(1)),
+                When(status='approved', then=Value(2)),
+                When(status='rejected', then=Value(3)),
+                output_field=IntegerField()
+            )
+        ).order_by('status_order', '-created_at')
+
+
+class AccountRequestDecisionView(APIView):
+    permission_classes = [IsAdminUser]
+
+    def post(self, request, pk):
+        account_request = get_object_or_404(AccountRequest, pk=pk)
+
+        if account_request.status != 'pending':
+            return Response(
+                {'message': 'این درخواست قبلاً بررسی شده است.'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        decision = request.data.get('decision')
+
+        if decision not in ['approved', 'rejected']:
+            return Response(
+                {'message': 'عملیات نامعتبر است.'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        account_request.status = decision
+        account_request.save()
+
+        if decision == 'approved':
+            profile, created = UserProfile.objects.get_or_create(
+                user=account_request.user
+            )
+            profile.user_type = 'organizer'
+            profile.save()
+
+        return Response({
+            'message': 'وضعیت درخواست با موفقیت تغییر کرد.',
+            'status': account_request.status
+        }, status=status.HTTP_200_OK)
+
+
+class CurrentUserView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        profile, created = UserProfile.objects.get_or_create(
+            user=request.user
+        )
+
+        return Response({
+            'username': request.user.username,
+            'user_type': profile.user_type
+        })
+
+
+class MyAccountRequestView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        account_request = AccountRequest.objects.filter(
+            user=request.user
+        ).order_by('-created_at').first()
+
+        if not account_request:
+            return Response({
+                'status': None
+            })
+
+        serializer = AccountRequestSerializer(account_request)
+
+        return Response(serializer.data)

@@ -31,13 +31,35 @@ class AccountRequest(models.Model):
         ('rejected', 'رد شده'),
     ]
 
+    ACTIVITY_CHOICES = [
+        ('educational', 'آموزشی'),
+        ('technology', 'فناوری'),
+        ('artistic', 'هنری'),
+        ('cultural', 'فرهنگی'),
+        ('other', 'سایر'),
+    ]
+
     user = models.ForeignKey(
         User,
         on_delete=models.CASCADE,
         related_name='account_requests'
     )
 
-    description = models.TextField()
+    full_name = models.CharField(max_length=150)
+    phone = models.CharField(max_length=20)
+
+    activity = models.CharField(
+        max_length=30,
+        choices=ACTIVITY_CHOICES
+    )
+
+    organization_name = models.CharField(
+        max_length=200,
+        blank=True
+    )
+
+    address = models.TextField()
+    description = models.TextField(blank=True)
 
     status = models.CharField(
         max_length=20,

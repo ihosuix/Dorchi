@@ -85,7 +85,7 @@ export function adminSidebar() {
                   src="/pic/logout.svg"
                   alt=""
                   >
-                <span class="font-estedad font-semibold text-xs text-[#C30000]">خروج از حساب</span>
+                <span id="admin-logout" class="font-estedad font-semibold text-xs text-[#C30000]">خروج از حساب</span>
             </a>
 
         </nav>

@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./src/style.css">
+    <title>ورود مدیر | دورچی</title>
+</head>
+<body>
+
+    <main class="h-screen">
+
+        <div class="flex flex-row justify-center items-center pt-24">
+            <img class="h-10" src="./public/pic/logo2.png" alt="">
+        </div>
+
+        <section class="relative flex flex-col justify-center mx-auto w-[500px] mt-20">
+
+            <div class="absolute right-0 -top-10 flex flex-row justify-start items-center">
+                <img class="w-5 h-5" src="./public/pic/arrow-right.svg" alt="">
+                <a class="font-pelak font-medium text-[16px]" href="./index.html">بازگشت</a>
+            </div>
+
+            <div class="flex flex-col max-w-[500px] w-[500px] h-[510px] py-12 rounded-4xl border border-gray-300">
+
+                <div class="flex flex-row justify-center">
+                    <h1 class="font-pelak font-semibold text-xl">ورود مدیر</h1>
+                </div>
+
+                <form id="admin-login-form" class="flex flex-col items-center gap-y-8 mt-16">
+
+                    <div class="flex flex-col items-center gap-y-4">
+                        <input id="username" type="text"
+                            placeholder="نام کاربری"
+                            required
+                            class="w-[380px] h-16 pr-6 border border-gray-300 rounded-2xl focus:outline-none font-estedad font-medium text-xl placeholder:font-pelak placeholder:font-normal placeholder:text-sm">
+
+                        <input id="password" type="password"
+                            placeholder="رمز عبور"
+                            required
+                            class="w-[380px] h-16 pr-6 border border-gray-300 rounded-2xl focus:outline-none font-estedad font-medium text-xl placeholder:font-pelak placeholder:font-normal placeholder:text-sm">
+                    </div>
+
+                    <div id="admin-login-message" class="hidden font-pelak text-sm text-red-500"></div>
+
+                    <button id="admin-login-submit" type="submit"
+                        class="w-[380px] h-16 bg-blue1 rounded-2xl font-pelak font-medium text-[16px] text-white">
+                        ورود به پنل مدیریت
+                    </button>
+
+                </form>
+
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="./src/pages/adminLogin.js"></script>
+</body>
+</html>

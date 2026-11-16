@@ -1,6 +1,6 @@
 from django.contrib.auth.models import User
 from rest_framework import serializers
-from .models import UserProfile
+from .models import UserProfile, AccountRequest
 
 
 class RegisterSerializer(serializers.ModelSerializer):
@@ -19,3 +19,28 @@ class RegisterSerializer(serializers.ModelSerializer):
         UserProfile.objects.create(user=user)
 
         return user
+
+
+class AccountRequestSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = AccountRequest
+        fields = [
+            'id',
+            'full_name',
+            'phone',
+            'activity',
+            'organization_name',
+            'address',
+            'description',
+            'status',
+            'created_at',
+        ]
+
+        read_only_fields = ['id', 'status', 'created_at']
+
+    def create(self, validated_data):
+        return AccountRequest.objects.create(
+            user=self.context['request'].user,
+            **validated_data
+        )

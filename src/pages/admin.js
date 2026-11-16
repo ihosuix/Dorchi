@@ -1,78 +1,160 @@
+
 import { adminLayout } from "../components/admin/adminLayout.js";
 
 // Sections
 import { overviewSection } from "../sections/admin/overview.js";
-import { usersSection } from "../sections/admin/users.js";
-import { organizerRequestsSection } from "../sections/admin/organizerRequests.js";
+import {
+    usersSection,
+    initUsers
+} from "../sections/admin/users.js";
+import {
+    organizerRequestsSection,
+    initOrganizerRequests
+} from "../sections/admin/organizerRequests.js";
 import { coursesSection } from "../sections/admin/courses.js";
 import { eventsSection } from "../sections/admin/events.js";
 import { registrationsSection } from "../sections/admin/registrations.js";
 import { categoriesSection } from "../sections/admin/categories.js";
 import { notificationsSection } from "../sections/admin/notifications.js";
 
+const API_URL = "http://127.0.0.1:8000/api/accounts/admin/account-requests/";
+
 // Admin pages
 const pages = {
-  overview: overviewSection,
-  users: usersSection,
-  organizerRequests: organizerRequestsSection,
-  courses: coursesSection,
-  events: eventsSection,
-  registrations: registrationsSection,
-  categories: categoriesSection,
-  notifications: notificationsSection,
+    overview: overviewSection,
+    users: usersSection,
+    organizerRequests: organizerRequestsSection,
+    courses: coursesSection,
+    events: eventsSection,
+    registrations: registrationsSection,
+    categories: categoriesSection,
+    notifications: notificationsSection,
 };
 
-document.querySelector("#admin-root").innerHTML = adminLayout();
+// بررسی دسترسی مدیر
+async function checkAdminAccess() {
+    const token = localStorage.getItem("adminToken");
 
-const content = document.querySelector("#admin-content");
-const sidebarLinks = document.querySelectorAll(
-  "#admin-sidebar [data-page]"
-);
-
-// تغییر صفحه
-function changePage(page, link) {
-  if (!pages[page]) return;
-
-  // حذف وضعیت فعال از تمام گزینه‌ها
-  sidebarLinks.forEach((item) => {
-    item.classList.remove("bg-blue1");
-    item.querySelector("span")?.classList.remove("text-white");
-
-    const icon = item.querySelector("img");
-
-    if (icon) {
-      icon.src = icon.dataset.iconDefault;
+    if (!token) {
+        window.location.href = "./admin-login.html";
+        return false;
     }
-  });
 
-  // فعال کردن گزینه انتخاب‌شده
-  link.classList.add("bg-blue1");
-  link.querySelector("span")?.classList.add("text-white");
+    try {
+        const response = await fetch(API_URL, {
+            headers: {
+                "Authorization": `Token ${token}`
+            }
+        });
 
-  const activeIcon = link.querySelector("img");
+        if (response.status === 401 || response.status === 403) {
+            localStorage.removeItem("adminToken");
+            window.location.href = "./admin-login.html";
+            return false;
+        }
 
-  if (activeIcon) {
-    activeIcon.src = activeIcon.dataset.iconActive;
-  }
+        if (!response.ok) {
+            alert("بررسی دسترسی مدیر با خطا مواجه شد.");
+            return false;
+        }
 
-  // نمایش سکشن مربوط به صفحه
-  content.innerHTML = pages[page]();
+        return true;
+
+    } catch (error) {
+        console.error(error);
+        alert("ارتباط با سرور برقرار نشد.");
+        return false;
+    }
 }
 
-// مدیریت کلیک منو
-sidebarLinks.forEach((link) => {
-  link.addEventListener("click", (event) => {
+// ساخت پنل مدیریت
+function initAdminPanel() {
+    document.querySelector("#admin-root").innerHTML = adminLayout();
+
+    const logoutButton = document.querySelector("#admin-logout");
+
+logoutButton.addEventListener("click", async (event) => {
     event.preventDefault();
 
-    changePage(link.dataset.page, link);
-  });
+    const token = localStorage.getItem("adminToken");
+
+    try {
+        await fetch("http://127.0.0.1:8000/api/accounts/logout/", {
+            method: "POST",
+            headers: {
+                "Authorization": `Token ${token}`
+            }
+        });
+    } catch (error) {
+        console.error(error);
+    }
+
+    localStorage.removeItem("adminToken");
+    window.location.href = "./admin-login.html";
 });
 
-// صفحه پیش‌فرض
-const defaultLink = document.querySelector(
-  '#admin-sidebar [data-page="overview"]'
-);
+    const content = document.querySelector("#admin-content");
 
-if (defaultLink) {
-  changePage("overview", defaultLink);
+    const sidebarLinks = document.querySelectorAll(
+        "#admin-sidebar [data-page]"
+    );
+
+    // تغییر صفحه
+    function changePage(page, link) {
+        if (!pages[page]) return;
+
+        sidebarLinks.forEach((item) => {
+            item.classList.remove("bg-blue1");
+            item.querySelector("span")?.classList.remove("text-white");
+
+            const icon = item.querySelector("img");
+
+            if (icon) {
+                icon.src = icon.dataset.iconDefault;
+            }
+        });
+
+        link.classList.add("bg-blue1");
+        link.querySelector("span")?.classList.add("text-white");
+
+        const activeIcon = link.querySelector("img");
+
+        if (activeIcon) {
+            activeIcon.src = activeIcon.dataset.iconActive;
+        }
+
+        content.innerHTML = pages[page]();
+
+        if (page === "organizerRequests") {
+            initOrganizerRequests();
+        }
+
+        if (page === "users") {
+           initUsers();
+        }
+    }
+
+    // مدیریت کلیک منو
+    sidebarLinks.forEach((link) => {
+        link.addEventListener("click", (event) => {
+            event.preventDefault();
+            changePage(link.dataset.page, link);
+        });
+    });
+
+    // صفحه پیش‌فرض
+    const defaultLink = document.querySelector(
+        '#admin-sidebar [data-page="overview"]'
+    );
+
+    if (defaultLink) {
+        changePage("overview", defaultLink);
+    }
 }
+
+// اجرای بررسی و راه‌اندازی پنل
+checkAdminAccess().then((hasAccess) => {
+    if (hasAccess) {
+        initAdminPanel();
+    }
+});

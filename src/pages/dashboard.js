@@ -1,5 +1,6 @@
 import { dashboardLayout } from "../components/dashboardLayout.js";
 
+import {accountRequestSection,initAccountRequest} from "../sections/accountRequest.js";
 import { overviewSection } from "../sections/overview.js";
 import { myCoursesSection } from "../sections/myCourses.js";
 import { favoritesSection } from "../sections/favorites.js";
@@ -7,7 +8,6 @@ import { notificationSection } from "../sections/notifications.js";
 import { accountInfoSection } from "../sections/accountInfo.js";
 import { createEventSection, initCreateEventDatepickers } from "../sections/createEvent.js";
 import { manageEventsSection } from "../sections/manageEvents.js";
-import { accountRequestSection } from "../sections/accountRequest.js";
 
 const pages = {
     dashboard: overviewSection,
@@ -23,6 +23,74 @@ const pages = {
 document.querySelector('#dashboard-root').innerHTML = dashboardLayout();
 
 const content = document.querySelector('#dashboard-content');
+
+async function loadDashboardUser() {
+    const token = localStorage.getItem('token');
+
+    try {
+        const response = await fetch(
+            'http://127.0.0.1:8000/api/accounts/me/',
+            {
+                headers: {
+                    'Authorization': `Token ${token}`
+                }
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error('دریافت اطلاعات کاربر ناموفق بود.');
+        }
+
+        const user = await response.json();
+
+        const username = document.querySelector('#dashboard-username');
+        const userType = document.querySelector('#dashboard-user-type');
+
+        username.textContent = user.username;
+
+        userType.textContent = user.user_type === 'organizer'
+            ? 'برگزارکننده'
+            : 'کاربر عادی';
+
+            const organizerLinks = document.querySelectorAll('[data-organizer-only]');
+
+organizerLinks.forEach(link => {
+    if (user.user_type === 'organizer') {
+
+        link.classList.remove(
+            'bg-gray-100',
+            'border',
+            'border-gray-200',
+            'opacity-60',
+            'cursor-not-allowed',
+            'pointer-events-none'
+        );
+
+        link.classList.add('cursor-pointer');
+
+        link.removeAttribute('aria-disabled');
+        link.removeAttribute('title');
+
+        const badge = link.children[1];
+
+        if (badge) {
+            badge.remove();
+        }
+
+        const text = link.querySelector('span');
+
+        if (text) {
+            text.classList.remove('text-gray-500');
+        }
+
+    }
+});
+
+    } catch (error) {
+        console.error(error);
+    }
+}
+loadDashboardUser();
 
 content.innerHTML = overviewSection();
 
@@ -56,12 +124,16 @@ document.querySelectorAll('[data-page]').forEach(link => {
         activeIcon.src = activeIcon.dataset.iconActive;
 
         if (pages[page]) {
-            content.innerHTML = pages[page]();
+    content.innerHTML = pages[page]();
 
-            if (page === 'createEvent') {
-                initCreateEventDatepickers();
-            }
-        }
+    if (page === 'createEvent') {
+        initCreateEventDatepickers();
+    }
+
+    if (page === 'accountRequest') {
+        initAccountRequest();
+    }
+}
     });
 });
 
