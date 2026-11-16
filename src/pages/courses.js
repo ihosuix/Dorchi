@@ -1,7 +1,15 @@
-import '../style.css'
-import { header } from '../components/header'
-document.querySelector('#header').innerHTML = header();
-import { footer } from '../components/footer';
-document.querySelector('#footer').innerHTML = footer();
-import { coursesCard } from '../components/coursesCard';
-document.querySelector('#coursesCard').innerHTML = coursesCard();
+
+import "../style.css";
+
+import { header } from "../components/header.js";
+import { footer } from "../components/footer.js";
+import {
+    coursesCard,
+    initCoursesCard
+} from "../components/coursesCard.js";
+
+document.querySelector("#header").innerHTML = header();
+document.querySelector("#footer").innerHTML = footer();
+document.querySelector("#coursesCard").innerHTML = coursesCard();
+
+initCoursesCard();

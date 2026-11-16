@@ -14,23 +14,55 @@
     <main class="mt-20 site-container">
 
 
-        <div class="flex flex-col gap-y-10">
+        
+<div class="flex flex-col gap-y-10">
 
-            <div class="flex flex-row gap-2 w-full">
-                <div class="flex w-[50%]"><input type="text" placeholder="دوره یا رویداد موردنظر خود را جستجو کنید" class=" w-full border border-gray-300 rounded-2xl px-6 py-5 outline-none font-pelak font-normal text-sm placeholder:text-gray-400"></div>
-                 <div class="flex w-[25%]"><select name="" id="" class="w-full px-6 py-5 font-pelak font-normal text-xs text-gray-300 border border-gray-300 rounded-2xl outline-none">
-                    <option value="">انتخاب دسته بندی</option> 
-                 </select></div>
-                <div class="flex w-[25%]"><button class="w-full bg-yellow rounded-2xl font-pelak font-semibold text-sm">جستجو</button></div>
-            </div>
+    <div class="flex flex-col gap-3 md:flex-row w-full">
 
-            <div id="coursesCard"></div>
-
-            <div class="flex justify-center items-center">
-                <button class="font-pelak font-semibold text-xs border border-gray-400 rounded-2xl px-14 py-5">ادامه</button>
-            </div>
-
+        <div class="flex w-full md:w-[50%]">
+            <input
+                id="program-search"
+                type="text"
+                placeholder="دوره یا رویداد موردنظر خود را جستجو کنید"
+                class="w-full border border-gray-300 rounded-2xl px-6 py-5 outline-none font-pelak font-normal text-sm placeholder:text-gray-400"
+            >
         </div>
+
+        <div class="flex w-full md:w-[25%]">
+            <select
+                id="program-category"
+                class="w-full px-6 py-5 font-pelak font-normal text-xs text-gray-600 border border-gray-300 rounded-2xl outline-none"
+            >
+                <option value="">انتخاب دسته بندی</option>
+            </select>
+        </div>
+
+        <div class="flex w-full md:w-[25%]">
+            <button
+                id="program-search-btn"
+                type="button"
+                class="w-full bg-yellow rounded-2xl font-pelak font-semibold text-sm"
+            >
+                جستجو
+            </button>
+        </div>
+
+    </div>
+
+    <div id="coursesCard"></div>
+
+    <div class="flex justify-center items-center">
+        <button
+            id="program-load-more"
+            type="button"
+            class="font-pelak font-semibold text-xs border border-gray-400 rounded-2xl px-14 py-5"
+        >
+            ادامه
+        </button>
+    </div>
+
+</div>
+
 
 
     </main>
@@ -44,4 +76,4 @@
 
     <script type="module" src="./courses.js"></script>
 </body>
-</html>
+</html> 
