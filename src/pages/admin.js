@@ -3,17 +3,27 @@ import { adminLayout } from "../components/admin/adminLayout.js";
 
 // Sections
 import { overviewSection } from "../sections/admin/overview.js";
+
 import {
     usersSection,
     initUsers
-} 
-from "../sections/admin/users.js";import {
+} from "../sections/admin/users.js";
+
+import {
     organizerRequestsSection,
     initOrganizerRequests
-} 
-from "../sections/admin/organizerRequests.js";
-import { coursesSection } from "../sections/admin/courses.js";
-import { eventsSection } from "../sections/admin/events.js";
+} from "../sections/admin/organizerRequests.js";
+
+import {
+    coursesSection,
+    initCourses
+} from "../sections/admin/courses.js";
+
+import {
+    eventsSection,
+    initEvents
+} from "../sections/admin/events.js";
+
 import { registrationsSection } from "../sections/admin/registrations.js";
 import { categoriesSection } from "../sections/admin/categories.js";
 import { notificationsSection } from "../sections/admin/notifications.js";
@@ -74,25 +84,25 @@ function initAdminPanel() {
 
     const logoutButton = document.querySelector("#admin-logout");
 
-logoutButton.addEventListener("click", async (event) => {
-    event.preventDefault();
+    logoutButton.addEventListener("click", async (event) => {
+        event.preventDefault();
 
-    const token = localStorage.getItem("adminToken");
+        const token = localStorage.getItem("adminToken");
 
-    try {
-        await fetch("http://127.0.0.1:8000/api/accounts/logout/", {
-            method: "POST",
-            headers: {
-                "Authorization": `Token ${token}`
-            }
-        });
-    } catch (error) {
-        console.error(error);
-    }
+        try {
+            await fetch("http://127.0.0.1:8000/api/accounts/logout/", {
+                method: "POST",
+                headers: {
+                    "Authorization": `Token ${token}`
+                }
+            });
+        } catch (error) {
+            console.error(error);
+        }
 
-    localStorage.removeItem("adminToken");
-    window.location.href = "./admin-login.html";
-});
+        localStorage.removeItem("adminToken");
+        window.location.href = "./admin-login.html";
+    });
 
     const content = document.querySelector("#admin-content");
 
@@ -129,8 +139,17 @@ logoutButton.addEventListener("click", async (event) => {
         if (page === "organizerRequests") {
             initOrganizerRequests();
         }
+
         if (page === "users") {
-        initUsers();
+            initUsers();
+        }
+
+        if (page === "courses") {
+            initCourses();
+        }
+
+        if (page === "events") {
+            initEvents();
         }
     }
 

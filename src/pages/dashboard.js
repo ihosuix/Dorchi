@@ -14,10 +14,13 @@ import { accountInfoSection } from "../sections/accountInfo.js";
 
 import {
     createEventSection,
-    initCreateEventDatepickers
+    initCreateEvent
 } from "../sections/createEvent.js";
 
-import { manageEventsSection } from "../sections/manageEvents.js";
+import {
+    manageEventsSection,
+    initManageEvents
+} from "../sections/manageEvents.js";
 
 
 const pages = {
@@ -32,6 +35,7 @@ const pages = {
 };
 
 
+// ساختار داشبورد
 document.querySelector('#dashboard-root').innerHTML = dashboardLayout();
 
 const content = document.querySelector('#dashboard-content');
@@ -74,13 +78,17 @@ async function loadDashboardUser() {
         const username = document.querySelector('#dashboard-username');
         const userType = document.querySelector('#dashboard-user-type');
 
-        username.textContent = user.username;
+        if (username) {
+            username.textContent = user.username;
+        }
 
-        userType.textContent = user.user_type === 'organizer'
-            ? 'برگزارکننده'
-            : 'کاربر عادی';
+        if (userType) {
+            userType.textContent = user.user_type === 'organizer'
+                ? 'برگزارکننده'
+                : 'کاربر عادی';
+        }
 
-
+        // فعال‌سازی دسترسی‌های برگزارکننده
         const organizerLinks = document.querySelectorAll('[data-organizer-only]');
 
         organizerLinks.forEach(link => {
@@ -127,83 +135,110 @@ content.innerHTML = overviewSection();
 
 const dashboardLink = document.querySelector('[data-page="dashboard"]');
 
-dashboardLink.classList.add('bg-blue1');
-dashboardLink.querySelector('span').classList.add('text-white');
+if (dashboardLink) {
+    dashboardLink.classList.add('bg-blue1');
+    dashboardLink.querySelector('span')?.classList.add('text-white');
 
-const dashboardIcon = dashboardLink.querySelector('img');
-dashboardIcon.src = dashboardIcon.dataset.iconActive;
+    const dashboardIcon = dashboardLink.querySelector('img');
+
+    if (dashboardIcon) {
+        dashboardIcon.src = dashboardIcon.dataset.iconActive;
+    }
+}
 
 
-// مدیریت صفحات داشبورد
-document.querySelectorAll('[data-page]').forEach(link => {
-    link.addEventListener('click', (event) => {
-        event.preventDefault();
+// مدیریت صفحات داشبورد با Event Delegation
+document.addEventListener('click', (event) => {
 
-        const page = link.dataset.page;
+    const link = event.target.closest('[data-page]');
 
-        document.querySelectorAll('[data-page]').forEach(item => {
-            item.classList.remove('bg-blue1');
-            item.querySelector('span').classList.remove('text-white');
+    if (!link) return;
 
-            const icon = item.querySelector('img');
+    event.preventDefault();
+
+    const page = link.dataset.page;
+
+    // پاک کردن وضعیت فعال از تمام لینک‌ها
+    document.querySelectorAll('[data-page]').forEach(item => {
+        item.classList.remove('bg-blue1');
+        item.querySelector('span')?.classList.remove('text-white');
+
+        const icon = item.querySelector('img');
+
+        if (icon) {
             icon.src = icon.dataset.iconDefault;
-        });
-
-        link.classList.add('bg-blue1');
-        link.querySelector('span').classList.add('text-white');
-
-        const activeIcon = link.querySelector('img');
-        activeIcon.src = activeIcon.dataset.iconActive;
-
-        if (pages[page]) {
-            content.innerHTML = pages[page]();
-
-            if (page === 'createEvent') {
-                initCreateEventDatepickers();
-            }
-
-            if (page === 'accountRequest') {
-                initAccountRequest();
-            }
         }
     });
+
+    // فعال کردن لینک انتخاب‌شده
+    link.classList.add('bg-blue1');
+    link.querySelector('span')?.classList.add('text-white');
+
+    const activeIcon = link.querySelector('img');
+
+    if (activeIcon) {
+        activeIcon.src = activeIcon.dataset.iconActive;
+    }
+
+    // نمایش صفحه
+    if (pages[page]) {
+        content.innerHTML = pages[page]();
+
+        // مقداردهی اولیه فرم ایجاد دوره و رویداد
+        if (page === 'createEvent') {
+            initCreateEvent();
+        }
+
+        // مقداردهی اولیه فرم درخواست تغییر حساب
+        if (page === 'accountRequest') {
+            initAccountRequest();
+        }
+
+        // مقداردهی اولیه مدیریت دوره‌ها و رویدادها
+        if (page === 'manageEvents') {
+            initManageEvents();
+        }
+    }
+
 });
 
 
 // خروج از حساب
 const logoutButton = document.getElementById('logout-btn');
 
-logoutButton.addEventListener('click', async (event) => {
-    event.preventDefault();
+if (logoutButton) {
+    logoutButton.addEventListener('click', async (event) => {
+        event.preventDefault();
 
-    if (!confirm('آیا مطمئن هستید که می‌خواهید از حساب خود خارج شوید؟')) {
-        return;
-    }
-
-    const token = localStorage.getItem('token');
-
-    try {
-        const response = await fetch(
-            'http://127.0.0.1:8000/api/accounts/logout/',
-            {
-                method: 'POST',
-                headers: {
-                    'Authorization': 'Token ' + token
-                }
-            }
-        );
-
-        if (!response.ok) {
-            throw new Error('Logout failed');
+        if (!confirm('آیا مطمئن هستید که می‌خواهید از حساب خود خارج شوید؟')) {
+            return;
         }
 
-        localStorage.removeItem('token');
-        localStorage.removeItem('isLoggedIn');
+        const token = localStorage.getItem('token');
 
-        window.location.href = './auth.html';
+        try {
+            const response = await fetch(
+                'http://127.0.0.1:8000/api/accounts/logout/',
+                {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': 'Token ' + token
+                    }
+                }
+            );
 
-    } catch (error) {
-        console.error(error);
-        alert('خروج از حساب انجام نشد. دوباره تلاش کنید.');
-    }
-});
+            if (!response.ok) {
+                throw new Error('Logout failed');
+            }
+
+            localStorage.removeItem('token');
+            localStorage.removeItem('isLoggedIn');
+
+            window.location.href = './auth.html';
+
+        } catch (error) {
+            console.error(error);
+            alert('خروج از حساب انجام نشد. دوباره تلاش کنید.');
+        }
+    });
+}

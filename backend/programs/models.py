@@ -1,0 +1,76 @@
+
+from django.db import models
+from django.conf import settings
+
+
+class Category(models.Model):
+    name = models.CharField(max_length=100, unique=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.name
+
+
+class Program(models.Model):
+
+    PROGRAM_TYPES = [
+        ('course', 'دوره'),
+        ('event', 'رویداد'),
+    ]
+
+    METHODS = [
+        ('in_person', 'حضوری'),
+        ('online', 'آنلاین'),
+    ]
+
+    STATUSES = [
+        ('pending', 'در انتظار تأیید'),
+        ('approved', 'تأیید شده'),
+        ('rejected', 'رد شده'),
+    ]
+
+    title = models.CharField(max_length=200)
+    type = models.CharField(max_length=10, choices=PROGRAM_TYPES)
+    category = models.ForeignKey(
+        Category,
+        on_delete=models.PROTECT,
+        related_name='programs'
+    )
+    description = models.TextField()
+
+    start_date = models.DateField()
+    start_time = models.TimeField()
+    end_date = models.DateField(null=True, blank=True)
+
+    method = models.CharField(max_length=20, choices=METHODS)
+    location = models.TextField(blank=True)
+    contact = models.CharField(max_length=255, blank=True)
+
+    capacity = models.PositiveIntegerField()
+    price = models.PositiveIntegerField(default=0)
+
+    registration_start = models.DateField()
+    registration_end = models.DateField()
+
+    image = models.ImageField(
+        upload_to='programs/',
+        null=True,
+        blank=True
+    )
+
+    organizer = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='programs'
+    )
+
+    status = models.CharField(
+        max_length=10,
+        choices=STATUSES,
+        default='pending'
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.title
