@@ -19,7 +19,7 @@ export function adminNotificationsSection() {
                     </h1>
 
                     <p class="font-estedad text-sm text-gray-400">
-                        مدیریت اطلاع‌رسانی‌ها و اعلان‌های سامانه
+                        مدیریت اطلاع‌رسانی‌ها و اعلان‌های سایت
                     </p>
                 </div>
 
