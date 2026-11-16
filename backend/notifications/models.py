@@ -33,6 +33,14 @@ class Notification(models.Model):
         default='general'
     )
 
+    recipient = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name='received_notifications'
+    )
+
     created_by = models.ForeignKey(
         User,
         on_delete=models.SET_NULL,

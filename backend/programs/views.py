@@ -1,5 +1,6 @@
 
 from django.db.models import ProtectedError
+from django.db import transaction
 
 from rest_framework import generics, status
 from rest_framework.permissions import IsAuthenticated, AllowAny, IsAdminUser
@@ -8,6 +9,8 @@ from rest_framework.response import Response
 
 from .models import Program, Category
 from .serializers import ProgramSerializer, CategorySerializer
+
+from notifications.models import Notification
 
 
 class CategoryListView(generics.ListAPIView):
@@ -66,7 +69,15 @@ class ProgramCreateView(generics.CreateAPIView):
                 'فقط برگزارکنندگان تأییدشده می‌توانند برنامه ثبت کنند.'
             )
 
-        serializer.save(organizer=self.request.user)
+        program = serializer.save(organizer=self.request.user)
+
+        Notification.objects.create(
+            title='برنامه شما ثبت شد',
+            message='دوره یا رویداد شما با موفقیت ثبت شد و در انتظار بررسی مدیریت است.',
+            category='program',
+            recipient=program.organizer,
+            created_by=self.request.user
+        )
 
 
 class MyProgramsView(generics.ListAPIView):
@@ -99,9 +110,50 @@ class AdminProgramDecisionView(generics.UpdateAPIView):
         if status_value not in ['approved', 'rejected']:
             raise PermissionDenied('وضعیت ارسالی معتبر نیست.')
 
-        serializer.save(status=status_value)
+        program = self.get_object()
+        previous_status = program.status
+
+        program = serializer.save(status=status_value)
+
+        # جلوگیری از ارسال اعلان تکراری برای وضعیت یکسان
+        if previous_status == status_value:
+            return
+
+        if status_value == 'approved':
+            Notification.objects.create(
+                title='برنامه شما تأیید شد',
+                message=f'برنامه «{program.title}» توسط مدیریت تأیید شد و اکنون در سایت قابل مشاهده است.',
+                category='program',
+                recipient=program.organizer,
+                created_by=self.request.user
+            )
+
+        elif status_value == 'rejected':
+            Notification.objects.create(
+                title='برنامه شما رد شد',
+                message=f'برنامه «{program.title}» توسط مدیریت تأیید نشد. برای اطلاعات بیشتر می‌توانید با مدیریت تماس بگیرید.',
+                category='program',
+                recipient=program.organizer,
+                created_by=self.request.user
+            )
 
 
 class AdminProgramDeleteView(generics.DestroyAPIView):
     queryset = Program.objects.all()
     permission_classes = [IsAdminUser]
+
+    def perform_destroy(self, instance):
+        organizer = instance.organizer
+        program_title = instance.title
+
+        # حذف برنامه و ثبت اعلان در یک تراکنش
+        with transaction.atomic():
+            instance.delete()
+
+            Notification.objects.create(
+                title='دوره یا رویداد شما حذف شد',
+                message=f'برنامه «{program_title}» توسط مدیریت از سایت حذف شد.',
+                category='program',
+                recipient=organizer,
+                created_by=self.request.user
+            )

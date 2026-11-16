@@ -16,6 +16,8 @@ from .serializers import (
 )
 from .models import AccountRequest, UserProfile
 
+from notifications.models import Notification
+
 
 class RegisterView(generics.CreateAPIView):
     serializer_class = RegisterSerializer
@@ -84,8 +86,32 @@ class AccountRequestDecisionView(APIView):
             profile, created = UserProfile.objects.get_or_create(
                 user=account_request.user
             )
+
             profile.user_type = 'organizer'
             profile.save()
+
+            Notification.objects.create(
+                title='درخواست برگزارکنندگی تأیید شد',
+                message=(
+                    'درخواست شما برای تبدیل حساب به حساب برگزارکننده '
+                    'تأیید شده است. اکنون می‌توانید دوره و رویداد ثبت کنید.'
+                ),
+                category='account',
+                recipient=account_request.user,
+                created_by=request.user
+            )
+
+        else:
+            Notification.objects.create(
+                title='درخواست برگزارکنندگی رد شد',
+                message=(
+                    'درخواست شما برای تبدیل حساب به حساب برگزارکننده '
+                    'تأیید نشد. برای اطلاعات بیشتر می‌توانید با مدیریت تماس بگیرید.'
+                ),
+                category='account',
+                recipient=account_request.user,
+                created_by=request.user
+            )
 
         return Response({
             'message': 'وضعیت درخواست با موفقیت تغییر کرد.',

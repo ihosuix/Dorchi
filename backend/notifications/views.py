@@ -1,10 +1,11 @@
 
+from django.db.models import Q
+
 from rest_framework import generics, permissions
-from rest_framework.response import Response
-from rest_framework.views import APIView
 
 from .models import Notification
 from .serializers import NotificationSerializer
+
 
 
 class AdminNotificationListCreateView(generics.ListCreateAPIView):
@@ -12,10 +13,15 @@ class AdminNotificationListCreateView(generics.ListCreateAPIView):
     permission_classes = [permissions.IsAdminUser]
 
     def get_queryset(self):
-        return Notification.objects.all()
+        return Notification.objects.filter(
+            recipient__isnull=True
+        ).order_by('-created_at')
 
     def perform_create(self, serializer):
-        serializer.save(created_by=self.request.user)
+        serializer.save(
+            created_by=self.request.user,
+            recipient=None
+        )
 
 
 class UserNotificationListView(generics.ListAPIView):
@@ -24,10 +30,12 @@ class UserNotificationListView(generics.ListAPIView):
 
     def get_queryset(self):
         user = self.request.user
-        user_type = getattr(user.profile, 'user_type', 'normal')
+        profile = getattr(user, 'profile', None)
+        user_type = profile.user_type if profile else 'normal'
 
         return Notification.objects.filter(
-            audience__in=['all', user_type]
+            Q(recipient=user) |
+            Q(recipient__isnull=True, audience__in=['all', user_type])
         ).order_by('-created_at')
 
 
