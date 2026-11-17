@@ -1,5 +1,5 @@
 
-from django.db.models import ProtectedError
+from django.db.models import ProtectedError, Q
 from django.db import transaction
 from django.utils import timezone
 
@@ -23,7 +23,9 @@ from .serializers import (
     ProgramSerializer,
     CategorySerializer,
     ProgramRegistrationSerializer,
-    ProgramRegistrationCreateSerializer
+    ProgramRegistrationCreateSerializer,
+    AdminProgramRegistrationSerializer,
+    AdminRegistrationProgramSerializer
 )
 
 from notifications.models import Notification
@@ -178,7 +180,6 @@ class ProgramRegistrationCreateView(APIView):
     permission_classes = [IsAuthenticated]
 
     def post(self, request, program_id):
-
         input_serializer = ProgramRegistrationCreateSerializer(
             data=request.data
         )
@@ -188,7 +189,6 @@ class ProgramRegistrationCreateView(APIView):
         today = timezone.localdate()
 
         with transaction.atomic():
-
             try:
                 program = Program.objects.select_for_update().get(
                     pk=program_id
@@ -285,9 +285,7 @@ class ProgramRegistrationCancelView(APIView):
     permission_classes = [IsAuthenticated]
 
     def post(self, request, pk):
-
         with transaction.atomic():
-
             try:
                 registration = ProgramRegistration.objects.select_for_update().select_related(
                     'program'
@@ -315,3 +313,156 @@ class ProgramRegistrationCancelView(APIView):
             {'detail': 'ثبت‌نام شما با موفقیت لغو شد.'},
             status=status.HTTP_200_OK
         )
+
+
+# فهرست ثبت‌نام‌ها برای پنل مدیریت
+class AdminRegistrationListView(generics.ListAPIView):
+    serializer_class = AdminProgramRegistrationSerializer
+    permission_classes = [IsAdminUser]
+
+    def get_queryset(self):
+        queryset = ProgramRegistration.objects.select_related(
+            'user',
+            'program',
+            'program__organizer'
+        ).order_by('-created_at')
+
+        search = self.request.query_params.get(
+            'search', ''
+        ).strip()
+
+        program_type = self.request.query_params.get('type', '')
+        registration_status = self.request.query_params.get('status', '')
+
+        if search:
+            queryset = queryset.filter(
+                Q(full_name__icontains=search) |
+                Q(user__username__icontains=search) |
+                Q(user__first_name__icontains=search) |
+                Q(user__last_name__icontains=search) |
+                Q(program__title__icontains=search) |
+                Q(program__organizer__username__icontains=search)
+            )
+
+        if program_type in ['course', 'event']:
+            queryset = queryset.filter(
+                program__type=program_type
+            )
+
+        if registration_status in ['registered', 'cancelled']:
+            queryset = queryset.filter(
+                status=registration_status
+            )
+
+        return queryset
+
+
+# آمار کلی ثبت‌نام‌ها برای پنل مدیریت
+class AdminRegistrationStatsView(APIView):
+    permission_classes = [IsAdminUser]
+
+    def get(self, request):
+        registrations = ProgramRegistration.objects.all()
+
+        data = {
+            'total': registrations.count(),
+
+            'active': registrations.filter(
+                status='registered'
+            ).count(),
+
+            'cancelled': registrations.filter(
+                status='cancelled'
+            ).count(),
+
+            'courses': registrations.filter(
+                program__type='course'
+            ).count(),
+
+            'events': registrations.filter(
+                program__type='event'
+            ).count(),
+        }
+
+        return Response(data)
+
+
+# فهرست دوره‌ها و رویدادها برای انتخاب در گزارش
+class AdminRegistrationProgramListView(generics.ListAPIView):
+    serializer_class = AdminRegistrationProgramSerializer
+    permission_classes = [IsAdminUser]
+
+    def get_queryset(self):
+        queryset = Program.objects.select_related(
+            'organizer'
+        ).all().order_by('-created_at')
+
+        search = self.request.query_params.get(
+            'search', ''
+        ).strip()
+
+        program_type = self.request.query_params.get('type', '')
+
+        if search:
+            queryset = queryset.filter(
+                Q(title__icontains=search) |
+                Q(organizer__username__icontains=search)
+            )
+
+        if program_type in ['course', 'event']:
+            queryset = queryset.filter(type=program_type)
+
+        return queryset
+
+
+# گزارش اختصاصی یک دوره یا رویداد
+class AdminProgramRegistrationReportView(APIView):
+    permission_classes = [IsAdminUser]
+
+    def get(self, request, program_id):
+        try:
+            program = Program.objects.select_related(
+                'organizer'
+            ).get(pk=program_id)
+        except Program.DoesNotExist:
+            raise NotFound('دوره یا رویداد موردنظر پیدا نشد.')
+
+        registrations = ProgramRegistration.objects.filter(
+            program=program
+        ).select_related(
+            'user',
+            'program',
+            'program__organizer'
+        ).order_by('-created_at')
+
+        active_count = registrations.filter(
+            status='registered'
+        ).count()
+
+        cancelled_count = registrations.filter(
+            status='cancelled'
+        ).count()
+
+        capacity = program.capacity or 0
+
+        remaining_capacity = max(
+            capacity - active_count,
+            0
+        )
+
+        return Response({
+            'program': AdminRegistrationProgramSerializer(program).data,
+
+            'stats': {
+                'capacity': capacity,
+                'total': registrations.count(),
+                'active': active_count,
+                'cancelled': cancelled_count,
+                'remaining': remaining_capacity,
+            },
+
+            'registrations': AdminProgramRegistrationSerializer(
+                registrations,
+                many=True
+            ).data
+        })

@@ -24,7 +24,10 @@ import {
     initEvents
 } from "../sections/admin/events.js";
 
-import { registrationsSection } from "../sections/admin/registrations.js";
+import {
+    registrationsSection,
+    initRegistrationsSection
+} from "../sections/admin/registrations.js";
 
 import {
     categoriesSection,
@@ -189,6 +192,10 @@ function initAdminPanel() {
 
         if (page === "events") {
             initEvents();
+        }
+
+        if (page === "registrations") {
+            initRegistrationsSection();
         }
 
         if (page === "categories") {

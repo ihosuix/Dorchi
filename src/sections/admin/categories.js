@@ -13,149 +13,255 @@ const activityFields = [
 let activeCategoryTab = "programs";
 
 
+function escapeCategoryHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+
 export function categoriesSection() {
     return `
         <section class="flex flex-col gap-y-8">
 
-            <div class="flex flex-row justify-between items-center">
-                <div class="flex flex-col gap-y-2">
-                    <h1 class="font-pelak font-bold text-2xl">مدیریت دسته‌بندی‌ها</h1>
-                    <p class="font-estedad text-sm text-gray-500">
-                        دسته‌بندی برنامه‌ها و حوزه‌های فعالیت برگزارکنندگان را مدیریت کنید.
-                    </p>
-                </div>
-            </div>
+            <!-- Header -->
+            <div class="flex flex-col gap-y-2">
 
-            <div class="grid grid-cols-2 gap-5">
+                <h1 class="font-pelak font-bold text-2xl text-gray-800">
+                    مدیریت دسته‌بندی‌ها
+                </h1>
 
-                <div class="bg-blue2 rounded-2xl p-6 flex flex-col gap-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="font-estedad text-sm text-gray-500">دسته‌بندی برنامه‌ها</span>
-                        <span class="p-3 rounded-xl bg-blue1/10 text-blue1">▦</span>
-                    </div>
-
-                    <strong id="program-category-count" class="font-pelak text-3xl">
-                        0
-                    </strong>
-
-                    <span class="font-estedad text-xs text-gray-400">
-                        مشترک بین دوره‌ها و رویدادها
-                    </span>
-                </div>
-
-                <div class="bg-blue2 rounded-2xl p-6 flex flex-col gap-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="font-estedad text-sm text-gray-500">حوزه‌های فعالیت</span>
-                        <span class="p-3 rounded-xl bg-blue1/10 text-blue1">◈</span>
-                    </div>
-
-                    <strong id="activity-category-count" class="font-pelak text-3xl">
-                        ${activityFields.length}
-                    </strong>
-
-                    <span class="font-estedad text-xs text-gray-400">
-                        قابل انتخاب در فرم درخواست ارتقای حساب
-                    </span>
-                </div>
+                <p class="font-estedad text-sm text-gray-400">
+                    دسته‌بندی برنامه‌ها و حوزه‌های فعالیت برگزارکنندگان را مدیریت کنید.
+                </p>
 
             </div>
 
 
-            <div class="bg-blue2 rounded-2xl p-6 flex flex-col gap-y-6">
+            <!-- Statistics -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
 
-                <div class="flex flex-row justify-between items-center">
+                <div class="bg-white rounded-2xl border border-gray-100 p-6 flex items-center gap-x-4">
 
-                    <div class="flex gap-x-3">
+                    <div class="w-12 h-12 shrink-0 rounded-xl bg-blue1/10 flex items-center justify-center text-blue1 text-xl">
+                        ▦
+                    </div>
 
-                        <button data-category-tab="programs"
-                            class="category-tab px-5 py-3 rounded-xl font-estedad text-sm bg-blue1 text-white">
+                    <div class="flex flex-col gap-y-1">
+
+                        <span class="font-estedad text-sm text-gray-400">
+                            دسته‌بندی برنامه‌ها
+                        </span>
+
+                        <strong id="program-category-count" class="font-pelak text-2xl text-gray-800">
+                            ۰
+                        </strong>
+
+                        <span class="font-estedad text-xs text-gray-400">
+                            مشترک بین دوره‌ها و رویدادها
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="bg-white rounded-2xl border border-gray-100 p-6 flex items-center gap-x-4">
+
+                    <div class="w-12 h-12 shrink-0 rounded-xl bg-orange-50 flex items-center justify-center text-orange-500 text-xl">
+                        ◈
+                    </div>
+
+                    <div class="flex flex-col gap-y-1">
+
+                        <span class="font-estedad text-sm text-gray-400">
+                            حوزه‌های فعالیت
+                        </span>
+
+                        <strong id="activity-category-count" class="font-pelak text-2xl text-gray-800">
+                            ${activityFields.length.toLocaleString("fa-IR")}
+                        </strong>
+
+                        <span class="font-estedad text-xs text-gray-400">
+                            قابل انتخاب در فرم درخواست ارتقای حساب
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Main Content -->
+            <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden">
+
+                <!-- Header -->
+                <div class="p-6 border-b border-gray-100 flex flex-col gap-y-5">
+
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+
+                        <div>
+                            <h2 class="font-pelak font-bold text-lg text-gray-800">
+                                مدیریت موارد
+                            </h2>
+
+                            <p class="font-estedad text-xs text-gray-400 mt-2">
+                                دسته‌بندی‌های برنامه‌ها و حوزه‌های فعالیت را مدیریت کنید.
+                            </p>
+                        </div>
+
+                        <button
+                            id="add-category"
+                            type="button"
+                            class="flex items-center justify-center gap-x-2 bg-blue1 text-white px-5 py-3 rounded-xl font-estedad text-sm hover:opacity-90 transition"
+                        >
+                            <span class="text-lg">+</span>
+                            افزودن مورد جدید
+                        </button>
+
+                    </div>
+
+
+                    <!-- Tabs -->
+                    <div class="flex flex-wrap items-center gap-3">
+
+                        <button
+                            data-category-tab="programs"
+                            type="button"
+                            class="category-tab px-5 py-3 rounded-xl font-estedad text-sm bg-blue1 text-white transition"
+                        >
                             دسته‌بندی برنامه‌ها
                         </button>
 
-                        <button data-category-tab="activities"
-                            class="category-tab px-5 py-3 rounded-xl font-estedad text-sm text-gray-500">
+                        <button
+                            data-category-tab="activities"
+                            type="button"
+                            class="category-tab px-5 py-3 rounded-xl font-estedad text-sm border border-gray-200 text-gray-500 hover:border-blue1 transition"
+                        >
                             حوزه‌های فعالیت
                         </button>
 
                     </div>
 
-                    <button id="add-category"
-                        class="flex items-center gap-x-2 bg-blue1 text-white px-5 py-3 rounded-xl font-estedad text-sm">
-                        <span class="text-lg">+</span>
-                        افزودن مورد جدید
-                    </button>
-
                 </div>
 
 
-                <div class="flex flex-row justify-between items-center">
+                <!-- List Header -->
+                <div class="px-6 py-4 bg-gray-50/70 flex items-center justify-between gap-3">
 
-                    <div>
-                        <h2 id="category-list-title" class="font-pelak font-bold text-lg">
+                    <div class="flex flex-col gap-y-1">
+
+                        <span id="category-list-title" class="font-pelak font-bold text-sm text-gray-800">
                             دسته‌بندی دوره‌ها و رویدادها
-                        </h2>
+                        </span>
 
-                        <p class="font-estedad text-xs text-gray-400 mt-2">
-                            دسته‌بندی‌های مشترک برای تمام برنامه‌ها
-                        </p>
+                        <span class="font-estedad text-xs text-gray-400">
+                            فهرست موارد ثبت‌شده
+                        </span>
+
                     </div>
 
-                    <span id="category-list-count"
-                        class="font-estedad text-xs text-gray-500"></span>
+                    <span
+                        id="category-list-count"
+                        class="font-estedad text-xs text-gray-500 whitespace-nowrap"
+                    ></span>
 
                 </div>
 
 
-                <div id="category-list" class="flex flex-col gap-y-3"></div>
+                <!-- List -->
+                <div id="category-list" class="p-6 flex flex-col gap-y-3">
+
+                    <p class="text-center py-10 text-gray-400 font-estedad text-sm">
+                        در حال دریافت اطلاعات...
+                    </p>
+
+                </div>
 
             </div>
 
 
-            <div id="category-modal"
-                class="hidden fixed inset-0 z-50 bg-black/40 items-center justify-center p-5">
+            <!-- Modal -->
+            <div
+                id="category-modal"
+                class="hidden fixed inset-0 z-50 bg-black/40 items-center justify-center p-4"
+            >
 
-                <div class="bg-white rounded-2xl w-full max-w-lg p-8 flex flex-col gap-y-6">
+                <div class="bg-white rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-xl">
 
-                    <div class="flex justify-between items-center">
+                    <div class="flex justify-between items-center p-6 border-b border-gray-100">
 
-                        <h3 id="category-modal-title" class="font-pelak font-bold text-xl">
-                            افزودن دسته‌بندی
-                        </h3>
+                        <div>
+                            <h3 id="category-modal-title" class="font-pelak font-bold text-xl text-gray-800">
+                                افزودن دسته‌بندی
+                            </h3>
 
-                        <button id="close-category-modal"
-                            class="text-gray-400 text-2xl">×</button>
+                            <p class="font-estedad text-xs text-gray-400 mt-2">
+                                اطلاعات مورد جدید را وارد کنید.
+                            </p>
+                        </div>
+
+                        <button
+                            id="close-category-modal"
+                            type="button"
+                            class="w-9 h-9 rounded-lg bg-gray-50 text-gray-500 text-2xl hover:bg-gray-100 transition"
+                        >
+                            ×
+                        </button>
 
                     </div>
 
 
-                    <div class="flex flex-col gap-y-3">
+                    <div class="p-6 flex flex-col gap-y-5">
 
-                        <label class="font-estedad text-sm">نام مورد</label>
+                        <div class="flex flex-col gap-y-3">
 
-                        <input id="category-name"
-                            type="text"
-                            placeholder="نام را وارد کنید"
-                            class="w-full border border-gray-200 rounded-xl px-4 py-4 outline-none focus:border-blue1 font-estedad text-sm">
+                            <label for="category-name" class="font-estedad text-sm text-gray-700">
+                                نام مورد
+                            </label>
 
-                    </div>
+                            <input
+                                id="category-name"
+                                type="text"
+                                placeholder="نام را وارد کنید"
+                                class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-blue1 font-estedad text-sm transition"
+                            >
+
+                        </div>
 
 
-                    <p id="category-error" class="hidden text-red-600 text-xs font-estedad">
-                        نام را وارد کنید.
-                    </p>
+                        <p
+                            id="category-error"
+                            class="hidden text-red-600 text-xs font-estedad"
+                        >
+                            نام را وارد کنید.
+                        </p>
 
 
-                    <div class="flex gap-x-3">
+                        <div class="flex flex-col sm:flex-row gap-3">
 
-                        <button id="save-category"
-                            class="flex-1 bg-blue1 text-white rounded-xl py-4 font-estedad text-sm">
-                            ذخیره
-                        </button>
+                            <button
+                                id="save-category"
+                                type="button"
+                                class="flex-1 bg-blue1 text-white rounded-xl py-3 font-estedad text-sm hover:opacity-90 transition"
+                            >
+                                ذخیره
+                            </button>
 
-                        <button id="cancel-category"
-                            class="flex-1 bg-gray-100 rounded-xl py-4 font-estedad text-sm">
-                            انصراف
-                        </button>
+                            <button
+                                id="cancel-category"
+                                type="button"
+                                class="flex-1 bg-gray-100 text-gray-600 rounded-xl py-3 font-estedad text-sm hover:bg-gray-200 transition"
+                            >
+                                انصراف
+                            </button>
+
+                        </div>
 
                     </div>
 
@@ -184,6 +290,8 @@ export function initCategories() {
     const saveButton = document.querySelector("#save-category");
 
     const token = localStorage.getItem("adminToken");
+
+    if (!list || !modal || !input || !saveButton) return;
 
 
     // درخواست به API
@@ -249,9 +357,21 @@ export function initCategories() {
         } catch (err) {
 
             list.innerHTML = `
-                <p class="text-center py-10 text-red-500 font-estedad text-sm">
-                    ${escapeCategoryHTML(err.message)}
-                </p>
+                <div class="flex flex-col items-center gap-y-3 py-12">
+
+                    <span class="text-red-500 text-sm font-estedad">
+                        ${escapeCategoryHTML(err.message)}
+                    </span>
+
+                    <button
+                        type="button"
+                        id="retry-category-load"
+                        class="px-4 py-2 rounded-lg bg-blue1/10 text-blue1 font-estedad text-xs"
+                    >
+                        تلاش مجدد
+                    </button>
+
+                </div>
             `;
 
         }
@@ -269,30 +389,30 @@ export function initCategories() {
                 : "حوزه‌های فعالیت برگزارکنندگان";
 
         document.querySelector("#category-list-count").textContent =
-            `${items.length} مورد ثبت شده`;
+            `${items.length.toLocaleString("fa-IR")} مورد`;
 
         document.querySelector("#program-category-count").textContent =
-            programCategories.length;
+            programCategories.length.toLocaleString("fa-IR");
 
         document.querySelector("#activity-category-count").textContent =
-            activityFields.length;
+            activityFields.length.toLocaleString("fa-IR");
 
 
         list.innerHTML = items.length
 
             ? items.map(item => `
 
-                <div class="flex items-center justify-between border border-gray-100 rounded-xl p-5 bg-white">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-gray-100 rounded-xl p-5 bg-white hover:bg-gray-50/50 transition">
 
-                    <div class="flex items-center gap-x-4">
+                    <div class="flex items-center gap-x-4 min-w-0">
 
-                        <span class="w-10 h-10 flex items-center justify-center bg-blue1/10 text-blue1 rounded-xl">
+                        <span class="w-11 h-11 shrink-0 flex items-center justify-center bg-blue1/10 text-blue1 rounded-xl text-lg">
                             ◈
                         </span>
 
-                        <div class="flex flex-col gap-y-1">
+                        <div class="flex flex-col gap-y-1 min-w-0">
 
-                            <span class="font-estedad font-semibold text-sm">
+                            <span class="font-pelak font-bold text-sm text-gray-800">
                                 ${escapeCategoryHTML(item.name)}
                             </span>
 
@@ -309,13 +429,19 @@ export function initCategories() {
 
                     <div class="flex items-center gap-x-2">
 
-                        <button data-edit="${item.id}"
-                            class="px-4 py-2 rounded-lg bg-blue1/10 text-blue1 font-estedad text-xs">
+                        <button
+                            type="button"
+                            data-edit="${item.id}"
+                            class="px-4 py-2 rounded-lg bg-blue1/10 text-blue1 font-estedad text-xs hover:bg-blue1/15 transition"
+                        >
                             ویرایش
                         </button>
 
-                        <button data-delete="${item.id}"
-                            class="px-4 py-2 rounded-lg bg-red-50 text-red-600 font-estedad text-xs">
+                        <button
+                            type="button"
+                            data-delete="${item.id}"
+                            class="px-4 py-2 rounded-lg bg-red-50 text-red-600 font-estedad text-xs hover:bg-red-100 transition"
+                        >
                             حذف
                         </button>
 
@@ -326,9 +452,21 @@ export function initCategories() {
             `).join("")
 
             : `
-                <p class="text-center py-10 text-gray-400 font-estedad text-sm">
-                    هنوز موردی ثبت نشده است.
-                </p>
+                <div class="flex flex-col items-center gap-y-3 py-14">
+
+                    <div class="w-14 h-14 rounded-2xl bg-gray-50 flex items-center justify-center text-gray-300 text-2xl">
+                        ◈
+                    </div>
+
+                    <h3 class="font-pelak font-bold text-sm text-gray-700">
+                        هنوز موردی ثبت نشده است
+                    </h3>
+
+                    <p class="font-estedad text-xs text-gray-400">
+                        برای شروع، یک مورد جدید اضافه کنید.
+                    </p>
+
+                </div>
             `;
     }
 
@@ -360,6 +498,9 @@ export function initCategories() {
         modal.classList.remove("flex");
 
         editingId = null;
+        input.value = "";
+
+        error.classList.add("hidden");
     }
 
 
@@ -508,13 +649,13 @@ export function initCategories() {
 
             document.querySelectorAll("[data-category-tab]").forEach(tab => {
 
-                tab.classList.remove("bg-blue1", "text-white");
-                tab.classList.add("text-gray-500");
+                const active = tab.dataset.categoryTab === activeCategoryTab;
+
+                tab.className = active
+                    ? "category-tab px-5 py-3 rounded-xl font-estedad text-sm bg-blue1 text-white transition"
+                    : "category-tab px-5 py-3 rounded-xl font-estedad text-sm border border-gray-200 text-gray-500 hover:border-blue1 transition";
 
             });
-
-            button.classList.add("bg-blue1", "text-white");
-            button.classList.remove("text-gray-500");
 
             renderList();
 
@@ -539,11 +680,33 @@ export function initCategories() {
     saveButton.addEventListener("click", saveCategory);
 
 
-    // ویرایش و حذف
+    // ثبت با Enter
+    input.addEventListener("keydown", event => {
+        if (event.key === "Enter") {
+            saveCategory();
+        }
+    });
+
+
+    // بستن مودال با کلیک روی فضای بیرونی
+    modal.addEventListener("click", event => {
+        if (event.target === modal) {
+            closeModal();
+        }
+    });
+
+
+    // ویرایش، حذف و تلاش مجدد
     list.addEventListener("click", event => {
 
         const editButton = event.target.closest("[data-edit]");
         const deleteButton = event.target.closest("[data-delete]");
+        const retryButton = event.target.closest("#retry-category-load");
+
+        if (retryButton) {
+            loadProgramCategories();
+            return;
+        }
 
         if (editButton) {
 
@@ -578,21 +741,5 @@ export function initCategories() {
 
     renderList();
     loadProgramCategories();
-
-}
-
-
-// جلوگیری از تزریق HTML
-function escapeCategoryHTML(value) {
-
-    return String(value).replace(/[&<>"']/g, char => ({
-
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-
-    })[char]);
 
 }

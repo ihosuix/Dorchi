@@ -3,19 +3,28 @@ const API_URL = "http://127.0.0.1:8000/api/programs/admin/programs/";
 
 export function eventsSection() {
     return `
-        <section class="flex flex-col gap-6">
+        <section class="flex flex-col gap-y-8">
 
+            <!-- Header -->
             <div class="flex flex-col gap-y-2">
-                <h2 class="font-pelak text-base font-semibold">مدیریت رویدادها</h2>
-                <p class="font-pelak font-medium text-sm text-gray-500">
-                    مشاهده و بررسی رویدادهای ثبت‌شده
+                <h2 class="font-pelak text-2xl font-bold text-gray-800">
+                    مدیریت رویدادها
+                </h2>
+
+                <p class="font-estedad text-sm text-gray-400">
+                    مشاهده، بررسی و مدیریت رویدادهای ثبت‌شده در دورچی
                 </p>
             </div>
 
-            <div id="events-content" class="flex flex-col gap-4">
-                <div class="rounded-xl border border-gray-200 bg-white p-8 text-center font-pelak text-sm text-gray-500">
-                    در حال دریافت رویدادها...
+            <!-- Content -->
+            <div id="events-content" class="flex flex-col gap-5">
+
+                <div class="rounded-2xl border border-gray-100 bg-white p-10 text-center">
+                    <p class="font-estedad text-sm text-gray-400">
+                        در حال دریافت رویدادها...
+                    </p>
                 </div>
+
             </div>
 
         </section>
@@ -31,9 +40,11 @@ export async function initEvents() {
 
     if (!token) {
         container.innerHTML = `
-            <p class="rounded-xl border border-gray-200 bg-white p-6 text-center font-pelak text-sm text-red-500">
-                دسترسی مدیر پیدا نشد.
-            </p>
+            <div class="rounded-2xl border border-gray-100 bg-white p-8 text-center">
+                <p class="font-estedad text-sm text-red-500">
+                    دسترسی مدیر پیدا نشد.
+                </p>
+            </div>
         `;
         return;
     }
@@ -51,7 +62,7 @@ export async function initEvents() {
     const statusInfo = {
         pending: {
             title: "در انتظار تأیید",
-            style: "bg-yellow-50 text-yellow-700"
+            style: "bg-amber-50 text-amber-700"
         },
         approved: {
             title: "تأیید شده",
@@ -59,21 +70,38 @@ export async function initEvents() {
         },
         rejected: {
             title: "رد شده",
-            style: "bg-red-50 text-red-700"
+            style: "bg-red-50 text-red-600"
         }
     };
 
     function formatDate(value) {
         if (!value) return "—";
 
-        return new Date(value).toLocaleDateString("fa-IR");
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) return "—";
+
+        return date.toLocaleDateString("fa-IR");
     }
 
     function renderEvents(events) {
         if (!events.length) {
             container.innerHTML = `
-                <div class="rounded-xl border border-gray-200 bg-white p-8 text-center font-pelak text-sm text-gray-500">
-                    هنوز رویدادی ثبت نشده است.
+                <div class="rounded-2xl border border-gray-100 bg-white px-6 py-14 text-center">
+                    <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue1/5 text-blue1">
+                        <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                            <rect x="3" y="4" width="18" height="17" rx="2"/>
+                            <path d="M16 2v4M8 2v4M3 10h18"/>
+                        </svg>
+                    </div>
+
+                    <h3 class="font-pelak text-sm font-semibold text-gray-700">
+                        رویدادی وجود ندارد
+                    </h3>
+
+                    <p class="mt-2 font-estedad text-xs text-gray-400">
+                        هنوز هیچ رویدادی برای نمایش ثبت نشده است.
+                    </p>
                 </div>
             `;
             return;
@@ -86,112 +114,175 @@ export async function initEvents() {
             };
 
             return `
-                <article class="flex flex-col gap-4 rounded-xl border border-gray-200 bg-white p-4">
+                <article class="overflow-hidden rounded-2xl border border-gray-100 bg-white">
 
-                    <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                    <!-- Card Header -->
+                    <div class="flex flex-col gap-4 border-b border-gray-100 p-5 sm:flex-row sm:items-start sm:justify-between">
 
-                        <div class="flex flex-col gap-2">
-                            <h3 class="font-pelak text-sm font-semibold text-gray-800">
+                        <div class="flex min-w-0 flex-col gap-3">
+
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="rounded-lg bg-blue1/5 px-3 py-1.5 font-estedad text-xs text-blue1">
+                                    رویداد
+                                </span>
+
+                                <span class="rounded-lg px-3 py-1.5 font-estedad text-xs ${status.style}">
+                                    ${status.title}
+                                </span>
+                            </div>
+
+                            <h3 class="font-pelak text-base font-bold text-gray-800">
                                 ${escapeHTML(event.title)}
                             </h3>
 
-                            <div class="flex flex-wrap items-center gap-x-3 gap-y-2 font-pelak text-xs text-gray-500">
+                            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 font-estedad text-xs text-gray-400">
                                 <span>
-                                    دسته‌بندی: ${escapeHTML(event.category_name)}
+                                    دسته‌بندی:
+                                    <span class="text-gray-600">
+                                        ${escapeHTML(event.category_name || "—")}
+                                    </span>
                                 </span>
 
                                 <span>
-                                    برگزارکننده: ${escapeHTML(event.organizer)}
+                                    برگزارکننده:
+                                    <span class="text-gray-600">
+                                        ${escapeHTML(event.organizer || "—")}
+                                    </span>
                                 </span>
                             </div>
-                        </div>
 
-                        <span class="w-fit shrink-0 rounded-lg px-3 py-1.5 font-pelak text-xs ${status.style}">
-                            ${status.title}
-                        </span>
-
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-3 rounded-lg bg-blue2 p-3 sm:grid-cols-4">
-
-                        <div class="flex flex-col gap-1">
-                            <span class="font-pelak text-xs text-gray-500">تاریخ رویداد</span>
-                            <span class="font-pelak text-xs font-semibold text-gray-700">
-                                ${formatDate(event.start_date)}
-                            </span>
-                        </div>
-
-                        <div class="flex flex-col gap-1">
-                            <span class="font-pelak text-xs text-gray-500">ساعت شروع</span>
-                            <span class="font-pelak text-xs font-semibold text-gray-700">
-                                ${escapeHTML(event.start_time || "—")}
-                            </span>
-                        </div>
-
-                        <div class="flex flex-col gap-1">
-                            <span class="font-pelak text-xs text-gray-500">ظرفیت</span>
-                            <span class="font-pelak text-xs font-semibold text-gray-700">
-                                ${escapeHTML(event.capacity ?? "—")}
-                            </span>
-                        </div>
-
-                        <div class="flex flex-col gap-1">
-                            <span class="font-pelak text-xs text-gray-500">هزینه</span>
-                            <span class="font-pelak text-xs font-semibold text-gray-700">
-                                ${Number(event.price || 0).toLocaleString("fa-IR")} تومان
-                            </span>
                         </div>
 
                     </div>
 
-                    <div class="flex flex-col gap-2 font-pelak text-xs text-gray-500 sm:flex-row sm:flex-wrap sm:gap-5">
-                        <span>
-                            محل برگزاری: ${escapeHTML(event.location || "—")}
-                        </span>
+                    <!-- Information -->
+                    <div class="p-5">
 
-                        <span>
-                            شیوه برگزاری: ${
-                                event.method === "online" ? "آنلاین" :
-                                event.method === "in_person" ? "حضوری" : "—"
-                            }
-                        </span>
-                    </div>
+                        <div class="grid grid-cols-2 gap-3 md:grid-cols-4">
 
-                    ${event.description ? `
-                        <p class="font-pelak text-xs leading-7 text-gray-500">
-                            ${escapeHTML(event.description)}
-                        </p>
-                    ` : ""}
+                            <div class="flex flex-col gap-2 rounded-xl bg-gray-50 p-4">
+                                <span class="font-estedad text-xs text-gray-400">
+                                    تاریخ برگزاری
+                                </span>
 
-                    <div class="flex flex-wrap items-center gap-2 border-t border-gray-100 pt-3">
+                                <span class="font-pelak text-sm font-semibold text-gray-700">
+                                    ${formatDate(event.start_date)}
+                                </span>
+                            </div>
 
-                        ${event.status !== "approved" ? `
-                            <button
-                                type="button"
-                                data-action="approve"
-                                data-id="${event.id}"
-                                class="rounded-lg bg-green-50 px-4 py-2 font-pelak text-xs font-semibold text-green-700 hover:bg-green-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-600">
-                                تأیید رویداد
-                            </button>
+                            <div class="flex flex-col gap-2 rounded-xl bg-gray-50 p-4">
+                                <span class="font-estedad text-xs text-gray-400">
+                                    ساعت شروع
+                                </span>
+
+                                <span class="font-pelak text-sm font-semibold text-gray-700">
+                                    ${escapeHTML(event.start_time || "—")}
+                                </span>
+                            </div>
+
+                            <div class="flex flex-col gap-2 rounded-xl bg-gray-50 p-4">
+                                <span class="font-estedad text-xs text-gray-400">
+                                    ظرفیت
+                                </span>
+
+                                <span class="font-pelak text-sm font-semibold text-gray-700">
+                                    ${escapeHTML(event.capacity ?? "—")}
+                                </span>
+                            </div>
+
+                            <div class="flex flex-col gap-2 rounded-xl bg-gray-50 p-4">
+                                <span class="font-estedad text-xs text-gray-400">
+                                    هزینه شرکت
+                                </span>
+
+                                <span class="font-pelak text-sm font-semibold text-gray-700">
+                                    ${Number(event.price || 0).toLocaleString("fa-IR")}
+                                    <span class="text-xs font-normal text-gray-400">تومان</span>
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <!-- Additional Information -->
+                        <div class="mt-4 flex flex-col gap-3 rounded-xl border border-gray-100 p-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-7">
+
+                            <div class="flex items-center gap-2">
+                                <svg class="h-4 w-4 shrink-0 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                                    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                                    <circle cx="12" cy="10" r="2.5"/>
+                                </svg>
+
+                                <span class="font-estedad text-xs text-gray-500">
+                                    محل برگزاری:
+                                    <span class="text-gray-700">
+                                        ${escapeHTML(event.location || "مشخص نشده")}
+                                    </span>
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <svg class="h-4 w-4 shrink-0 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                                    <rect x="3" y="4" width="18" height="16" rx="2"/>
+                                    <path d="M3 10h18M8 4v6M16 4v6"/>
+                                </svg>
+
+                                <span class="font-estedad text-xs text-gray-500">
+                                    شیوه برگزاری:
+                                    <span class="text-gray-700">
+                                        ${
+                                            event.method === "online" ? "آنلاین" :
+                                            event.method === "in_person" ? "حضوری" : "مشخص نشده"
+                                        }
+                                    </span>
+                                </span>
+                            </div>
+
+                        </div>
+
+                        ${event.description ? `
+                            <div class="mt-4 rounded-xl bg-gray-50 p-4">
+                                <span class="mb-2 block font-estedad text-xs text-gray-400">
+                                    توضیحات رویداد
+                                </span>
+
+                                <p class="font-estedad text-sm leading-7 text-gray-600">
+                                    ${escapeHTML(event.description)}
+                                </p>
+                            </div>
                         ` : ""}
 
-                        ${event.status !== "rejected" ? `
+                        <!-- Actions -->
+                        <div class="mt-5 flex flex-wrap items-center gap-2 border-t border-gray-100 pt-5">
+
+                            ${event.status !== "approved" ? `
+                                <button
+                                    type="button"
+                                    data-action="approve"
+                                    data-id="${event.id}"
+                                    class="rounded-xl bg-green-50 px-5 py-2.5 font-estedad text-xs font-medium text-green-700 transition hover:bg-green-100 disabled:cursor-not-allowed disabled:opacity-50">
+                                    تأیید رویداد
+                                </button>
+                            ` : ""}
+
+                            ${event.status !== "rejected" ? `
+                                <button
+                                    type="button"
+                                    data-action="reject"
+                                    data-id="${event.id}"
+                                    class="rounded-xl bg-amber-50 px-5 py-2.5 font-estedad text-xs font-medium text-amber-700 transition hover:bg-amber-100 disabled:cursor-not-allowed disabled:opacity-50">
+                                    رد رویداد
+                                </button>
+                            ` : ""}
+
                             <button
                                 type="button"
-                                data-action="reject"
+                                data-action="delete"
                                 data-id="${event.id}"
-                                class="rounded-lg bg-yellow-50 px-4 py-2 font-pelak text-xs font-semibold text-yellow-700 hover:bg-yellow-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-600">
-                                رد رویداد
+                                class="rounded-xl bg-red-50 px-5 py-2.5 font-estedad text-xs font-medium text-red-600 transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-50">
+                                حذف رویداد
                             </button>
-                        ` : ""}
 
-                        <button
-                            type="button"
-                            data-action="delete"
-                            data-id="${event.id}"
-                            class="rounded-lg bg-red-50 px-4 py-2 font-pelak text-xs font-semibold text-red-600 hover:bg-red-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-600">
-                            حذف رویداد
-                        </button>
+                        </div>
 
                     </div>
 
@@ -213,7 +304,9 @@ export async function initEvents() {
             }
 
             const result = await response.json();
-            const programs = Array.isArray(result) ? result : result.results || [];
+            const programs = Array.isArray(result)
+                ? result
+                : result.results || [];
 
             const events = programs.filter(program => program.type === "event");
 
@@ -223,8 +316,17 @@ export async function initEvents() {
             console.error(error);
 
             container.innerHTML = `
-                <div class="rounded-xl border border-gray-200 bg-white p-6 text-center font-pelak text-sm text-red-500">
-                    دریافت اطلاعات رویدادها ناموفق بود.
+                <div class="rounded-2xl border border-gray-100 bg-white p-8 text-center">
+                    <p class="font-estedad text-sm text-red-500">
+                        دریافت اطلاعات رویدادها ناموفق بود.
+                    </p>
+
+                    <button
+                        type="button"
+                        data-action="retry"
+                        class="mt-4 rounded-xl bg-blue1 px-5 py-2.5 font-estedad text-xs text-white transition hover:opacity-90">
+                        تلاش مجدد
+                    </button>
                 </div>
             `;
         }
@@ -235,8 +337,14 @@ export async function initEvents() {
 
         if (!button || button.disabled) return;
 
-        const id = button.dataset.id;
         const action = button.dataset.action;
+
+        if (action === "retry") {
+            await loadEvents();
+            return;
+        }
+
+        const id = button.dataset.id;
 
         const messages = {
             approve: "آیا از تأیید این رویداد مطمئن هستید؟",
@@ -273,7 +381,7 @@ export async function initEvents() {
                 });
             }
 
-            if (!response.ok) {
+            if (!response || !response.ok) {
                 throw new Error("عملیات انجام نشد.");
             }
 
