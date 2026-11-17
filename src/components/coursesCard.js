@@ -35,17 +35,23 @@ function parseDate(date, endOfDay = false) {
     return Number.isNaN(parsed.getTime()) ? null : parsed;
 }
 
+
+
 function formatDate(date) {
     const parsed = parseDate(date);
 
     if (!parsed) return "تعیین نشده";
 
     return new Intl.DateTimeFormat("fa-IR", {
+        calendar: "persian",
+        numberingSystem: "arab",
         weekday: "long",
         day: "numeric",
         month: "long"
     }).format(parsed);
 }
+
+
 
 function getRemainingTime(date) {
     const endDate = parseDate(date, true);
@@ -69,64 +75,111 @@ function getRemainingTime(date) {
 }
 
 
-// کارت با طراحی اولیه
+// کارت دوره و رویداد
+
+
 function renderProgramCard(program) {
-    const type = program.type === "course" ? "دوره" : "رویداد";
+    const isCourse = program.type === "course";
+    const type = isCourse ? "دوره آموزشی" : "رویداد";
+    const remainingTime = getRemainingTime(program.registration_end);
+    const isExpired = remainingTime === "مهلت تمام شده";
 
     return `
-        <article class="w-full border border-gray-300 bg-blue2 rounded-[20px] px-8 py-10 min-h-[208px]">
+        <article class="group relative flex min-h-[250px] flex-col justify-between overflow-hidden rounded-[24px] border border-[#e9edf3] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#cbd8e8] hover:shadow-[0_18px_45px_rgba(23,74,126,0.09)]">
 
-            <div class="flex flex-row justify-between items-center gap-5 h-full">
+            <!-- Top Accent -->
+            <div class="absolute right-0 top-0 h-[3px] w-full bg-gradient-to-l from-blue1 via-blue1/40 to-transparent"></div>
 
-                <div class="flex flex-col gap-y-3 min-w-0">
+            <!-- Card Header -->
+            <div class="flex items-center justify-between px-6 pt-6 md:px-7">
 
-                    <div class="flex flex-row flex-wrap justify-start items-center gap-3">
+                <span class="inline-flex items-center gap-2 rounded-full border border-gray-100 bg-gray-50 px-3 py-2 font-estedad text-[11px] font-medium text-gray-500">
+                    <span class="h-1.5 w-1.5 rounded-full ${isCourse ? "bg-blue1" : "bg-[#d7a928]"}"></span>
+                    ${escapeHTML(type)}
+                </span>
 
-                        <span class="bg-blue1 px-2 py-1 rounded-lg font-pelak font-medium text-xs text-white">
-                            ${escapeHTML(getRemainingTime(program.registration_end))}
+                <span class="font-estedad text-[11px] font-medium ${isExpired ? "text-red-500" : "text-gray-400"}">
+                    ${escapeHTML(remainingTime)}
+                </span>
+
+            </div>
+
+            <!-- Main Information -->
+            <div class="px-6 pb-5 pt-6 md:px-7">
+
+                <h2 class="line-clamp-2 min-h-[64px] font-pelak text-lg font-bold leading-9 text-[#202b3c] transition-colors duration-300 group-hover:text-blue1 md:text-xl">
+                    ${escapeHTML(program.title || "بدون عنوان")}
+                </h2>
+
+                <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+
+                    <div class="flex items-center gap-2.5">
+
+                        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#f0f4fa] text-blue1">
+                            <svg class="h-[17px] w-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="17" rx="2"/>
+                                <path d="M16 2v4M8 2v4M3 10h18"/>
+                            </svg>
                         </span>
 
-                        <span class="bg-gray-300 px-2 py-2 rounded-lg font-pelak font-medium text-xs">
-                            ${escapeHTML(type)}
-                        </span>
+                        <div class="flex flex-col gap-0.5">
+                            <span class="font-estedad text-[10px] text-gray-400">تاریخ برگزاری</span>
+                            <span class="font-estedad text-xs font-medium text-gray-700">
+                                ${escapeHTML(formatDate(program.start_date))}
+                            </span>
+                        </div>
 
                     </div>
 
-                    <h2 class="font-pelak font-bold text-xl md:text-2xl">
-                        ${escapeHTML(program.title || "بدون عنوان")}
-                    </h2>
+                    <div class="flex items-center gap-2.5">
 
-                    <div class="flex flex-row flex-wrap gap-x-1">
-
-                        <span class="font-pelak font-medium text-sm text-gray-400">
-                            زمان ${escapeHTML(formatDate(program.start_date))}
+                        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#fff8e7] text-[#b58a22]">
+                            <svg class="h-[17px] w-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="9"/>
+                                <path d="M12 7v5l3 2"/>
+                            </svg>
                         </span>
 
-                        <span class="font-pelak font-medium text-sm text-gray-400">
-                            | ساعت ${escapeHTML(program.start_time || "تعیین نشده")}
-                        </span>
+                        <div class="flex flex-col gap-0.5">
+                            <span class="font-estedad text-[10px] text-gray-400">ساعت شروع</span>
+                            <span class="font-estedad text-xs font-medium text-gray-700">
+                                ${escapeHTML(program.start_time || "تعیین نشده")}
+                            </span>
+                        </div>
 
                     </div>
 
                 </div>
 
-                <div class="shrink-0">
+            </div>
 
-                    <button
-                        type="button"
-                        data-program-id="${encodeURIComponent(program.id)}"
-                        class="program-details-btn bg-blue1 px-7 md:px-11 py-4 md:py-5 font-pelak font-medium text-xs text-white rounded-xl hover:opacity-90 transition"
-                    >
-                        جزئیات
-                    </button>
+            <!-- Footer -->
+            <div class="flex items-center justify-between border-t border-[#f0f1f4] bg-[#fafbfd] px-6 py-4 md:px-7">
 
-                </div>
+                <span class="font-estedad text-[11px] text-gray-400">
+                    دورچی؛ همراه یادگیری و تجربه
+                </span>
+
+                <button
+                    type="button"
+                    data-program-id="${encodeURIComponent(program.id)}"
+                    class="program-details-btn inline-flex h-10 items-center gap-2 rounded-xl bg-blue1 px-5 font-estedad text-xs font-semibold text-white transition-all duration-300 hover:bg-[#10446f] hover:shadow-[0_5px_15px_rgba(23,74,126,0.18)]"
+                >
+                    جزئیات برنامه
+
+                    <svg class="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 12H5M12 19l-7-7 7-7"/>
+                    </svg>
+
+                </button>
 
             </div>
 
         </article>
     `;
 }
+
+
 
 
 // نمایش کارت‌ها
@@ -147,9 +200,10 @@ function renderPrograms() {
     empty?.classList.toggle("hidden", filteredPrograms.length > 0);
 
     loadMore?.classList.toggle(
-    "hidden",
-    visiblePrograms.length >= filteredPrograms.length
-);
+        "hidden",
+        visiblePrograms.length === 0 ||
+        visiblePrograms.length >= filteredPrograms.length
+    );
 }
 
 
@@ -217,12 +271,12 @@ export function coursesCard() {
     return `
         <div
             id="program-list"
-            class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4"
+            class="grid grid-cols-1 gap-x-6 gap-y-6 md:grid-cols-2 xl:gap-x-8"
         ></div>
 
         <p
             id="program-empty"
-            class="hidden text-center font-pelak text-sm text-gray-500 py-10"
+            class="hidden rounded-2xl border border-dashed border-gray-200 bg-white py-14 text-center font-estedad text-sm text-gray-500"
         >
             موردی برای نمایش پیدا نشد.
         </p>
@@ -256,7 +310,7 @@ export async function initCoursesCard() {
         console.error(error);
 
         list.innerHTML = `
-            <p class="col-span-full text-center font-pelak text-sm text-red-500 py-10">
+            <p class="col-span-full rounded-2xl border border-red-100 bg-red-50 py-10 text-center font-estedad text-sm text-red-500">
                 دریافت دوره‌ها و رویدادها با خطا مواجه شد.
             </p>
         `;
