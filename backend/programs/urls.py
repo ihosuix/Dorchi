@@ -1,4 +1,3 @@
-
 from django.urls import path
 
 from .views import (
@@ -11,11 +10,19 @@ from .views import (
     AdminProgramListView,
     AdminProgramDecisionView,
     AdminProgramDeleteView,
+    ProgramRegistrationCreateView,
+    MyRegistrationsView,
+    ProgramRegistrationCancelView,
 )
+
 
 urlpatterns = [
     # Categories
-    path('categories/', CategoryListView.as_view(), name='category-list'),
+    path(
+        'categories/',
+        CategoryListView.as_view(),
+        name='category-list'
+    ),
 
     path(
         'admin/categories/',
@@ -30,11 +37,23 @@ urlpatterns = [
     ),
 
     # Programs
-    path('', ProgramListView.as_view(), name='program-list'),
+    path(
+        '',
+        ProgramListView.as_view(),
+        name='program-list'
+    ),
 
-    path('create/', ProgramCreateView.as_view(), name='program-create'),
+    path(
+        'create/',
+        ProgramCreateView.as_view(),
+        name='program-create'
+    ),
 
-    path('my-programs/', MyProgramsView.as_view(), name='my-programs'),
+    path(
+        'my-programs/',
+        MyProgramsView.as_view(),
+        name='my-programs'
+    ),
 
     path(
         'admin/programs/',
@@ -52,5 +71,24 @@ urlpatterns = [
         'admin/programs/<int:pk>/',
         AdminProgramDeleteView.as_view(),
         name='admin-program-delete'
+    ),
+
+    # Registrations
+    path(
+        'my-registrations/',
+        MyRegistrationsView.as_view(),
+        name='my-registrations'
+    ),
+
+    path(
+        '<int:program_id>/register/',
+        ProgramRegistrationCreateView.as_view(),
+        name='program-register'
+    ),
+
+    path(
+        'registrations/<int:pk>/cancel/',
+        ProgramRegistrationCancelView.as_view(),
+        name='program-registration-cancel'
     ),
 ]

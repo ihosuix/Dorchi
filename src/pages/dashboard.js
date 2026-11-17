@@ -7,7 +7,10 @@ import {
 } from "../sections/accountRequest.js";
 
 import { overviewSection } from "../sections/overview.js";
-import { myCoursesSection } from "../sections/myCourses.js";
+import {
+    myCoursesSection,
+    initMyCourses
+} from "../sections/myCourses.js";
 import { favoritesSection } from "../sections/favorites.js";
 
 import {
@@ -189,6 +192,10 @@ document.addEventListener('click', (event) => {
     if (pages[page]) {
 
         content.innerHTML = pages[page]();
+
+        if (page === 'myCourses') {
+            initMyCourses();
+        }
 
         // مقداردهی اولیه فرم ایجاد دوره و رویداد
         if (page === 'createEvent') {

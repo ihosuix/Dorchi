@@ -336,12 +336,10 @@ function renderProgram(program) {
         </div>
     `;
 
-    document.querySelector("#program-action").addEventListener("click", () => {
-        const message = document.querySelector("#program-action-message");
+   document.querySelector("#program-action").addEventListener("click", () => {
+    window.location.href = `./reservation.html?id=${program.id}`;
+});
 
-        message.textContent = "فرایند ثبت‌نام و رزرو این برنامه در مرحله بعد به سامانه متصل خواهد شد.";
-        message.classList.remove("hidden");
-    });
 }
 
 async function loadProgram() {

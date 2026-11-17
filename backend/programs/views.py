@@ -1,14 +1,30 @@
 
 from django.db.models import ProtectedError
 from django.db import transaction
+from django.utils import timezone
 
 from rest_framework import generics, status
-from rest_framework.permissions import IsAuthenticated, AllowAny, IsAdminUser
-from rest_framework.exceptions import PermissionDenied
+from rest_framework.permissions import (
+    IsAuthenticated,
+    AllowAny,
+    IsAdminUser
+)
+from rest_framework.exceptions import (
+    PermissionDenied,
+    ValidationError,
+    NotFound
+)
 from rest_framework.response import Response
+from rest_framework.views import APIView
 
-from .models import Program, Category
-from .serializers import ProgramSerializer, CategorySerializer
+from .models import Program, Category, ProgramRegistration
+
+from .serializers import (
+    ProgramSerializer,
+    CategorySerializer,
+    ProgramRegistrationSerializer,
+    ProgramRegistrationCreateSerializer
+)
 
 from notifications.models import Notification
 
@@ -115,7 +131,6 @@ class AdminProgramDecisionView(generics.UpdateAPIView):
 
         program = serializer.save(status=status_value)
 
-        # جلوگیری از ارسال اعلان تکراری برای وضعیت یکسان
         if previous_status == status_value:
             return
 
@@ -146,7 +161,6 @@ class AdminProgramDeleteView(generics.DestroyAPIView):
         organizer = instance.organizer
         program_title = instance.title
 
-        # حذف برنامه و ثبت اعلان در یک تراکنش
         with transaction.atomic():
             instance.delete()
 
@@ -157,3 +171,147 @@ class AdminProgramDeleteView(generics.DestroyAPIView):
                 recipient=organizer,
                 created_by=self.request.user
             )
+
+
+# ثبت‌نام کاربر در دوره یا رویداد
+class ProgramRegistrationCreateView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, program_id):
+
+        input_serializer = ProgramRegistrationCreateSerializer(
+            data=request.data
+        )
+        input_serializer.is_valid(raise_exception=True)
+
+        registration_data = input_serializer.validated_data
+        today = timezone.localdate()
+
+        with transaction.atomic():
+
+            try:
+                program = Program.objects.select_for_update().get(
+                    pk=program_id
+                )
+            except Program.DoesNotExist:
+                raise NotFound('برنامه موردنظر پیدا نشد.')
+
+            # جلوگیری از ثبت‌نام برگزارکننده در برنامه خودش
+            if program.organizer_id == request.user.id:
+                raise PermissionDenied(
+                    'شما نمی‌توانید در برنامه‌ای که خودتان برگزار کرده‌اید ثبت‌نام کنید.'
+                )
+
+            if program.status != 'approved':
+                raise ValidationError(
+                    {'detail': 'این برنامه در حال حاضر قابل ثبت‌نام نیست.'}
+                )
+
+            if today < program.registration_start:
+                raise ValidationError(
+                    {'detail': 'مهلت ثبت‌نام این برنامه هنوز شروع نشده است.'}
+                )
+
+            if today > program.registration_end:
+                raise ValidationError(
+                    {'detail': 'مهلت ثبت‌نام این برنامه به پایان رسیده است.'}
+                )
+
+            registration = ProgramRegistration.objects.filter(
+                program=program,
+                user=request.user
+            ).first()
+
+            if registration and registration.status == 'registered':
+                raise ValidationError(
+                    {'detail': 'شما قبلاً در این برنامه ثبت‌نام کرده‌اید.'}
+                )
+
+            registered_count = ProgramRegistration.objects.filter(
+                program=program,
+                status='registered'
+            ).count()
+
+            if registered_count >= program.capacity:
+                raise ValidationError(
+                    {'detail': 'ظرفیت این برنامه تکمیل شده است.'}
+                )
+
+            if registration:
+                registration.full_name = registration_data['full_name']
+                registration.phone = registration_data['phone']
+                registration.email = registration_data.get('email', '')
+                registration.description = registration_data.get(
+                    'description',
+                    ''
+                )
+                registration.status = 'registered'
+                registration.save()
+
+            else:
+                registration = ProgramRegistration.objects.create(
+                    program=program,
+                    user=request.user,
+                    **registration_data
+                )
+
+        output_serializer = ProgramRegistrationSerializer(registration)
+
+        return Response(
+            {
+                'detail': 'ثبت‌نام شما با موفقیت انجام شد.',
+                'registration': output_serializer.data
+            },
+            status=status.HTTP_201_CREATED
+        )
+
+
+# مشاهده ثبت‌نام‌های کاربر
+class MyRegistrationsView(generics.ListAPIView):
+    serializer_class = ProgramRegistrationSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        return ProgramRegistration.objects.filter(
+            user=self.request.user
+        ).select_related(
+            'program',
+            'program__category'
+        ).order_by('-created_at')
+
+
+# لغو ثبت‌نام
+class ProgramRegistrationCancelView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, pk):
+
+        with transaction.atomic():
+
+            try:
+                registration = ProgramRegistration.objects.select_for_update().select_related(
+                    'program'
+                ).get(
+                    pk=pk,
+                    user=request.user
+                )
+            except ProgramRegistration.DoesNotExist:
+                raise NotFound('ثبت‌نام موردنظر پیدا نشد.')
+
+            if registration.status == 'cancelled':
+                raise ValidationError(
+                    {'detail': 'این ثبت‌نام قبلاً لغو شده است.'}
+                )
+
+            if timezone.localdate() >= registration.program.start_date:
+                raise ValidationError(
+                    {'detail': 'امکان لغو ثبت‌نام پس از شروع برنامه وجود ندارد.'}
+                )
+
+            registration.status = 'cancelled'
+            registration.save(update_fields=['status'])
+
+        return Response(
+            {'detail': 'ثبت‌نام شما با موفقیت لغو شد.'},
+            status=status.HTTP_200_OK
+        )
