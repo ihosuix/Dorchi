@@ -1,7 +1,7 @@
 
 import "../style.css";
 
-import { header } from "../components/header.js";
+import { header, initHeader } from "../components/header.js";
 import { footer } from "../components/footer.js";
 
 import {
@@ -12,6 +12,8 @@ import {
 const API_URL = "http://127.0.0.1:8000/api/programs/";
 
 document.querySelector("#header").innerHTML = header();
+initHeader();
+
 document.querySelector("#footer").innerHTML = footer();
 
 const container = document.querySelector("#reservation-container");
@@ -105,8 +107,6 @@ async function getUserRegistration(programId) {
         }
     });
 
-    // اگر توکن نامعتبر یا منقضی شده باشد،
-    // بررسی ثبت‌نام را انجام نمی‌دهیم.
     if (response.status === 401) {
         return null;
     }

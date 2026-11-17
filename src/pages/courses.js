@@ -1,7 +1,7 @@
 
 import "../style.css";
 
-import { header } from "../components/header.js";
+import { header, initHeader } from "../components/header.js";
 import { footer } from "../components/footer.js";
 import {
     coursesCard,
@@ -9,6 +9,8 @@ import {
 } from "../components/coursesCard.js";
 
 document.querySelector("#header").innerHTML = header();
+initHeader();
+
 document.querySelector("#footer").innerHTML = footer();
 document.querySelector("#coursesCard").innerHTML = coursesCard();
 

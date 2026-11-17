@@ -1,11 +1,13 @@
 
 import "../style.css";
-import { header } from "../components/header.js";
+import { header, initHeader } from "../components/header.js";
+document.querySelector("#header").innerHTML = header();
+initHeader();
 import { footer } from "../components/footer.js";
 
 const API_URL = "http://127.0.0.1:8000/api/programs/";
 
-document.querySelector("#header").innerHTML = header();
+
 document.querySelector("#footer").innerHTML = footer();
 
 const container = document.querySelector("#program-details");
