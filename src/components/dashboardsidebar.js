@@ -94,10 +94,14 @@ export function dashboardsidebar() {
                 <span class="font-estedad font-semibold text-xs">بازگشت به سایت</span>
             </a>
 
-            <a id="logout-btn" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
-                <img src="/pic/signpost.svg" alt="">
-                <span class="font-estedad font-semibold text-xs">خروج از حساب</span>
+           <a class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
+                <img
+                  src="/pic/logout.svg"
+                  alt=""
+                  >
+                <span id="logout-btn" class="font-estedad font-semibold text-xs text-[#C30000]">خروج از حساب</span>
             </a>
+
 
         </nav>
     </aside>
