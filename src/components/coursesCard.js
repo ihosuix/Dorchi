@@ -154,7 +154,7 @@ function renderProgramCard(program) {
             </div>
 
             <!-- Footer -->
-            <div class="flex items-center justify-between border-t border-[#f0f1f4] bg-[#fafbfd] px-6 py-4 md:px-7">
+            <div class="flex items-center justify-between border-t border-gray-300 bg-[#fafbfd] px-6 py-4 md:px-7">
 
                 <span class="font-estedad text-[11px] text-gray-400">
                     دورچی؛ همراه یادگیری و تجربه

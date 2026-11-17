@@ -235,7 +235,7 @@ function renderProgram(program) {
                         </h2>
                     </div>
 
-                    <div class="flex items-center justify-between gap-4 rounded-xl bg-blue2 p-5">
+                    <div class="flex items-center justify-start gap-4 rounded-xl bg-blue2 p-5">
 
                         <div>
                             <span class="mb-2 block font-pelak text-xs text-gray-400">
@@ -244,10 +244,6 @@ function renderProgram(program) {
                             <span class="font-pelak text-sm font-semibold text-gray-800">
                                 ${escapeHTML(program.organizer || "مشخص نشده")}
                             </span>
-                        </div>
-
-                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-white font-pelak text-xl text-blue1">
-                            D
                         </div>
 
                     </div>
