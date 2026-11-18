@@ -86,30 +86,32 @@ export function supportWidget() {
 
                     </div>
 
-                    <!-- Quick Actions -->
-                    <div id="support-quick-actions" class="pr-10 flex flex-col items-start gap-2">
+                   <!-- Quick Actions -->
+<div id="support-quick-actions" class="pr-10 flex flex-col items-start gap-2">
 
-                        <span class="text-[11px] text-gray-400 mb-1">شاید این موارد کمکتون کنه:</span>
+    <span class="text-[11px] text-gray-400 mb-1">
+        شاید این موارد کمکتون کنه:
+    </span>
 
-                        <button type="button" data-support-question="چطور در یک دوره ثبت‌نام کنم؟"
-                            class="support-quick-action">
-                            نحوه ثبت‌نام در دوره‌ها
-                            <span>←</span>
-                        </button>
+    <button type="button" data-support-action="register"
+        class="support-quick-action">
+        نحوه ثبت‌نام در دوره‌ها
+        <span>←</span>
+    </button>
 
-                        <button type="button" data-support-question="چطور حساب کاربری بسازم؟"
-                            class="support-quick-action">
-                            راهنمای حساب کاربری
-                            <span>←</span>
-                        </button>
+    <button type="button" data-support-action="account"
+        class="support-quick-action">
+        راهنمای حساب کاربری
+        <span>←</span>
+    </button>
 
-                        <button type="button" data-support-question="چطور برگزارکننده دوره بشم؟"
-                            class="support-quick-action">
-                            درخواست حساب برگزارکننده
-                            <span>←</span>
-                        </button>
+    <button type="button" data-support-action="organizer"
+        class="support-quick-action">
+        درخواست حساب برگزارکننده
+        <span>←</span>
+    </button>
 
-                    </div>
+</div>
 
                     <!-- Dynamic Messages -->
                     <div id="support-history" class="flex flex-col gap-4"></div>
@@ -210,6 +212,19 @@ export function initSupportWidget() {
     let isLoadingConversation = false;
 
     const renderedMessageIds = new Set();
+
+    let quickReplyCounter = 0;
+
+    const quickReplies = {
+
+    register: "برای ثبت‌نام در دوره، ابتدا وارد حساب کاربری خود شوید. سپس دوره موردنظر را انتخاب کنید و مراحل ثبت‌نام را تکمیل کنید.",
+
+    account: "برای ساخت حساب کاربری، وارد صفحه ورود و ثبت‌نام شوید. گزینه ثبت‌نام را انتخاب کنید و نام کاربری و رمز عبور خود را وارد کنید.",
+
+    organizer: "برای دریافت حساب برگزارکننده، وارد داشبورد کاربری شوید و از بخش «درخواست تغییر حساب»، درخواست خود را ثبت کنید. پس از بررسی درخواست، نتیجه به شما اعلام خواهد شد."
+    
+    };
+
 
     function getToken() {
         return localStorage.getItem("token");
@@ -577,14 +592,26 @@ export function initSupportWidget() {
 
     closeButton.addEventListener("click", closeChat);
 
-    quickActions.addEventListener("click", (event) => {
-        const button = event.target.closest("[data-support-question]");
+   quickActions.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-support-action]");
 
-        if (!button) return;
+    if (!button) return;
 
-        input.value = button.dataset.supportQuestion;
-        input.focus();
+    const action = button.dataset.supportAction;
+    const reply = quickReplies[action];
+
+    if (!reply) return;
+
+    quickReplyCounter++;
+
+    addMessage({
+        id: -(Date.now() + quickReplyCounter),
+        sender_type: "admin",
+        sender_name: "پشتیبانی دورچی",
+        message: reply,
+        created_at: new Date().toISOString()
     });
+});
 
     form.addEventListener("submit", async (event) => {
         event.preventDefault();
