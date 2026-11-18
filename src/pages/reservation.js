@@ -9,6 +9,11 @@ import {
     initReservationForm
 } from "../components/reservationForm.js";
 
+import {
+    supportWidget,
+    initSupportWidget
+} from "../components/support/supportWidget.js";
+
 const API_URL = "http://127.0.0.1:8000/api/programs/";
 
 document.querySelector("#header").innerHTML = header();
@@ -185,3 +190,6 @@ async function loadProgram() {
 }
 
 loadProgram();
+
+document.body.insertAdjacentHTML("beforeend", supportWidget());
+initSupportWidget();

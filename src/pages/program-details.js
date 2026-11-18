@@ -5,6 +5,11 @@ document.querySelector("#header").innerHTML = header();
 initHeader();
 import { footer } from "../components/footer.js";
 
+import {
+    supportWidget,
+    initSupportWidget
+} from "../components/support/supportWidget.js";
+
 const API_URL = "http://127.0.0.1:8000/api/programs/";
 
 
@@ -393,3 +398,6 @@ async function loadProgram() {
 }
 
 loadProgram();
+
+document.body.insertAdjacentHTML("beforeend", supportWidget());
+initSupportWidget();
