@@ -602,10 +602,19 @@ export function initSupportWidget() {
 
     if (!reply) return;
 
+    // نمایش سؤال انتخاب‌شده از طرف کاربر
+    addMessage({
+        id: -(Date.now() + 100000),
+        sender_type: "user",
+        message: button.textContent.trim(),
+        created_at: new Date().toISOString()
+    });
+
+    // نمایش پاسخ آماده پشتیبانی
     quickReplyCounter++;
 
     addMessage({
-        id: -(Date.now() + quickReplyCounter),
+        id: -(Date.now() + quickReplyCounter + 200000),
         sender_type: "admin",
         sender_name: "پشتیبانی دورچی",
         message: reply,
