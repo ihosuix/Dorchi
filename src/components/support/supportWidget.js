@@ -101,7 +101,7 @@ export function supportWidget() {
 
     <button type="button" data-support-action="account"
         class="support-quick-action">
-        راهنمای حساب کاربری
+        راهنمای ساخت حساب کاربری
         <span>←</span>
     </button>
 
