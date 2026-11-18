@@ -96,19 +96,19 @@ export function supportWidget() {
     <button type="button" data-support-action="register"
         class="support-quick-action">
         نحوه ثبت‌نام در دوره‌ها
-        <span>←</span>
+        <span></span>
     </button>
 
     <button type="button" data-support-action="account"
         class="support-quick-action">
         راهنمای ساخت حساب کاربری
-        <span>←</span>
+        <span></span>
     </button>
 
     <button type="button" data-support-action="organizer"
         class="support-quick-action">
         درخواست حساب برگزارکننده
-        <span>←</span>
+        <span></span>
     </button>
 
 </div>
