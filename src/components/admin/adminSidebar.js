@@ -1,5 +1,5 @@
 export function adminSidebar() {
-    return`
+  return `
     <aside id="admin-sidebar" class="flex flex-col shrink-0 w-80 h-screen min-h-0 pb-6 pt-14 bg-blue2 scrollbar-none">
         <div class="flex justify-center items-center bg-blue2">
         <img src="../../public/pic/logo2.png" alt="" class="h-10">
@@ -80,6 +80,15 @@ export function adminSidebar() {
                   >
                 <span class="font-estedad font-semibold text-xs ">اعلان ها</span>
             </a>
+            <a data-page="support" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
+            <img
+            src="/pic/messages.svg"
+            data-icon-default="/pic/messages.svg"
+            data-icon-active="/pic/messages2.svg"
+            alt=""
+            >
+            <span class="font-estedad font-semibold text-xs">پشتیبانی کاربران</span>
+           </a>
             <a class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
                 <img
                   src="/pic/logout.svg"

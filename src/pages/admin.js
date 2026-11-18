@@ -39,6 +39,12 @@ import {
     initAdminNotifications
 } from "../sections/admin/notifications.js";
 
+import {
+    adminSupportSection,
+    initAdminSupport,
+    stopSupportPolling
+} from "../sections/admin/support.js";
+
 
 const API_URL = "http://127.0.0.1:8000/api/accounts/admin/account-requests/";
 
@@ -53,6 +59,7 @@ const pages = {
     registrations: registrationsSection,
     categories: categoriesSection,
     notifications: adminNotificationsSection,
+    support: adminSupportSection,
 };
 
 
@@ -142,6 +149,8 @@ function initAdminPanel() {
     // تغییر صفحه
     function changePage(page, link) {
 
+        stopSupportPolling();
+
         if (!pages[page]) return;
 
 
@@ -204,6 +213,10 @@ function initAdminPanel() {
 
         if (page === "notifications") {
             initAdminNotifications();
+        }
+
+        if (page === "support") {
+            initAdminSupport();
         }
 
     }

@@ -2,6 +2,7 @@
 import './style.css';
 
 import { header, initHeader } from './components/header';
+import { supportWidget, initSupportWidget } from './components/support/supportWidget';
 
 document.querySelector('#header').innerHTML = header();
 initHeader();
@@ -14,3 +15,6 @@ document.querySelector('#blogcard').innerHTML = blogcard();
 
 import { footer } from './components/footer';
 document.querySelector('#footer').innerHTML = footer();
+
+document.body.insertAdjacentHTML('beforeend', supportWidget());
+initSupportWidget();

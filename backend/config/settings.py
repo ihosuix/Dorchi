@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'corsheaders',
     'programs',
     'notifications',
+    'support',
 ]
 
 MIDDLEWARE = [

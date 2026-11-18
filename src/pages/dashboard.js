@@ -30,6 +30,11 @@ import {
     initManageEvents
 } from "../sections/manageEvents.js";
 
+import {
+    supportWidget,
+    initSupportWidget
+} from "../components/support/supportWidget.js";
+
 
 const pages = {
     dashboard: overviewSection,
@@ -45,6 +50,9 @@ const pages = {
 
 // ساختار داشبورد
 document.querySelector('#dashboard-root').innerHTML = dashboardLayout();
+
+document.body.insertAdjacentHTML("beforeend", supportWidget());
+initSupportWidget();
 
 const content = document.querySelector('#dashboard-content');
 
