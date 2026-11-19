@@ -16,7 +16,7 @@ export function dashboardsidebar() {
 
             <a data-page="myCourses" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
                 <img src="/pic/signpost.svg" data-icon-default="../../public/pic/signpost.svg" data-icon-active="../../public/pic/signpost2.svg" alt="">
-                <span class="font-estedad font-semibold text-xs">دوره های من</span>
+                <span class="font-estedad font-semibold text-xs">برنامه های من</span>
             </a>
 
             <a data-page="favorites" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
@@ -31,7 +31,7 @@ export function dashboardsidebar() {
 
             <a data-page="accountInfo" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
                 <img src="/pic/signpost.svg" data-icon-default="../../public/pic/signpost.svg" data-icon-active="../../public/pic/signpost2.svg" alt="">
-                <span class="font-estedad font-semibold text-xs">اطلاعات حساب</span>
+                <span class="font-estedad font-semibold text-xs">پروفایل کاربری</span>
             </a>
 
             <span data-organizer-heading class="font-pelak font-bold text-base flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5">

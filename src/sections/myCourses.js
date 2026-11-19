@@ -8,7 +8,7 @@ export function myCoursesSection() {
             <!-- Header -->
             <div class="flex flex-col gap-2">
                 <h2 class="font-pelak text-base font-semibold text-gray-800">
-                    دوره‌های من
+                    برنامه های من
                 </h2>
 
                 <p class="font-pelak text-sm text-gray-500">

@@ -37,7 +37,7 @@ export function footer() {
       </div>
 
       <div class="flex justify-center items-center px-36 mt-16 pb-4">
-          <p class="font-estedad font-bold text-xs text-center text-gray-600">طراحی و توسعه نگار حق‌دوست ، تمامی حقوق مطعلق به دورچی است.</p>
+          <p class="font-estedad font-bold text-xs text-center text-gray-600">طراحی و توسعه نگار حق‌دوست ، تمامی حقوق متعلق به دورچی است.</p>
         </div>
         
     </footer>
