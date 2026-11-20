@@ -18,7 +18,7 @@ export function header() {
                     <a href="/src/pages/courses.html" class="font-estedad font-semibold text-sm">دوره ها</a>
                     <a href="/src/pages/services.html" class="font-estedad font-semibold text-sm">خدمات</a>
                     <a href="#" class="font-estedad font-semibold text-sm">بلاگ</a>
-                    <a href="#" class="font-estedad font-semibold text-sm">درباره‌ما</a>
+                    <a href="/src/pages/about.html" class="font-estedad font-semibold text-sm">درباره‌ما</a>
                 </nav>
 
                 <div class="flex flex-row justify-between items-center gap-x-8">
