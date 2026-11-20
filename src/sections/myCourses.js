@@ -1,5 +1,6 @@
 
 const API_URL = "http://127.0.0.1:8000/api/programs/my-registrations/";
+const PROGRAM_DETAILS_PAGE = "/src/pages/program-details.html";
 
 export function myCoursesSection() {
     return `
@@ -31,106 +32,66 @@ export function myCoursesSection() {
         <!-- Statistics -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
 
-            <!-- Total -->
             <div class="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                 <div class="flex items-center justify-between gap-3">
                     <div class="flex flex-col gap-3">
                         <p class="font-pelak font-semibold text-xs text-slate-500">
                             کل ثبت‌نام‌ها
                         </p>
-
-                        <p id="my-stat-total"
-                            class="font-pelak font-bold text-3xl text-slate-900">
-                            —
-                        </p>
+                        <p id="my-stat-total" class="font-pelak font-bold text-3xl text-slate-900">—</p>
                     </div>
-
                     <div class="flex size-12 items-center justify-center rounded-xl bg-blue1/10 text-blue1">
-                        <svg class="w-6 h-6" fill="none"
-                            stroke="currentColor" stroke-width="1.8"
-                            viewBox="0 0 24 24">
-                            <path stroke-linecap="round"
-                                stroke-linejoin="round"
-                                d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
                         </svg>
                     </div>
                 </div>
-
                 <div class="absolute bottom-0 right-0 h-1 w-full bg-blue1"></div>
             </div>
 
-            <!-- Active -->
             <div class="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                 <div class="flex items-center justify-between gap-3">
                     <div class="flex flex-col gap-3">
                         <p class="font-pelak font-semibold text-xs text-slate-500">
                             برنامه‌های فعال
                         </p>
-
-                        <p id="my-stat-active"
-                            class="font-pelak font-bold text-3xl text-emerald-600">
-                            —
-                        </p>
+                        <p id="my-stat-active" class="font-pelak font-bold text-3xl text-emerald-600">—</p>
                     </div>
-
                     <div class="flex size-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
-                        <svg class="w-6 h-6" fill="none"
-                            stroke="currentColor" stroke-width="1.8"
-                            viewBox="0 0 24 24">
-                            <path stroke-linecap="round"
-                                stroke-linejoin="round"
-                                d="M5 13l4 4L19 7"/>
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
                         </svg>
                     </div>
                 </div>
-
                 <div class="absolute bottom-0 right-0 h-1 w-full bg-emerald-500"></div>
             </div>
 
-            <!-- Finished -->
             <div class="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                 <div class="flex items-center justify-between gap-3">
                     <div class="flex flex-col gap-3">
                         <p class="font-pelak font-semibold text-xs text-slate-500">
                             برنامه‌های پایان‌یافته
                         </p>
-
-                        <p id="my-stat-finished"
-                            class="font-pelak font-bold text-3xl text-slate-600">
-                            —
-                        </p>
+                        <p id="my-stat-finished" class="font-pelak font-bold text-3xl text-slate-600">—</p>
                     </div>
-
                     <div class="flex size-12 items-center justify-center rounded-xl bg-slate-100 text-slate-600">
-                        <svg class="w-6 h-6" fill="none"
-                            stroke="currentColor" stroke-width="1.8"
-                            viewBox="0 0 24 24">
-                            <path stroke-linecap="round"
-                                stroke-linejoin="round"
-                                d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/>
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/>
                         </svg>
                     </div>
                 </div>
-
                 <div class="absolute bottom-0 right-0 h-1 w-full bg-slate-400"></div>
             </div>
-
         </div>
 
         <!-- Programs Section -->
         <div class="rounded-3xl border border-slate-200 bg-white shadow-sm overflow-hidden">
 
-            <!-- Section Header -->
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 px-6 py-6 border-b border-slate-200 bg-slate-50/80">
-
                 <div class="flex items-center gap-3">
                     <div class="flex size-11 items-center justify-center rounded-xl bg-blue1/10 text-blue1">
-                        <svg class="w-5 h-5" fill="none"
-                            stroke="currentColor" stroke-width="1.8"
-                            viewBox="0 0 24 24">
-                            <path stroke-linecap="round"
-                                stroke-linejoin="round"
-                                d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
                         </svg>
                     </div>
 
@@ -138,17 +99,13 @@ export function myCoursesSection() {
                         <h3 class="font-pelak font-bold text-[15px] text-slate-900">
                             برنامه‌های ثبت‌نام‌شده
                         </h3>
-
                         <p class="font-pelak font-medium text-xs text-slate-500">
                             فهرست دوره‌ها و رویدادهایی که در آن‌ها شرکت می‌کنید
                         </p>
                     </div>
                 </div>
 
-                <!-- Filters -->
-                <div id="my-program-filters"
-                    class="flex flex-wrap items-center gap-2">
-
+                <div id="my-program-filters" class="flex flex-wrap items-center gap-2">
                     <button type="button" data-filter="all"
                         class="rounded-xl border border-blue1 bg-blue1 px-5 py-3 font-pelak text-xs font-semibold text-white transition-all duration-200">
                         همه برنامه‌ها
@@ -163,45 +120,34 @@ export function myCoursesSection() {
                         class="rounded-xl border border-slate-300 bg-white px-5 py-3 font-pelak text-xs font-semibold text-slate-600 hover:border-blue1/40 hover:bg-blue1/5 transition-all duration-200">
                         رویدادها
                     </button>
-
                 </div>
             </div>
 
             <div class="p-5 md:p-6">
 
-                <!-- Loading -->
                 <div id="my-programs-loading"
                     class="hidden rounded-2xl border border-slate-200 bg-slate-50 p-10 text-center">
-
                     <div class="mx-auto h-9 w-9 animate-spin rounded-full border-4 border-blue1/10 border-t-blue1"></div>
-
                     <p class="mt-4 font-pelak font-medium text-sm text-slate-500">
                         در حال دریافت برنامه‌ها...
                     </p>
                 </div>
 
-                <!-- Error -->
                 <div id="my-programs-error"
                     role="alert"
                     class="hidden rounded-xl border border-red-200 bg-red-50 px-5 py-4 font-pelak font-medium text-sm leading-7 text-red-700">
                 </div>
 
-                <!-- List -->
                 <div id="my-programs-list"
                     class="grid grid-cols-1 xl:grid-cols-2 gap-5">
                 </div>
 
-                <!-- Empty -->
                 <div id="my-programs-empty"
                     class="hidden flex-col items-center gap-4 rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 p-10 text-center">
 
                     <div class="flex size-14 items-center justify-center rounded-2xl bg-blue1/10 text-blue1">
-                        <svg class="w-7 h-7" fill="none"
-                            stroke="currentColor" stroke-width="1.8"
-                            viewBox="0 0 24 24">
-                            <path stroke-linecap="round"
-                                stroke-linejoin="round"
-                                d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
                         </svg>
                     </div>
 
@@ -214,12 +160,9 @@ export function myCoursesSection() {
                         class="font-pelak font-medium text-xs leading-7 text-slate-500">
                         پس از ثبت‌نام در دوره‌ها یا رزرو رویدادها، اطلاعات آن‌ها در این قسمت نمایش داده می‌شود.
                     </p>
-
                 </div>
-
             </div>
         </div>
-
     </section>
     `;
 }
@@ -392,6 +335,14 @@ export async function initMyCourses() {
             const isCourse = program.type === "course";
             const status = getRegistrationStatus(item);
 
+            // لینک اختصاصی جزئیات هر برنامه
+            const programId = Number(program.id);
+
+            const detailsHref =
+                Number.isInteger(programId) && programId > 0
+                    ? `${PROGRAM_DETAILS_PAGE}?id=${encodeURIComponent(programId)}`
+                    : null;
+
             const price = Number(program.price || 0);
 
             const imageHTML = program.image
@@ -513,6 +464,18 @@ export async function initMyCourses() {
                             </div>
 
                         </div>
+
+                        <!-- Program Details Link -->
+                        ${detailsHref ? `
+                            <a
+                                href="${detailsHref}"
+                                class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-blue1 px-5 py-3.5 font-pelak text-xs font-semibold text-white transition-all duration-200 hover:opacity-90"
+                            >
+                                مشاهده جزئیات برنامه
+                                <span aria-hidden="true">←</span>
+                            </a>
+                        ` : ""}
+
                     </div>
 
                 </article>

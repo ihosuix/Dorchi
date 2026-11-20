@@ -2,27 +2,44 @@
 from django.urls import path
 
 from .views import (
+    # Categories
     CategoryListView,
     AdminCategoryListCreateView,
     AdminCategoryDetailView,
+
+    # Programs
     ProgramListView,
     ProgramCreateView,
     MyProgramsView,
     AdminProgramListView,
     AdminProgramDecisionView,
     AdminProgramDeleteView,
+
+    # User Registrations
     ProgramRegistrationCreateView,
     MyRegistrationsView,
     ProgramRegistrationCancelView,
+
+    # Admin Registrations
     AdminRegistrationListView,
     AdminRegistrationStatsView,
     AdminRegistrationProgramListView,
     AdminProgramRegistrationReportView,
+
+    # Program Edit Requests
+    ProgramEditRequestCreateView,
+    MyProgramEditRequestsView,
+    AdminProgramEditRequestListView,
+    AdminProgramEditDecisionView,
 )
 
 
 urlpatterns = [
+
+    # ==========================================
     # Categories
+    # ==========================================
+
     path(
         'categories/',
         CategoryListView.as_view(),
@@ -41,7 +58,10 @@ urlpatterns = [
         name='admin-category-detail'
     ),
 
+    # ==========================================
     # Programs
+    # ==========================================
+
     path(
         '',
         ProgramListView.as_view(),
@@ -78,7 +98,10 @@ urlpatterns = [
         name='admin-program-delete'
     ),
 
+    # ==========================================
     # User Registrations
+    # ==========================================
+
     path(
         'my-registrations/',
         MyRegistrationsView.as_view(),
@@ -97,7 +120,10 @@ urlpatterns = [
         name='program-registration-cancel'
     ),
 
+    # ==========================================
     # Admin Registrations
+    # ==========================================
+
     path(
         'admin/registrations/',
         AdminRegistrationListView.as_view(),
@@ -121,4 +147,37 @@ urlpatterns = [
         AdminProgramRegistrationReportView.as_view(),
         name='admin-program-registration-report'
     ),
+
+    # ==========================================
+    # Program Edit Requests
+    # ==========================================
+
+    # ارسال درخواست ویرایش توسط برگزارکننده
+    path(
+        '<int:program_id>/edit-request/',
+        ProgramEditRequestCreateView.as_view(),
+        name='program-edit-request-create'
+    ),
+
+    # مشاهده درخواست‌های ویرایش برگزارکننده
+    path(
+        'edit-requests/my/',
+        MyProgramEditRequestsView.as_view(),
+        name='my-program-edit-requests'
+    ),
+
+    # مشاهده درخواست‌های ویرایش توسط مدیر
+    path(
+        'edit-requests/admin/',
+        AdminProgramEditRequestListView.as_view(),
+        name='admin-program-edit-requests'
+    ),
+
+    # تأیید یا رد درخواست ویرایش توسط مدیر
+    path(
+        'edit-requests/admin/<int:pk>/decision/',
+        AdminProgramEditDecisionView.as_view(),
+        name='admin-program-edit-decision'
+    ),
+
 ]

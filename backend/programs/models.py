@@ -121,3 +121,63 @@ class ProgramRegistration(models.Model):
 
     def __str__(self):
         return f'{self.user} - {self.program}'
+
+
+class ProgramEditRequest(models.Model):
+
+    STATUSES = [
+        ('pending', 'در انتظار بررسی'),
+        ('approved', 'تأیید شده'),
+        ('rejected', 'رد شده'),
+    ]
+
+    program = models.ForeignKey(
+        Program,
+        on_delete=models.CASCADE,
+        related_name='edit_requests'
+    )
+
+    organizer = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='program_edit_requests'
+    )
+
+    changes = models.JSONField(default=dict)
+
+    status = models.CharField(
+        max_length=10,
+        choices=STATUSES,
+        default='pending'
+    )
+
+    reviewed_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='reviewed_program_edits'
+    )
+
+    rejection_reason = models.TextField(blank=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    reviewed_at = models.DateTimeField(
+        null=True,
+        blank=True
+    )
+
+    class Meta:
+        ordering = ['-created_at']
+
+        constraints = [
+            models.UniqueConstraint(
+                fields=['program'],
+                condition=models.Q(status='pending'),
+                name='unique_pending_program_edit'
+            )
+        ]
+
+    def __str__(self):
+        return f'{self.program.title} - {self.get_status_display()}'
