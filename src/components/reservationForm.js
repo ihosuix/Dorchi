@@ -1,4 +1,3 @@
-
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, char => ({
         "&": "&amp;",
@@ -45,11 +44,14 @@ export function reservationForm(program) {
                 <a href="./courses.html" class="transition hover:text-blue1">
                     دوره‌ها و رویدادها
                 </a>
+
                 <span class="mx-2">/</span>
+
                 <a href="./program-details.html?id=${encodeURIComponent(program.id)}"
                    class="transition hover:text-blue1">
                     جزئیات برنامه
                 </a>
+
                 <span class="mx-2">/</span>
                 <span class="text-gray-700">ثبت‌نام و رزرو</span>
             </div>
@@ -94,6 +96,7 @@ export function reservationForm(program) {
                                 <h2 class="font-pelak text-lg font-bold text-gray-900">
                                     اطلاعات ثبت‌نام‌کننده
                                 </h2>
+
                                 <p class="mt-1 font-estedad text-xs text-gray-400">
                                     مشخصات خود را با دقت وارد کنید.
                                 </p>
@@ -174,6 +177,7 @@ export function reservationForm(program) {
                                 <h2 class="font-pelak text-lg font-bold text-gray-900">
                                     توضیحات تکمیلی
                                 </h2>
+
                                 <p class="mt-1 font-estedad text-xs text-gray-400">
                                     در صورت نیاز، توضیحات خود را بنویسید.
                                 </p>
@@ -245,6 +249,7 @@ export function reservationForm(program) {
                         <h2 class="font-pelak text-lg font-bold text-gray-900">
                             خلاصه برنامه
                         </h2>
+
                         <p class="mt-1 font-estedad text-xs text-gray-400">
                             مشخصات برنامه انتخاب‌شده
                         </p>
@@ -252,18 +257,18 @@ export function reservationForm(program) {
 
                     ${
                         image
-                        ? `
-                            <img
-                                src="${escapeHTML(image)}"
-                                alt="${escapeHTML(program.title)}"
-                                class="h-48 w-full object-cover"
-                            >
-                        `
-                        : `
-                            <div class="flex h-40 items-center justify-center bg-gradient-to-br from-blue1 to-blue2 text-5xl text-white">
-                                ✦
-                            </div>
-                        `
+                            ? `
+                                <img
+                                    src="${escapeHTML(image)}"
+                                    alt="${escapeHTML(program.title)}"
+                                    class="h-48 w-full object-cover"
+                                >
+                            `
+                            : `
+                                <div class="flex h-40 items-center justify-center bg-gradient-to-br from-blue1 to-blue2 text-5xl text-white">
+                                    ✦
+                                </div>
+                            `
                     }
 
                     <div class="space-y-5 p-5">
@@ -284,6 +289,7 @@ export function reservationForm(program) {
                                 <span class="font-pelak text-xs text-gray-400">
                                     تاریخ شروع
                                 </span>
+
                                 <span class="font-pelak text-xs font-medium text-gray-700">
                                     ${formatDate(program.start_date)}
                                 </span>
@@ -295,6 +301,7 @@ export function reservationForm(program) {
                                 <span class="font-pelak text-xs text-gray-400">
                                     ساعت شروع
                                 </span>
+
                                 <span class="font-pelak text-xs font-medium text-gray-700">
                                     ${escapeHTML(program.start_time || "مشخص نشده")}
                                 </span>
@@ -306,6 +313,7 @@ export function reservationForm(program) {
                                 <span class="font-pelak text-xs text-gray-400">
                                     شیوه برگزاری
                                 </span>
+
                                 <span class="font-pelak text-xs font-medium text-gray-700">
                                     ${program.method === "online" ? "آنلاین" : "حضوری"}
                                 </span>
@@ -317,6 +325,7 @@ export function reservationForm(program) {
                                 <span class="font-pelak text-xs text-gray-400">
                                     محل برگزاری
                                 </span>
+
                                 <span class="max-w-[60%] text-left font-pelak text-xs font-medium text-gray-700">
                                     ${escapeHTML(program.location || "مشخص نشده")}
                                 </span>
@@ -336,6 +345,7 @@ export function reservationForm(program) {
 
                         <div class="flex items-start gap-3 rounded-xl border border-gray-100 p-4">
                             <span class="text-lg text-blue1">ⓘ</span>
+
                             <p class="font-estedad text-xs leading-7 text-gray-500">
                                 اطلاعات این بخش از مشخصات برنامه دریافت شده است.
                                 پیش از تأیید نهایی، آن‌ها را بررسی کنید.
@@ -352,7 +362,7 @@ export function reservationForm(program) {
     `;
 }
 
-export function initReservationForm() {
+export function initReservationForm({ onSuccess } = {}) {
     const form = document.querySelector("#reservation-form");
     const message = document.querySelector("#reservation-message");
     const submitButton = document.querySelector("#reservation-submit");
@@ -363,6 +373,8 @@ export function initReservationForm() {
     const programId = params.get("id");
 
     const API_URL = "http://127.0.0.1:8000/api/programs/";
+
+    const originalButtonHTML = submitButton.innerHTML;
 
     function showMessage(text, type = "error") {
         const styles = {
@@ -425,10 +437,10 @@ export function initReservationForm() {
         const formData = new FormData(form);
 
         const payload = {
-            full_name: formData.get("full_name").trim(),
-            phone: formData.get("phone").trim(),
-            email: formData.get("email").trim(),
-            description: formData.get("description").trim()
+            full_name: String(formData.get("full_name") || "").trim(),
+            phone: String(formData.get("phone") || "").trim(),
+            email: String(formData.get("email") || "").trim(),
+            description: String(formData.get("description") || "").trim()
         };
 
         submitButton.disabled = true;
@@ -457,30 +469,32 @@ export function initReservationForm() {
                 throw new Error(getErrorMessage(data));
             }
 
-            showMessage(
-                data.detail || "ثبت‌نام شما با موفقیت انجام شد.",
-                "success"
-            );
-
             submitButton.innerHTML = `
                 <span>ثبت‌نام با موفقیت انجام شد</span>
                 <span>✓</span>
             `;
 
-            form.querySelectorAll("input, textarea").forEach(input => {
-                input.disabled = true;
-            });
+            if (typeof onSuccess === "function") {
+                onSuccess(data);
+            } else {
+                showMessage(
+                    data.detail || "ثبت‌نام شما با موفقیت انجام شد.",
+                    "success"
+                );
+
+                form.querySelectorAll("input, textarea").forEach(input => {
+                    input.disabled = true;
+                });
+            }
 
         } catch (error) {
             showMessage(
-                error.message || "ارتباط با سرور برقرار نشد. دوباره تلاش کنید."
+                error.message ||
+                "ارتباط با سرور برقرار نشد. دوباره تلاش کنید."
             );
 
             submitButton.disabled = false;
-            submitButton.innerHTML = `
-                <span>ثبت‌نام و رزرو</span>
-                <span>←</span>
-            `;
+            submitButton.innerHTML = originalButtonHTML;
 
             console.error("Registration error:", error);
         }

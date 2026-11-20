@@ -1,6 +1,8 @@
 
 from rest_framework import serializers
 
+from accounts.models import AccountRequest
+
 from .models import (
     Category,
     Program,
@@ -24,12 +26,35 @@ class CategorySerializer(serializers.ModelSerializer):
 # ==========================================
 
 class ProgramSerializer(serializers.ModelSerializer):
-    organizer = serializers.StringRelatedField(read_only=True)
+    organizer = serializers.SerializerMethodField()
 
     category_name = serializers.CharField(
         source='category.name',
         read_only=True
     )
+
+    def get_organizer(self, obj):
+        account_request = AccountRequest.objects.filter(
+            user=obj.organizer,
+            status='approved'
+        ).order_by('-created_at', '-id').first()
+
+        if account_request:
+            organization_name = (
+                account_request.organization_name or ''
+            ).strip()
+
+            if organization_name:
+                return organization_name
+
+            full_name = (
+                account_request.full_name or ''
+            ).strip()
+
+            if full_name:
+                return full_name
+
+        return obj.organizer.username if obj.organizer else None
 
     class Meta:
         model = Program

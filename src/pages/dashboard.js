@@ -7,10 +7,12 @@ import {
 } from "../sections/accountRequest.js";
 
 import { overviewSection } from "../sections/overview.js";
+
 import {
     myCoursesSection,
     initMyCourses
 } from "../sections/myCourses.js";
+
 import { favoritesSection } from "../sections/favorites.js";
 
 import {
@@ -56,6 +58,8 @@ initSupportWidget();
 
 const content = document.querySelector('#dashboard-content');
 
+let currentUserType = null;
+
 
 // دریافت اطلاعات کاربر
 async function loadDashboardUser() {
@@ -91,6 +95,8 @@ async function loadDashboardUser() {
 
         const user = await response.json();
 
+        currentUserType = user.user_type;
+
         const username = document.querySelector('#dashboard-username');
         const userType = document.querySelector('#dashboard-user-type');
 
@@ -105,7 +111,9 @@ async function loadDashboardUser() {
         }
 
         // فعال‌سازی دسترسی‌های برگزارکننده
-        const organizerLinks = document.querySelectorAll('[data-organizer-only]');
+        const organizerLinks = document.querySelectorAll(
+            '[data-organizer-only]'
+        );
 
         organizerLinks.forEach(link => {
             if (user.user_type === 'organizer') {
@@ -138,32 +146,110 @@ async function loadDashboardUser() {
             }
         });
 
+        // بعد از دریافت نقش کاربر، صفحه درخواستی نمایش داده شود
+        const params = new URLSearchParams(window.location.search);
+        const requestedPage = params.get('page') || 'dashboard';
+
+        openDashboardPage(requestedPage, false);
+
     } catch (error) {
         console.error(error);
-    }
-}
 
-loadDashboardUser();
-
-
-// صفحه پیش‌فرض داشبورد
-content.innerHTML = overviewSection();
-
-const dashboardLink = document.querySelector('[data-page="dashboard"]');
-
-if (dashboardLink) {
-    dashboardLink.classList.add('bg-blue1');
-    dashboardLink.querySelector('span')?.classList.add('text-white');
-
-    const dashboardIcon = dashboardLink.querySelector('img');
-
-    if (dashboardIcon) {
-        dashboardIcon.src = dashboardIcon.dataset.iconActive;
+        // در صورت خطای ارتباط، صفحه پیش‌فرض نمایش داده شود
+        openDashboardPage('dashboard', false);
     }
 }
 
 
-// مدیریت صفحات داشبورد با Event Delegation
+// مدیریت نمایش سکشن‌ها
+function openDashboardPage(page, updateUrl = true) {
+
+    if (!Object.prototype.hasOwnProperty.call(pages, page)) {
+        page = 'dashboard';
+    }
+
+    const link = document.querySelector(
+        `[data-page="${page}"]`
+    );
+
+    // جلوگیری از ورود کاربر عادی به سکشن برگزارکنندگان
+    if (
+        link?.hasAttribute('data-organizer-only') &&
+        currentUserType !== 'organizer'
+    ) {
+        page = 'dashboard';
+    }
+
+    // حذف وضعیت فعال تمام گزینه‌ها
+    document.querySelectorAll('[data-page]').forEach(item => {
+        item.classList.remove('bg-blue1');
+
+        item.querySelector('span')?.classList.remove('text-white');
+
+        const icon = item.querySelector('img');
+
+        if (icon?.dataset.iconDefault) {
+            icon.src = icon.dataset.iconDefault;
+        }
+    });
+
+    // فعال‌سازی گزینه انتخاب‌شده
+    const activeLink = document.querySelector(
+        `[data-page="${page}"]`
+    );
+
+    if (activeLink) {
+        activeLink.classList.add('bg-blue1');
+
+        activeLink.querySelector('span')?.classList.add('text-white');
+
+        const activeIcon = activeLink.querySelector('img');
+
+        if (activeIcon?.dataset.iconActive) {
+            activeIcon.src = activeIcon.dataset.iconActive;
+        }
+    }
+
+    // نمایش محتوای سکشن
+    content.innerHTML = pages[page]();
+
+    // مقداردهی اولیه سکشن‌ها
+    if (page === 'myCourses') {
+        initMyCourses();
+    }
+
+    if (page === 'createEvent') {
+        initCreateEvent();
+    }
+
+    if (page === 'accountRequest') {
+        initAccountRequest();
+    }
+
+    if (page === 'manageEvents') {
+        initManageEvents();
+    }
+
+    if (page === 'notifications') {
+        initNotifications();
+    }
+
+    // به‌روزرسانی آدرس مرورگر
+    if (updateUrl) {
+        const url = new URL(window.location.href);
+
+        if (page === 'dashboard') {
+            url.searchParams.delete('page');
+        } else {
+            url.searchParams.set('page', page);
+        }
+
+        window.history.pushState({ page }, '', url);
+    }
+}
+
+
+// مدیریت کلیک روی گزینه‌های سایدبار
 document.addEventListener('click', (event) => {
 
     const link = event.target.closest('[data-page]');
@@ -172,60 +258,26 @@ document.addEventListener('click', (event) => {
 
     event.preventDefault();
 
+    if (
+        link.hasAttribute('data-organizer-only') &&
+        currentUserType !== 'organizer'
+    ) {
+        return;
+    }
+
     const page = link.dataset.page;
 
-    // پاک کردن وضعیت فعال از تمام لینک‌ها
-    document.querySelectorAll('[data-page]').forEach(item => {
-        item.classList.remove('bg-blue1');
-        item.querySelector('span')?.classList.remove('text-white');
+    openDashboardPage(page);
+});
 
-        const icon = item.querySelector('img');
 
-        if (icon) {
-            icon.src = icon.dataset.iconDefault;
-        }
-    });
+// مدیریت دکمه‌های عقب و جلو مرورگر
+window.addEventListener('popstate', () => {
+    const params = new URLSearchParams(window.location.search);
 
-    // فعال کردن لینک انتخاب‌شده
-    link.classList.add('bg-blue1');
-    link.querySelector('span')?.classList.add('text-white');
+    const page = params.get('page') || 'dashboard';
 
-    const activeIcon = link.querySelector('img');
-
-    if (activeIcon) {
-        activeIcon.src = activeIcon.dataset.iconActive;
-    }
-
-    // نمایش صفحه
-    if (pages[page]) {
-
-        content.innerHTML = pages[page]();
-
-        if (page === 'myCourses') {
-            initMyCourses();
-        }
-
-        // مقداردهی اولیه فرم ایجاد دوره و رویداد
-        if (page === 'createEvent') {
-            initCreateEvent();
-        }
-
-        // مقداردهی اولیه فرم درخواست تغییر حساب
-        if (page === 'accountRequest') {
-            initAccountRequest();
-        }
-
-        // مقداردهی اولیه مدیریت دوره‌ها و رویدادها
-        if (page === 'manageEvents') {
-            initManageEvents();
-        }
-
-        // دریافت و نمایش اعلان‌های کاربر از بک‌اند
-        if (page === 'notifications') {
-            initNotifications();
-        }
-    }
-
+    openDashboardPage(page, false);
 });
 
 
@@ -264,7 +316,12 @@ if (logoutButton) {
 
         } catch (error) {
             console.error(error);
+
             alert('خروج از حساب انجام نشد. دوباره تلاش کنید.');
         }
     });
 }
+
+
+// اجرای اولیه
+loadDashboardUser();

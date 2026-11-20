@@ -1,4 +1,3 @@
-
 import "../style.css";
 
 import { header, initHeader } from "../components/header.js";
@@ -15,6 +14,7 @@ import {
 } from "../components/support/supportWidget.js";
 
 const API_URL = "http://127.0.0.1:8000/api/programs/";
+const MY_COURSES_URL = "/src/pages/dashboard.html?page=myCourses";
 
 document.querySelector("#header").innerHTML = header();
 initHeader();
@@ -47,12 +47,12 @@ function showError(title, description = "") {
 
             ${
                 description
-                ? `
-                    <p class="mb-6 font-estedad text-sm leading-7 text-gray-500">
-                        ${escapeHTML(description)}
-                    </p>
-                `
-                : ""
+                    ? `
+                        <p class="mb-6 font-estedad text-sm leading-7 text-gray-500">
+                            ${escapeHTML(description)}
+                        </p>
+                    `
+                    : ""
             }
 
             <a href="./courses.html"
@@ -63,40 +63,88 @@ function showError(title, description = "") {
     `;
 }
 
-function showAlreadyRegistered(program) {
+function showRegistrationResult(program, alreadyRegistered = false) {
+    const isCourse = program.type === "course";
+
+    const programType = isCourse ? "دوره" : "رویداد";
+
+    const title = alreadyRegistered
+        ? "شما قبلاً ثبت‌نام کرده‌اید"
+        : isCourse
+            ? "ثبت‌نام شما با موفقیت انجام شد"
+            : "رزرو شما با موفقیت انجام شد";
+
+    const description = alreadyRegistered
+        ? `شما قبلاً در ${programType} موردنظر ثبت‌نام کرده‌اید و اطلاعات آن در حساب کاربری شما موجود است.`
+        : `درخواست شما برای شرکت در این ${programType} با موفقیت ثبت شد و اطلاعات آن در حساب کاربری شما قابل مشاهده است.`;
+
     container.innerHTML = `
-        <div class="mx-auto max-w-2xl py-28 text-center">
+        <section class="mx-auto max-w-2xl py-20 text-center">
 
-            <div class="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-green-50 text-2xl text-green-600">
-                ✓
+            <div class="rounded-3xl border border-gray-100 bg-white px-6 py-12 shadow-sm md:px-12">
+
+                <div class="mx-auto mb-7 flex h-20 w-20 items-center justify-center rounded-full bg-green-50">
+                    <div class="flex h-12 w-12 items-center justify-center rounded-full bg-green-100 text-2xl text-green-600">
+                        ✓
+                    </div>
+                </div>
+
+                <h1 class="mb-4 font-pelak text-xl font-bold text-gray-900 md:text-2xl">
+                    ${title}
+                </h1>
+
+                <p class="mx-auto mb-8 max-w-lg font-estedad text-sm leading-8 text-gray-500">
+                    ${escapeHTML(description)}
+                </p>
+
+                <div class="mb-8 rounded-2xl border border-gray-100 bg-gray-50 p-6 text-right">
+
+                    <span class="mb-3 block font-pelak text-xs text-gray-400">
+                        ${isCourse ? "دوره ثبت‌شده" : "رویداد رزروشده"}
+                    </span>
+
+                    <h2 class="font-pelak text-base font-semibold leading-8 text-gray-800">
+                        ${escapeHTML(program.title)}
+                    </h2>
+
+                </div>
+
+                <div class="flex flex-col justify-center gap-3 sm:flex-row">
+
+                    <a
+                        href="${MY_COURSES_URL}"
+                        class="inline-flex items-center justify-center rounded-xl bg-blue1 px-7 py-3.5 font-pelak text-sm font-medium text-white transition hover:opacity-90"
+                    >
+                        مشاهده دوره‌های من
+                    </a>
+
+                    <a
+                        href="./program-details.html?id=${encodeURIComponent(program.id)}"
+                        class="inline-flex items-center justify-center rounded-xl border border-gray-200 px-7 py-3.5 font-pelak text-sm text-gray-600 transition hover:bg-gray-50"
+                    >
+                        مشاهده جزئیات برنامه
+                    </a>
+
+                </div>
+
             </div>
 
-            <h2 class="mb-4 font-pelak text-xl font-bold text-gray-800">
-                قبلاً در این برنامه ثبت‌نام کرده‌اید
-            </h2>
+            <a
+                href="./courses.html"
+                class="mt-7 inline-flex font-pelak text-sm text-gray-500 transition hover:text-blue1"
+            >
+                بازگشت به دوره‌ها و رویدادها
+            </a>
 
-            <p class="mb-8 font-estedad text-sm leading-8 text-gray-500">
-                ثبت‌نام شما برای
-                <span class="font-bold text-gray-700">
-                    ${escapeHTML(program.title)}
-                </span>
-                با موفقیت ثبت شده است. برای مشاهده اطلاعات ثبت‌نام خود می‌توانید به بخش دوره‌های من مراجعه کنید.
-            </p>
-
-            <div class="flex flex-wrap justify-center gap-3">
-                <a href="../pages/dashboard.html"
-                   class="rounded-xl bg-blue1 px-6 py-3 font-pelak text-sm text-white transition hover:opacity-90">
-                    مشاهده دوره‌های من
-                </a>
-
-                <a href="./courses.html"
-                   class="rounded-xl border border-gray-200 px-6 py-3 font-pelak text-sm text-gray-600 transition hover:bg-gray-50">
-                    بازگشت به برنامه‌ها
-                </a>
-            </div>
-
-        </div>
+        </section>
     `;
+
+    document.title = `وضعیت ثبت‌نام ${program.title} | دورچی`;
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 }
 
 async function getUserRegistration(programId) {
@@ -168,14 +216,17 @@ async function loadProgram() {
         const existingRegistration = await getUserRegistration(programId);
 
         if (existingRegistration) {
-            showAlreadyRegistered(program);
-            document.title = `وضعیت ثبت‌نام ${program.title} | دورچی`;
+            showRegistrationResult(program, true);
             return;
         }
 
         container.innerHTML = reservationForm(program);
 
-        initReservationForm();
+        initReservationForm({
+            onSuccess: () => {
+                showRegistrationResult(program, false);
+            }
+        });
 
         document.title = `ثبت‌نام و رزرو ${program.title} | دورچی`;
 
