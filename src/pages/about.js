@@ -17,8 +17,10 @@ document.querySelector("#footer").innerHTML = footer();
 const page = document.querySelector("#about-page");
 
 const COURSES_URL = "/src/pages/courses.html";
+const SERVICES_URL = "/src/pages/services.html";
 
 const LOCATION_NAME = "دانشگاه ملی مهارت دختران اصفهان";
+
 const LOCATION_QUERY = encodeURIComponent(
     `${LOCATION_NAME}، اصفهان، ایران`
 );
@@ -73,7 +75,7 @@ const icons = {
             stroke-linecap="round" stroke-linejoin="round">
             <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
             <circle cx="9" cy="7" r="4"/>
-            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M22 21v-2a4 4 0 0 1 3-3.87"/>
             <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
         </svg>
     `,
@@ -115,14 +117,6 @@ const icons = {
         </svg>
     `,
 
-    message: `
-        <svg width="25" height="25" viewBox="0 0 24 24"
-            fill="none" stroke="currentColor" stroke-width="1.7"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/>
-        </svg>
-    `,
-
     external: `
         <svg width="18" height="18" viewBox="0 0 24 24"
             fill="none" stroke="currentColor" stroke-width="1.8"
@@ -136,16 +130,19 @@ const icons = {
 
 const values = [
     {
+        number: "۰۱",
         icon: icons.book,
         title: "یادگیری در دسترس",
         description: "پیدا کردن فرصت‌های یادگیری نباید سخت و زمان‌بر باشه. دورچی کمک می‌کنه برنامه‌های مختلف رو راحت‌تر پیدا و بررسی کنی."
     },
     {
+        number: "۰۲",
         icon: icons.users,
         title: "ارتباط بهتر",
         description: "شرکت‌کنندگان و برگزارکنندگان به یک فضای مشخص برای ثبت‌نام، انتشار برنامه‌ها و مدیریت اطلاعات نیاز دارن."
     },
     {
+        number: "۰۳",
         icon: icons.target,
         title: "تجربه ساده‌تر",
         description: "هدف ما کم کردن مراحل اضافی و ارائه اطلاعات روشنه تا کاربر بدونه چه برنامه‌ای انتخاب می‌کنه و چطور باید در اون شرکت کنه."
@@ -171,44 +168,59 @@ const features = [
 ];
 
 function valueCard(item, index) {
+    const featured = index === 1;
+
     return `
         <article
-            class="flex h-full flex-col rounded-2xl
-            border border-gray-200 bg-white p-7"
+            class="flex h-full flex-col rounded-[24px] p-7
+            ${featured
+                ? "bg-blue1 text-white"
+                : "border border-gray-200 bg-white text-gray-900"
+            }"
         >
-            <div class="mb-7 flex items-center justify-between">
+            <div class="mb-10 flex items-center justify-between">
+
                 <div
                     class="flex h-13 w-13 items-center justify-center
-                    rounded-xl bg-blue2 text-blue1"
+                    rounded-2xl
+                    ${featured
+                        ? "bg-white/15 text-white"
+                        : "bg-blue2 text-blue1"
+                    }"
                 >
                     ${item.icon}
                 </div>
 
-                <span class="font-pelak text-xs text-gray-400">
-                    ۰${index + 1}
+                <span
+                    class="font-pelak text-sm
+                    ${featured ? "text-white/60" : "text-gray-300"}"
+                >
+                    ${item.number}
                 </span>
+
             </div>
 
-            <h3
-                class="mb-4 font-pelak text-base
-                font-semibold text-gray-900"
-            >
+            <h3 class="font-pelak text-base font-semibold">
                 ${item.title}
             </h3>
 
             <p
-                class="font-estedad text-sm
-                leading-8 text-gray-500"
+                class="mt-4 font-estedad text-sm leading-8
+                ${featured ? "text-white/75" : "text-gray-500"}"
             >
                 ${item.description}
             </p>
+
         </article>
     `;
 }
 
-function featureRow(item) {
+function featureRow(item, index) {
     return `
-        <div class="flex items-start gap-4">
+        <div
+            class="flex items-start gap-5
+            ${index !== 0 ? "border-t border-gray-200 pt-7" : ""}"
+        >
 
             <div
                 class="flex h-12 w-12 shrink-0 items-center
@@ -235,11 +247,14 @@ function renderAboutPage() {
     page.innerHTML = `
 
         <!-- Hero -->
-        <section class="border-b border-gray-100 bg-white">
+        <section class="overflow-hidden">
 
             <div class="site-container px-5 py-16 md:py-24 xl:px-0">
 
-                <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+                <div
+                    class="grid grid-cols-1 items-center gap-12
+                    lg:grid-cols-12 lg:gap-16"
+                >
 
                     <div class="lg:col-span-7">
 
@@ -260,7 +275,7 @@ function renderAboutPage() {
 
                         <p
                             class="mt-6 max-w-[630px] font-estedad
-                            text-sm leading-9 text-gray-500"
+                            text-sm leading-9 text-gray-600"
                         >
                             دورچی یک سامانه برای معرفی، ثبت‌نام و مدیریت
                             دوره‌ها و رویدادهاست. اینجا تلاش می‌کنیم
@@ -271,7 +286,7 @@ function renderAboutPage() {
 
                         <p
                             class="mt-4 max-w-[630px] font-estedad
-                            text-sm leading-9 text-gray-500"
+                            text-sm leading-9 text-gray-600"
                         >
                             از بررسی اطلاعات یک دوره تا ثبت‌نام و
                             پیگیری برنامه‌ها، بخش‌های مختلف دورچی
@@ -296,7 +311,7 @@ function renderAboutPage() {
                                 href="#our-story"
                                 class="inline-flex min-h-12 items-center
                                 justify-center rounded-xl border
-                                border-gray-200 px-6 py-3
+                                border-blue1/15 bg-white px-6 py-3
                                 font-pelak text-sm text-gray-700
                                 transition hover:border-blue1 hover:text-blue1"
                             >
@@ -311,88 +326,105 @@ function renderAboutPage() {
                     <div class="lg:col-span-5">
 
                         <div
-                            class="relative rounded-[28px]
-                            border border-gray-200 bg-[#F8FAFF]
-                            p-6 sm:p-8"
+                            class="relative overflow-hidden
+                            rounded-[28px] bg-blue1 p-7 text-white
+                            sm:p-9"
                         >
 
                             <div
-                                class="rounded-2xl bg-blue1
-                                p-7 text-white"
-                            >
+                                class="absolute -left-20 -top-20
+                                h-60 w-60 rounded-full
+                                border border-white/10"
+                            ></div>
 
-                                <div class="mb-9 flex items-center justify-between">
+                            <div
+                                class="absolute -left-8 -top-8
+                                h-36 w-36 rounded-full
+                                border border-white/10"
+                            ></div>
 
-                                    <span class="font-pelak text-xs text-white/75">
-                                        درباره دورچی
+                            <div class="relative z-10">
+
+                                <div class="flex items-center justify-between">
+
+                                    <span class="font-pelak text-xs text-white/65">
+                                        دورچی / درباره ما
                                     </span>
 
-                                    <span class="text-white/80">
+                                    <span
+                                        class="flex h-11 w-11 items-center
+                                        justify-center rounded-xl
+                                        bg-white/15 text-white"
+                                    >
                                         ${icons.book}
                                     </span>
 
                                 </div>
 
-                                <h2
-                                    class="max-w-xs font-pelak text-xl
-                                    font-semibold leading-[1.9]"
-                                >
-                                    یک مسیر مشخص برای یادگیری و برگزاری
-                                </h2>
+                                <div class="mt-14">
 
-                                <p
-                                    class="mt-4 font-estedad text-sm
-                                    leading-8 text-white/75"
-                                >
-                                    از پیدا کردن برنامه مناسب تا
-                                    مدیریت ثبت‌نام‌ها.
-                                </p>
-
-                            </div>
-
-                            <div class="mt-4 grid grid-cols-2 gap-4">
-
-                                <div
-                                    class="rounded-2xl border
-                                    border-gray-200 bg-white p-5"
-                                >
-
-                                    <div class="mb-5 text-blue1">
-                                        ${icons.book}
-                                    </div>
-
-                                    <p class="font-pelak text-sm font-semibold">
-                                        یادگیری
-                                    </p>
+                                    <h2
+                                        class="font-pelak text-2xl
+                                        font-semibold leading-[1.9]"
+                                    >
+                                        یک مسیر مشخص
+                                        <br>
+                                        برای یادگیری و برگزاری
+                                    </h2>
 
                                     <p
-                                        class="mt-2 font-estedad text-xs
-                                        leading-7 text-gray-500"
+                                        class="mt-5 max-w-sm font-estedad
+                                        text-sm leading-8 text-white/70"
                                     >
-                                        پیدا کردن فرصت‌های تازه
+                                        از پیدا کردن برنامه مناسب تا
+                                        مدیریت ثبت‌نام‌ها.
                                     </p>
 
                                 </div>
 
                                 <div
-                                    class="rounded-2xl border
-                                    border-gray-200 bg-white p-5"
+                                    class="mt-12 grid grid-cols-2 gap-3"
                                 >
 
-                                    <div class="mb-5 text-blue1">
-                                        ${icons.users}
+                                    <div
+                                        class="rounded-2xl border
+                                        border-white/15 bg-white/10 p-5"
+                                    >
+                                        <div class="mb-5 text-white">
+                                            ${icons.book}
+                                        </div>
+
+                                        <p class="font-pelak text-sm font-semibold">
+                                            یادگیری
+                                        </p>
+
+                                        <p
+                                            class="mt-2 font-estedad text-xs
+                                            leading-7 text-white/65"
+                                        >
+                                            پیدا کردن فرصت‌های تازه
+                                        </p>
                                     </div>
 
-                                    <p class="font-pelak text-sm font-semibold">
-                                        برگزاری
-                                    </p>
-
-                                    <p
-                                        class="mt-2 font-estedad text-xs
-                                        leading-7 text-gray-500"
+                                    <div
+                                        class="rounded-2xl border
+                                        border-white/15 bg-white/10 p-5"
                                     >
-                                        مدیریت برنامه‌ها و شرکت‌کنندگان
-                                    </p>
+                                        <div class="mb-5 text-white">
+                                            ${icons.users}
+                                        </div>
+
+                                        <p class="font-pelak text-sm font-semibold">
+                                            برگزاری
+                                        </p>
+
+                                        <p
+                                            class="mt-2 font-estedad text-xs
+                                            leading-7 text-white/65"
+                                        >
+                                            مدیریت برنامه‌ها و شرکت‌کنندگان
+                                        </p>
+                                    </div>
 
                                 </div>
 
@@ -410,13 +442,17 @@ function renderAboutPage() {
 
 
         <!-- Our Story -->
-        <section id="our-story" class="py-20 md:py-24">
+        <section id="our-story" class="py-20 md:py-24 bg-[#F7F9FE]">
 
             <div class="site-container px-5 xl:px-0">
 
-                <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
+                <div
+                    class="grid grid-cols-1 items-center gap-12
+                    lg:grid-cols-12 lg:gap-20"
+                >
 
-                    <div>
+                    <!-- Story Content -->
+                    <div class="lg:col-span-7">
 
                         <p class="mb-4 font-pelak text-sm text-blue1">
                             داستان دورچی
@@ -463,72 +499,86 @@ function renderAboutPage() {
 
                     </div>
 
-                    <div
-                        class="rounded-[26px] border
-                        border-gray-200 bg-[#F8FAFF] p-6 sm:p-9"
-                    >
+                    <!-- Mission Panel -->
+                    <div class="lg:col-span-5">
 
-                        <div class="mb-8 flex items-center gap-3">
+                        <div
+                            class="rounded-[26px] bg-[#172B67]
+                            p-7 text-white sm:p-9"
+                        >
 
                             <div
-                                class="flex h-12 w-12 items-center
-                                justify-center rounded-xl
-                                bg-blue1 text-white"
+                                class="mb-8 flex h-13 w-13
+                                items-center justify-center
+                                rounded-2xl bg-white/15"
                             >
                                 ${icons.target}
                             </div>
 
-                            <div>
-                                <h3 class="font-pelak text-base font-semibold">
-                                    هدف ما
-                                </h3>
-
-                                <p class="mt-1 font-estedad text-xs text-gray-500">
-                                    ساده‌تر کردن مسیر شرکت و برگزاری
-                                </p>
-                            </div>
-
-                        </div>
-
-                        <div class="space-y-5">
-
-                            <div
-                                class="flex items-start gap-3
-                                rounded-xl bg-white p-5"
+                            <h3
+                                class="font-pelak text-xl
+                                font-semibold leading-relaxed"
                             >
-                                <span class="mt-1 shrink-0 text-blue1">
-                                    ${icons.check}
-                                </span>
+                                هدف ما
+                            </h3>
 
-                                <p class="font-estedad text-sm leading-8 text-gray-600">
-                                    دسترسی ساده‌تر به اطلاعات دوره‌ها و رویدادها
-                                </p>
-                            </div>
-
-                            <div
-                                class="flex items-start gap-3
-                                rounded-xl bg-white p-5"
+                            <p
+                                class="mt-3 font-estedad text-sm
+                                leading-8 text-white/70"
                             >
-                                <span class="mt-1 shrink-0 text-blue1">
-                                    ${icons.check}
-                                </span>
+                                ساده‌تر کردن مسیر شرکت در
+                                برنامه‌ها و مدیریت برگزاری اون‌ها.
+                            </p>
 
-                                <p class="font-estedad text-sm leading-8 text-gray-600">
-                                    مشخص بودن مراحل ثبت‌نام و پیگیری
-                                </p>
-                            </div>
+                            <div class="my-8 h-px bg-white/15"></div>
 
-                            <div
-                                class="flex items-start gap-3
-                                rounded-xl bg-white p-5"
-                            >
-                                <span class="mt-1 shrink-0 text-blue1">
-                                    ${icons.check}
-                                </span>
+                            <div class="space-y-5">
 
-                                <p class="font-estedad text-sm leading-8 text-gray-600">
-                                    مدیریت منظم‌تر برنامه‌ها برای برگزارکنندگان
-                                </p>
+                                <div class="flex items-start gap-3">
+
+                                    <span class="mt-1 shrink-0 text-[#FFD220]">
+                                        ${icons.check}
+                                    </span>
+
+                                    <p
+                                        class="font-estedad text-sm
+                                        leading-8 text-white/85"
+                                    >
+                                        دسترسی ساده‌تر به اطلاعات دوره‌ها و رویدادها
+                                    </p>
+
+                                </div>
+
+                                <div class="flex items-start gap-3">
+
+                                    <span class="mt-1 shrink-0 text-[#FFD220]">
+                                        ${icons.check}
+                                    </span>
+
+                                    <p
+                                        class="font-estedad text-sm
+                                        leading-8 text-white/85"
+                                    >
+                                        مشخص بودن مراحل ثبت‌نام و پیگیری
+                                    </p>
+
+                                </div>
+
+                                <div class="flex items-start gap-3">
+
+                                    <span class="mt-1 shrink-0 text-[#FFD220]">
+                                        ${icons.check}
+                                    </span>
+
+                                    <p
+                                        class="font-estedad text-sm
+                                        leading-8 text-white/85"
+                                    >
+                                        مدیریت منظم‌تر برنامه‌ها برای برگزارکنندگان
+                                    </p>
+
+                                </div>
+
                             </div>
 
                         </div>
@@ -543,11 +593,11 @@ function renderAboutPage() {
 
 
         <!-- Values -->
-        <section class="bg-[#F8FAFF] py-20 md:py-24">
+        <section class=" py-20 md:py-24">
 
             <div class="site-container px-5 xl:px-0">
 
-                <div class="mb-10 max-w-2xl">
+                <div class="mb-11 max-w-2xl">
 
                     <p class="mb-3 font-pelak text-sm text-blue1">
                         نگاه ما به دورچی
@@ -581,13 +631,16 @@ function renderAboutPage() {
 
 
         <!-- What We Do -->
-        <section class="py-20 md:py-24">
+        <section class="py-20 md:py-24 bg-[#F7F9FE]">
 
             <div class="site-container px-5 xl:px-0">
 
-                <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
+                <div
+                    class="grid grid-cols-1 items-center gap-12
+                    lg:grid-cols-12 lg:gap-20"
+                >
 
-                    <div>
+                    <div class="lg:col-span-5">
 
                         <p class="mb-4 font-pelak text-sm text-blue1">
                             دورچی در عمل
@@ -601,8 +654,8 @@ function renderAboutPage() {
                         </h2>
 
                         <p
-                            class="mt-5 max-w-xl font-estedad
-                            text-sm leading-9 text-gray-500"
+                            class="mt-5 font-estedad text-sm
+                            leading-9 text-gray-500"
                         >
                             یک طرف کسانی هستن که می‌خوان
                             در برنامه‌ای شرکت کنن؛ طرف دیگه
@@ -612,7 +665,7 @@ function renderAboutPage() {
                         </p>
 
                         <a
-                            href="/src/pages/services.html"
+                            href="${SERVICES_URL}"
                             class="mt-8 inline-flex min-h-12
                             items-center justify-center gap-2
                             rounded-xl border border-blue1/20
@@ -625,8 +678,20 @@ function renderAboutPage() {
 
                     </div>
 
-                    <div class="space-y-7">
-                        ${features.map(featureRow).join("")}
+                    <div class="lg:col-span-7">
+
+                        <div
+                            class="rounded-[26px] border
+                            border-gray-200 bg-[#F7F9FE]
+                            p-7 sm:p-9"
+                        >
+
+                            <div class="space-y-7">
+                                ${features.map(featureRow).join("")}
+                            </div>
+
+                        </div>
+
                     </div>
 
                 </div>
@@ -637,11 +702,11 @@ function renderAboutPage() {
 
 
         <!-- Location -->
-        <section id="location" class="bg-[#F8FAFF] py-20 md:py-24">
+        <section id="location" class=" py-20 md:py-24">
 
             <div class="site-container px-5 xl:px-0">
 
-                <div class="mb-10 max-w-2xl">
+                <div class="mb-11 max-w-2xl">
 
                     <p class="mb-3 font-pelak text-sm text-blue1">
                         موقعیت مکانی
@@ -656,7 +721,7 @@ function renderAboutPage() {
 
                     <p
                         class="mt-4 font-estedad text-sm
-                        leading-8 text-gray-500"
+                        leading-8 text-gray-600"
                     >
                         محل فعالیت معرفی‌شده برای دورچی در
                         دانشگاه ملی مهارت دختران اصفهانه.
@@ -667,8 +732,8 @@ function renderAboutPage() {
 
                 <div
                     class="overflow-hidden rounded-[28px]
-                    border border-gray-200 bg-white
-                    shadow-[0_14px_45px_rgba(15,23,42,0.04)]"
+                    border border-blue1/10 bg-white
+                    shadow-[0_15px_45px_rgba(43,86,221,0.06)]"
                 >
 
                     <div class="grid grid-cols-1 lg:grid-cols-12">
@@ -676,51 +741,51 @@ function renderAboutPage() {
                         <!-- Location Information -->
                         <div
                             class="flex flex-col justify-between
-                            p-7 md:p-10 lg:col-span-4"
+                            bg-[#172B67] p-7 text-white
+                            md:p-10 lg:col-span-4"
                         >
 
                             <div>
 
                                 <div
-                                    class="mb-7 flex h-14 w-14
+                                    class="mb-9 flex h-14 w-14
                                     items-center justify-center
-                                    rounded-2xl bg-blue2 text-blue1"
+                                    rounded-2xl bg-white/15"
                                 >
                                     ${icons.location}
                                 </div>
 
                                 <span
                                     class="font-pelak text-xs
-                                    font-medium text-blue1"
+                                    text-[#FFD220]"
                                 >
                                     محل فعالیت دورچی
                                 </span>
 
                                 <h3
                                     class="mt-4 font-pelak text-xl
-                                    font-semibold leading-[1.9]
-                                    text-gray-900"
+                                    font-semibold leading-[1.9]"
                                 >
                                     دانشگاه ملی مهارت
                                     <br>
                                     دختران اصفهان
                                 </h3>
 
-                                <div class="my-7 h-px bg-gray-100"></div>
+                                <div class="my-8 h-px bg-white/15"></div>
 
-                                <div class="space-y-5">
+                                <div class="space-y-6">
 
                                     <div>
                                         <span
                                             class="block font-pelak
-                                            text-xs text-gray-400"
+                                            text-xs text-white/50"
                                         >
                                             شهر
                                         </span>
 
                                         <p
                                             class="mt-2 font-pelak
-                                            text-sm font-medium text-gray-800"
+                                            text-sm font-medium"
                                         >
                                             اصفهان، ایران
                                         </p>
@@ -729,15 +794,14 @@ function renderAboutPage() {
                                     <div>
                                         <span
                                             class="block font-pelak
-                                            text-xs text-gray-400"
+                                            text-xs text-white/50"
                                         >
                                             محل فعالیت
                                         </span>
 
                                         <p
                                             class="mt-2 font-pelak
-                                            text-sm font-medium
-                                            leading-8 text-gray-800"
+                                            text-sm font-medium leading-8"
                                         >
                                             دانشگاه ملی مهارت دختران اصفهان
                                         </p>
@@ -747,7 +811,7 @@ function renderAboutPage() {
 
                             </div>
 
-                            <div class="mt-9">
+                            <div class="mt-10">
 
                                 <a
                                     href="${MAP_DIRECTIONS_URL}"
@@ -755,9 +819,10 @@ function renderAboutPage() {
                                     rel="noopener noreferrer"
                                     class="inline-flex min-h-12 w-full
                                     items-center justify-center gap-3
-                                    rounded-xl bg-blue1 px-6 py-3
-                                    font-pelak text-sm text-white
-                                    transition hover:opacity-90"
+                                    rounded-xl bg-white px-5 py-3
+                                    font-pelak text-sm font-medium
+                                    text-[#172B67] transition
+                                    hover:bg-blue2"
                                 >
                                     ${icons.compass}
                                     مشاهده مسیر روی نقشه
@@ -767,9 +832,9 @@ function renderAboutPage() {
                                 <p
                                     class="mt-4 text-center
                                     font-estedad text-xs
-                                    leading-7 text-gray-400"
+                                    leading-7 text-white/45"
                                 >
-                                    نقشه در سرویس Google Maps باز می‌شود.
+                                    نقشه در Google Maps باز می‌شود.
                                 </p>
 
                             </div>
@@ -778,11 +843,9 @@ function renderAboutPage() {
 
                         <!-- Interactive Map -->
                         <div
-                            class="relative min-h-[380px]
-                            overflow-hidden border-t
-                            border-gray-200 bg-[#E9EEF5]
-                            lg:col-span-8 lg:min-h-[510px]
-                            lg:border-r lg:border-t-0"
+                            class="relative min-h-[390px]
+                            overflow-hidden bg-[#E9EEF5]
+                            lg:col-span-8 lg:min-h-[540px]"
                         >
 
                             <iframe
@@ -798,7 +861,7 @@ function renderAboutPage() {
                             <div
                                 class="pointer-events-none absolute
                                 bottom-5 right-5 left-5
-                                sm:left-auto sm:max-w-[310px]"
+                                sm:left-auto sm:max-w-[320px]"
                             >
 
                                 <div
@@ -886,7 +949,7 @@ function renderAboutPage() {
                         href="${COURSES_URL}"
                         class="inline-flex min-h-12 shrink-0
                         items-center justify-center gap-2
-                        rounded-xl bg-white px-7 py-3
+                        self-start rounded-xl bg-white px-7 py-3
                         font-pelak text-sm font-medium
                         text-blue1 transition hover:bg-blue2"
                     >
