@@ -1,5 +1,6 @@
 
 from django.contrib.auth.models import User
+from django.db import transaction
 from django.db.models import Case, When, Value, IntegerField
 from django.shortcuts import get_object_or_404
 
@@ -8,12 +9,16 @@ from rest_framework.permissions import AllowAny, IsAuthenticated, IsAdminUser
 from rest_framework.authtoken.views import ObtainAuthToken
 from rest_framework.views import APIView
 from rest_framework.response import Response
+from rest_framework.parsers import JSONParser, MultiPartParser, FormParser
 
 from .serializers import (
     RegisterSerializer,
     AccountRequestSerializer,
-    AdminUserSerializer
+    AdminUserSerializer,
+    UserProfileSerializer,
+    ChangePasswordSerializer
 )
+
 from .models import AccountRequest, UserProfile
 
 from notifications.models import Notification
@@ -33,6 +38,7 @@ class LogoutView(APIView):
 
     def post(self, request):
         request.user.auth_token.delete()
+
         return Response(
             {'message': 'با موفقیت خارج شدید.'},
             status=status.HTTP_200_OK
@@ -119,18 +125,73 @@ class AccountRequestDecisionView(APIView):
         }, status=status.HTTP_200_OK)
 
 
+# دریافت و ویرایش اطلاعات پروفایل
 class CurrentUserView(APIView):
     permission_classes = [IsAuthenticated]
+    parser_classes = [JSONParser, MultiPartParser, FormParser]
 
-    def get(self, request):
+    def get_profile(self, request):
         profile, created = UserProfile.objects.get_or_create(
             user=request.user
         )
+        return profile
+
+    def get(self, request):
+        profile = self.get_profile(request)
+
+        serializer = UserProfileSerializer(
+            profile,
+            context={'request': request}
+        )
+
+        return Response(
+            serializer.data,
+            status=status.HTTP_200_OK
+        )
+
+    @transaction.atomic
+    def patch(self, request):
+        profile = self.get_profile(request)
+
+        serializer = UserProfileSerializer(
+            profile,
+            data=request.data,
+            partial=True,
+            context={'request': request}
+        )
+
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
 
         return Response({
-            'username': request.user.username,
-            'user_type': profile.user_type
-        })
+            'message': 'اطلاعات حساب با موفقیت به‌روزرسانی شد.',
+            'user': serializer.data
+        }, status=status.HTTP_200_OK)
+
+
+# تغییر رمز عبور
+class ChangePasswordView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        serializer = ChangePasswordSerializer(
+            data=request.data,
+            context={'request': request}
+        )
+
+        serializer.is_valid(raise_exception=True)
+
+        user = request.user
+
+        user.set_password(
+            serializer.validated_data['new_password']
+        )
+
+        user.save(update_fields=['password'])
+
+        return Response({
+            'message': 'رمز عبور با موفقیت تغییر کرد.'
+        }, status=status.HTTP_200_OK)
 
 
 class MyAccountRequestView(APIView):
