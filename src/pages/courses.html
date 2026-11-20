@@ -1,79 +1,232 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../style.css">
-    <title>دوره و رویدادها | دورچی</title>
+    <title>دوره‌ها و رویدادها | دورچی</title>
+    <meta name="description" content="مشاهده و جست‌وجوی دوره‌ها و رویدادهای آموزشی دورچی">
 </head>
-<body>
+
+<body class="bg-white text-gray-900">
 
     <div id="header"></div>
 
+    <main class="page-entrance">
 
-    <main class="mt-20 site-container page-entrance">
+        <!-- Page introduction -->
+        <section class="">
+            <div class="site-container px-5 py-14 md:py-20 xl:px-0">
 
+                <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
 
-        
-<div class="flex flex-col gap-y-10">
+                    <div class="lg:col-span-8">
 
-    <div class="flex flex-col gap-3 md:flex-row w-full">
+                        <div class="mb-5 flex items-center gap-3">
+                            <span class="h-1 w-9 rounded-full bg-blue1"></span>
+                            <span class="font-pelak text-sm font-medium text-blue1">
+                                برنامه‌های آموزشی دورچی
+                            </span>
+                        </div>
 
-        <div class="flex w-full md:w-[50%]">
-            <input
-                id="program-search"
-                type="text"
-                placeholder="دوره یا رویداد موردنظر خود را جستجو کنید"
-                class="w-full border border-gray-300 rounded-2xl px-6 py-5 outline-none font-pelak font-normal text-sm placeholder:text-gray-400"
-            >
-        </div>
+                        <h1 class="font-pelak text-3xl font-semibold leading-[1.8] md:text-[42px]">
+                            دوره‌ها و
+                            <span class="text-blue1">رویدادها</span>
+                        </h1>
 
-        <div class="flex w-full md:w-[25%]">
-            <select
-                id="program-category"
-                class="w-full px-6 py-5 font-pelak font-normal text-xs text-gray-600 border border-gray-300 rounded-2xl outline-none"
-            >
-                <option value="">انتخاب دسته بندی</option>
-            </select>
-        </div>
+                        <p class="mt-5 max-w-2xl font-estedad text-sm leading-9 text-gray-600">
+                            برنامه‌های آموزشی رو بررسی کن، جزئیات هر دوره یا رویداد رو
+                            بخون و گزینه‌ای رو پیدا کن که با علاقه و برنامه‌ات هماهنگه.
+                        </p>
 
-        <div class="flex w-full md:w-[25%]">
-            <button
-                id="program-search-btn"
-                type="button"
-                class="w-full bg-yellow rounded-2xl font-pelak font-semibold text-sm"
-            >
-                جستجو
-            </button>
-        </div>
+                    </div>
 
-    </div>
+                    <div class="lg:col-span-4">
 
-    <div id="coursesCard"></div>
+                        <div class="rounded-[24px] bg-[#172B67] p-7 text-white md:p-8">
 
-    <div class="flex justify-center items-center">
-        <button
-            id="program-load-more"
-            type="button"
-            class="font-pelak font-semibold text-xs border border-gray-400 rounded-2xl px-14 py-5"
-        >
-            ادامه
-        </button>
-    </div>
+                            <div class="mb-7 flex items-center justify-between">
 
-</div>
+                                <span class="font-pelak text-xs text-white/70">
+                                    در دورچی
+                                </span>
 
+                                <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10">
+                                    <svg width="23" height="23" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="1.7"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>
+                                    </svg>
+                                </span>
 
+                            </div>
+
+                            <p id="program-total-count"
+                                class="font-pelak text-4xl font-semibold">
+                                —
+                            </p>
+
+                            <p class="mt-3 font-estedad text-sm text-white/70">
+                                برنامه برای مشاهده
+                            </p>
+
+                            <div class="mt-7 h-px bg-white/15"></div>
+
+                            <p class="mt-5 font-estedad text-xs leading-7 text-white/60">
+                                دوره‌ها و رویدادهای منتشرشده در یک صفحه
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Search and filters -->
+        <section class="border-b border-gray-100 bg-white py-10 md:py-12">
+
+            <div class="site-container px-5 xl:px-0">
+
+                <div class="mb-6">
+
+                    <h2 class="font-pelak text-lg font-semibold">
+                        برنامه موردنظرت رو پیدا کن
+                    </h2>
+
+                    <p class="mt-2 font-estedad text-xs leading-7 text-gray-500">
+                        با جست‌وجوی عنوان یا انتخاب دسته‌بندی، نتایج رو محدود کن.
+                    </p>
+
+                </div>
+
+                <div class="grid grid-cols-1 gap-4 rounded-[22px] border border-gray-200 bg-[#F8FAFE] p-4 md:grid-cols-12 md:p-5">
+
+                    <div class="md:col-span-6">
+
+                        <label for="program-search"
+                            class="mb-3 block font-pelak text-xs font-medium text-gray-700">
+                            جست‌وجوی برنامه
+                        </label>
+
+                        <div class="relative">
+
+                            <span class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-gray-400">
+                                <svg width="19" height="19" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round">
+                                    <circle cx="11" cy="11" r="8"/>
+                                    <path d="m21 21-4.35-4.35"/>
+                                </svg>
+                            </span>
+
+                            <input
+                                id="program-search"
+                                type="search"
+                                autocomplete="off"
+                                placeholder="نام دوره یا رویداد..."
+                                class="h-14 w-full rounded-xl border border-gray-200 bg-white pr-12 pl-4 font-estedad text-sm outline-none transition placeholder:text-gray-400 focus:border-blue1"
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <div class="md:col-span-4">
+
+                        <label for="program-category"
+                            class="mb-3 block font-pelak text-xs font-medium text-gray-700">
+                            دسته‌بندی
+                        </label>
+
+                        <select
+                            id="program-category"
+                            class="h-14 w-full rounded-xl border border-gray-200 bg-white px-4 font-estedad text-sm text-gray-700 outline-none transition focus:border-blue1"
+                        >
+                            <option value="">همه دسته‌بندی‌ها</option>
+                        </select>
+
+                    </div>
+
+                    <div class="flex items-end md:col-span-2">
+
+                        <button
+                            id="program-search-btn"
+                            type="button"
+                            class="flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-blue1 px-5 font-pelak text-sm font-medium text-white transition hover:opacity-90"
+                        >
+                            جست‌وجو
+
+                            <svg width="17" height="17" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 12H5"/>
+                                <path d="m12 19-7-7 7-7"/>
+                            </svg>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Programs -->
+        <section class="bg-[#F7F9FE] py-16 md:py-20">
+
+            <div class="site-container px-5 xl:px-0">
+
+                <div class="mb-9 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+
+                    <div>
+
+                        <p class="mb-3 font-pelak text-sm text-blue1">
+                            فهرست برنامه‌ها
+                        </p>
+
+                        <h2 class="font-pelak text-2xl font-semibold md:text-3xl">
+                            دوره‌ها و رویدادهای موجود
+                        </h2>
+
+                    </div>
+
+                    <p id="program-result-count"
+                        class="font-estedad text-sm text-gray-500"
+                        aria-live="polite">
+                        در حال دریافت برنامه‌ها...
+                    </p>
+
+                </div>
+
+                <div id="coursesCard"></div>
+
+                <div class="mt-10 flex justify-center">
+
+                    <button
+                        id="program-load-more"
+                        type="button"
+                        class="hidden min-h-12 items-center justify-center rounded-xl border border-blue1/20 bg-white px-9 py-3 font-pelak text-sm font-medium text-blue1 transition hover:border-blue1/50 hover:bg-blue2"
+                    >
+                        نمایش برنامه‌های بیشتر
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
 
     </main>
 
-    
-
-
-
     <div id="footer"></div>
-    
 
     <script type="module" src="./courses.js"></script>
+
 </body>
-</html> 
+</html>

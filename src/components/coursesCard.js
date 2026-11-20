@@ -35,8 +35,6 @@ function parseDate(date, endOfDay = false) {
     return Number.isNaN(parsed.getTime()) ? null : parsed;
 }
 
-
-
 function formatDate(date) {
     const parsed = parseDate(date);
 
@@ -51,8 +49,6 @@ function formatDate(date) {
     }).format(parsed);
 }
 
-
-
 function getRemainingTime(date) {
     const endDate = parseDate(date, true);
 
@@ -65,18 +61,61 @@ function getRemainingTime(date) {
     end.setHours(0, 0, 0, 0);
 
     const days = Math.ceil(
-        (end.getTime() - today.getTime()) / (1000 * 60 * 60 * 24)
+        (end.getTime() - today.getTime()) / 86400000
     );
 
     if (days < 0) return "مهلت تمام شده";
     if (days === 0) return "آخرین مهلت";
 
-    return `زمان باقی مانده ${days.toLocaleString("fa-IR")} روز`;
+    return `${days.toLocaleString("fa-IR")} روز تا پایان ثبت‌نام`;
 }
 
+const icons = {
+    arrow: `
+        <svg width="17" height="17" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5"/>
+            <path d="m12 19-7-7 7-7"/>
+        </svg>
+    `,
 
-// کارت دوره و رویداد
+    calendar: `
+        <svg width="19" height="19" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="1.7"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="16" rx="2"/>
+            <path d="M16 3v4M8 3v4M3 10h18"/>
+        </svg>
+    `,
 
+    clock: `
+        <svg width="19" height="19" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="1.7"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 2"/>
+        </svg>
+    `,
+
+    book: `
+        <svg width="20" height="20" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="1.7"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>
+        </svg>
+    `,
+
+    event: `
+        <svg width="20" height="20" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="1.7"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="16" rx="2"/>
+            <path d="M16 3v4M8 3v4M3 10h18M8 15h3"/>
+        </svg>
+    `
+};
 
 function renderProgramCard(program) {
     const isCourse = program.type === "course";
@@ -84,68 +123,163 @@ function renderProgramCard(program) {
     const remainingTime = getRemainingTime(program.registration_end);
     const isExpired = remainingTime === "مهلت تمام شده";
 
+    const id = encodeURIComponent(String(program.id));
+
     return `
-        <article class="group relative flex min-h-[250px] flex-col justify-between overflow-hidden rounded-[24px] border border-[#e9edf3] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#cbd8e8] hover:shadow-[0_18px_45px_rgba(23,74,126,0.09)]">
+        <article
+            class="group flex h-full flex-col overflow-hidden
+            rounded-[24px] border border-gray-200 bg-white
+            transition-all duration-200 hover:border-blue1/30"
+        >
 
-            <!-- Top Accent -->
-            <div class="absolute right-0 top-0 h-[3px] w-full bg-gradient-to-l from-blue1 via-blue1/40 to-transparent"></div>
+            <!-- Top -->
+            <div
+                class="relative flex min-h-[175px] flex-col
+                justify-between overflow-hidden
+                ${isCourse ? "bg-[#EFF3FF]" : "bg-[#FFF6E0]"}
+                p-6 md:p-7"
+            >
 
-            <!-- Card Header -->
-            <div class="flex items-center justify-between px-6 pt-6 md:px-7">
+                <div
+                    class="pointer-events-none absolute -left-16 -top-24
+                    h-64 w-64 rounded-full border
+                    ${isCourse ? "border-blue1/10" : "border-[#B88420]/15"}"
+                ></div>
 
-                <span class="inline-flex items-center gap-2 rounded-full border border-gray-100 bg-gray-50 px-3 py-2 font-estedad text-[11px] font-medium text-gray-500">
-                    <span class="h-1.5 w-1.5 rounded-full ${isCourse ? "bg-blue1" : "bg-[#d7a928]"}"></span>
-                    ${escapeHTML(type)}
-                </span>
+                <div
+                    class="pointer-events-none absolute -left-5 -top-12
+                    h-40 w-40 rounded-full border
+                    ${isCourse ? "border-blue1/10" : "border-[#B88420]/15"}"
+                ></div>
 
-                <span class="font-estedad text-[11px] font-medium ${isExpired ? "text-red-500" : "text-gray-400"}">
-                    ${escapeHTML(remainingTime)}
-                </span>
+                <div class="relative z-10 flex items-start justify-between gap-4">
+
+                    <span
+                        class="inline-flex items-center gap-2 rounded-lg
+                        bg-white px-3 py-2 font-pelak text-xs font-medium
+                        ${isCourse ? "text-blue1" : "text-[#9B6815]"}"
+                    >
+                        ${isCourse ? icons.book : icons.event}
+                        ${type}
+                    </span>
+
+                    <span
+                        class="inline-flex items-center rounded-lg
+                        px-3 py-2 font-estedad text-[11px]
+                        ${isExpired
+                            ? "bg-red-50 text-red-600"
+                            : "bg-white/80 text-gray-600"
+                        }"
+                    >
+                        ${escapeHTML(remainingTime)}
+                    </span>
+
+                </div>
+
+                <div class="relative z-10 mt-9">
+
+                    <span
+                        class="font-estedad text-[11px]
+                        ${isCourse ? "text-blue1/70" : "text-[#9B6815]/80"}"
+                    >
+                        ${isCourse ? "مسیر یادگیری" : "تجربه و مشارکت"}
+                    </span>
+
+                    <h3
+                        class="mt-2 line-clamp-2 font-pelak
+                        text-lg font-semibold leading-9
+                        text-[#172B67] md:text-xl"
+                    >
+                        ${escapeHTML(program.title || "بدون عنوان")}
+                    </h3>
+
+                </div>
 
             </div>
 
-            <!-- Main Information -->
-            <div class="px-6 pb-5 pt-6 md:px-7">
+            <!-- Information -->
+            <div class="flex flex-1 flex-col px-6 py-6 md:px-7">
 
-                <h2 class="line-clamp-2 min-h-[64px] font-pelak text-lg font-bold leading-9 text-[#202b3c] transition-colors duration-300 group-hover:text-blue1 md:text-xl">
-                    ${escapeHTML(program.title || "بدون عنوان")}
-                </h2>
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
 
-                <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+                    <div class="flex items-start gap-3">
 
-                    <div class="flex items-center gap-2.5">
-
-                        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#f0f4fa] text-blue1">
-                            <svg class="h-[17px] w-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="3" y="4" width="18" height="17" rx="2"/>
-                                <path d="M16 2v4M8 2v4M3 10h18"/>
-                            </svg>
+                        <span
+                            class="flex h-10 w-10 shrink-0
+                            items-center justify-center rounded-xl
+                            bg-blue2 text-blue1"
+                        >
+                            ${icons.calendar}
                         </span>
 
-                        <div class="flex flex-col gap-0.5">
-                            <span class="font-estedad text-[10px] text-gray-400">تاریخ برگزاری</span>
-                            <span class="font-estedad text-xs font-medium text-gray-700">
+                        <div class="min-w-0">
+
+                            <p class="font-estedad text-[11px] text-gray-400">
+                                تاریخ برگزاری
+                            </p>
+
+                            <p
+                                class="mt-2 font-estedad text-xs
+                                font-medium leading-6 text-gray-700"
+                            >
                                 ${escapeHTML(formatDate(program.start_date))}
-                            </span>
+                            </p>
+
                         </div>
 
                     </div>
 
-                    <div class="flex items-center gap-2.5">
+                    <div class="flex items-start gap-3">
 
-                        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#fff8e7] text-[#b58a22]">
-                            <svg class="h-[17px] w-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="9"/>
-                                <path d="M12 7v5l3 2"/>
-                            </svg>
+                        <span
+                            class="flex h-10 w-10 shrink-0
+                            items-center justify-center rounded-xl
+                            bg-[#FFF6E0] text-[#A67518]"
+                        >
+                            ${icons.clock}
                         </span>
 
-                        <div class="flex flex-col gap-0.5">
-                            <span class="font-estedad text-[10px] text-gray-400">ساعت شروع</span>
-                            <span class="font-estedad text-xs font-medium text-gray-700">
+                        <div>
+
+                            <p class="font-estedad text-[11px] text-gray-400">
+                                ساعت شروع
+                            </p>
+
+                            <p
+                                class="mt-2 font-estedad text-xs
+                                font-medium leading-6 text-gray-700"
+                            >
                                 ${escapeHTML(program.start_time || "تعیین نشده")}
-                            </span>
+                            </p>
+
                         </div>
+
+                    </div>
+
+                </div>
+
+                <div class="mt-auto pt-7">
+
+                    <div class="mb-5 h-px bg-gray-100"></div>
+
+                    <div class="flex items-center justify-between gap-3">
+
+                        <span class="font-estedad text-xs text-gray-400">
+                            اطلاعات برنامه
+                        </span>
+
+                        <button
+                            type="button"
+                            data-program-id="${id}"
+                            class="program-details-btn inline-flex
+                            min-h-11 items-center justify-center gap-2
+                            rounded-xl bg-blue1 px-5 py-3
+                            font-pelak text-xs font-medium
+                            text-white transition hover:opacity-90"
+                        >
+                            مشاهده جزئیات
+                            ${icons.arrow}
+                        </button>
 
                     </div>
 
@@ -153,36 +287,24 @@ function renderProgramCard(program) {
 
             </div>
 
-            <!-- Footer -->
-            <div class="flex items-center justify-between border-t border-gray-300 bg-[#fafbfd] px-6 py-4 md:px-7">
-
-                <span class="font-estedad text-[11px] text-gray-400">
-                    دورچی؛ همراه یادگیری و تجربه
-                </span>
-
-                <button
-                    type="button"
-                    data-program-id="${encodeURIComponent(program.id)}"
-                    class="program-details-btn inline-flex h-10 items-center gap-2 rounded-xl bg-blue1 px-5 font-estedad text-xs font-semibold text-white transition-all duration-300 hover:bg-[#10446f] hover:shadow-[0_5px_15px_rgba(23,74,126,0.18)]"
-                >
-                    جزئیات برنامه
-
-                    <svg class="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M19 12H5M12 19l-7-7 7-7"/>
-                    </svg>
-
-                </button>
-
-            </div>
-
         </article>
     `;
 }
 
+function updateCounts() {
+    const totalCount = document.querySelector("#program-total-count");
+    const resultCount = document.querySelector("#program-result-count");
 
+    if (totalCount) {
+        totalCount.textContent = allPrograms.length.toLocaleString("fa-IR");
+    }
 
+    if (resultCount) {
+        resultCount.textContent =
+            `${filteredPrograms.length.toLocaleString("fa-IR")} برنامه پیدا شد`;
+    }
+}
 
-// نمایش کارت‌ها
 function renderPrograms() {
     const list = document.querySelector("#program-list");
     const empty = document.querySelector("#program-empty");
@@ -197,17 +319,21 @@ function renderPrograms() {
 
     list.innerHTML = visiblePrograms.map(renderProgramCard).join("");
 
-    empty?.classList.toggle("hidden", filteredPrograms.length > 0);
-
-    loadMore?.classList.toggle(
+    empty?.classList.toggle(
         "hidden",
-        visiblePrograms.length === 0 ||
-        visiblePrograms.length >= filteredPrograms.length
+        filteredPrograms.length !== 0
     );
+
+    if (loadMore) {
+        const hasMore = visiblePrograms.length < filteredPrograms.length;
+
+        loadMore.classList.toggle("hidden", !hasMore);
+        loadMore.classList.toggle("inline-flex", hasMore);
+    }
+
+    updateCounts();
 }
 
-
-// دریافت دسته‌بندی‌ها
 async function loadCategories() {
     const select = document.querySelector("#program-category");
 
@@ -223,22 +349,19 @@ async function loadCategories() {
         const categories = getArray(await response.json());
 
         select.innerHTML = `
-            <option value="">انتخاب دسته‌بندی</option>
-
+            <option value="">همه دسته‌بندی‌ها</option>
             ${categories.map(category => `
-                <option value="${category.id}">
+                <option value="${escapeHTML(category.id)}">
                     ${escapeHTML(category.name)}
                 </option>
             `).join("")}
         `;
 
     } catch (error) {
-        console.error(error);
+        console.error("Category loading error:", error);
     }
 }
 
-
-// جست‌وجو و فیلتر
 function applyFilters() {
     const searchInput = document.querySelector("#program-search");
     const categorySelect = document.querySelector("#program-category");
@@ -247,8 +370,8 @@ function applyFilters() {
     const categoryValue = categorySelect?.value || "";
 
     filteredPrograms = allPrograms.filter(program => {
-        const title = (program.title || "").toLowerCase();
-        const description = (program.description || "").toLowerCase();
+        const title = String(program.title || "").toLowerCase();
+        const description = String(program.description || "").toLowerCase();
 
         const matchesSearch =
             title.includes(searchValue) ||
@@ -265,57 +388,57 @@ function applyFilters() {
     renderPrograms();
 }
 
-
-// ساختار کارت‌ها
 export function coursesCard() {
     return `
         <div
             id="program-list"
-            class="grid grid-cols-1 gap-x-6 gap-y-6 md:grid-cols-2 xl:gap-x-8"
-        ></div>
-
-        <p
-            id="program-empty"
-            class="hidden rounded-2xl border border-dashed border-gray-200 bg-white py-14 text-center font-estedad text-sm text-gray-500"
+            class="grid grid-cols-1 gap-6 md:grid-cols-2"
+            aria-live="polite"
         >
-            موردی برای نمایش پیدا نشد.
-        </p>
+            ${Array.from({ length: 4 }, () => `
+                <div
+                    class="h-[365px] animate-pulse rounded-[24px]
+                    border border-gray-100 bg-white p-6"
+                >
+                    <div class="h-32 rounded-xl bg-gray-100"></div>
+                    <div class="mt-7 h-5 w-3/4 rounded bg-gray-100"></div>
+                    <div class="mt-5 h-4 w-1/2 rounded bg-gray-100"></div>
+                    <div class="mt-12 h-10 w-36 rounded bg-gray-100"></div>
+                </div>
+            `).join("")}
+        </div>
+
+        <div
+            id="program-empty"
+            class="hidden rounded-[22px] border border-gray-200
+            bg-white px-6 py-16 text-center"
+        >
+
+            <div
+                class="mx-auto mb-5 flex h-14 w-14 items-center
+                justify-center rounded-2xl bg-blue2 text-blue1"
+            >
+                ${icons.book}
+            </div>
+
+            <h3 class="font-pelak text-base font-semibold text-gray-900">
+                برنامه‌ای پیدا نشد
+            </h3>
+
+            <p class="mt-3 font-estedad text-sm leading-8 text-gray-500">
+                عبارت جست‌وجو یا دسته‌بندی رو تغییر بده.
+            </p>
+
+        </div>
     `;
 }
 
-
-// راه‌اندازی صفحه
 export async function initCoursesCard() {
     const list = document.querySelector("#program-list");
 
     if (!list) return;
 
-    await loadCategories();
-
-    try {
-        const response = await fetch(API_URL);
-
-        if (!response.ok) {
-            throw new Error("خطا در دریافت برنامه‌ها");
-        }
-
-        const data = await response.json();
-
-        allPrograms = getArray(data);
-        filteredPrograms = [...allPrograms];
-
-        renderPrograms();
-
-    } catch (error) {
-        console.error(error);
-
-        list.innerHTML = `
-            <p class="col-span-full rounded-2xl border border-red-100 bg-red-50 py-10 text-center font-estedad text-sm text-red-500">
-                دریافت دوره‌ها و رویدادها با خطا مواجه شد.
-            </p>
-        `;
-    }
-
+    // رویدادها قبل از دریافت اطلاعات ثبت می‌شوند.
     document.querySelector("#program-search-btn")
         ?.addEventListener("click", applyFilters);
 
@@ -342,4 +465,53 @@ export async function initCoursesCard() {
         window.location.href =
             `./program-details.html?id=${programId}`;
     });
+
+    // دریافت دسته‌بندی‌ها و برنامه‌ها
+    const categoriesPromise = loadCategories();
+
+    try {
+        const response = await fetch(API_URL);
+
+        if (!response.ok) {
+            throw new Error("خطا در دریافت برنامه‌ها");
+        }
+
+        const data = await response.json();
+
+        allPrograms = getArray(data);
+        filteredPrograms = [...allPrograms];
+
+        renderPrograms();
+
+    } catch (error) {
+        console.error("Programs loading error:", error);
+
+        list.innerHTML = `
+            <div
+                class="col-span-full rounded-[22px]
+                border border-red-100 bg-red-50
+                px-6 py-12 text-center"
+            >
+                <h3 class="font-pelak text-base font-semibold text-red-600">
+                    دریافت برنامه‌ها انجام نشد
+                </h3>
+
+                <p class="mt-3 font-estedad text-sm leading-8 text-red-500">
+                    اتصال به سرور رو بررسی کن و صفحه رو دوباره بارگذاری کن.
+                </p>
+            </div>
+        `;
+
+        const resultCount = document.querySelector("#program-result-count");
+
+        if (resultCount) {
+            resultCount.textContent = "خطا در دریافت اطلاعات";
+        }
+
+        const loadMore = document.querySelector("#program-load-more");
+        loadMore?.classList.add("hidden");
+
+    }
+
+    await categoriesPromise;
 }
