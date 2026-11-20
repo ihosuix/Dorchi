@@ -3,82 +3,183 @@ const API_URL = "http://127.0.0.1:8000/api/programs/my-programs/";
 
 export function manageEventsSection() {
     return `
-        <section class="flex flex-col gap-6">
+    <section class="flex flex-col gap-6 font-pelak" dir="rtl">
 
+        <!-- Page Heading -->
+        <div class="flex flex-wrap items-center justify-between gap-4">
             <div class="flex flex-col gap-2">
-                <h2 class="font-pelak text-base font-semibold text-gray-800">
-                    مدیریت دوره‌ها و رویدادها
-                </h2>
-
-                <p class="font-pelak text-sm text-gray-500">
-                    برنامه‌های ثبت‌شده خود را مشاهده و پیگیری کنید.
+                <div class="flex items-center gap-2">
+                    <span class="w-1.5 h-6 rounded-full bg-blue1"></span>
+                    <h2 class="font-pelak font-bold text-xl text-slate-900">
+                        مدیریت دوره‌ها و رویدادها
+                    </h2>
+                </div>
+                <p class="font-pelak font-medium text-[13px] text-slate-500 leading-7">
+                    برنامه‌های ثبت‌شده خود را مشاهده و وضعیت بررسی آن‌ها را پیگیری کنید.
                 </p>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-2 px-4 py-2 rounded-xl bg-blue1/5 border border-blue1/15">
+                <span class="w-2 h-2 rounded-full bg-blue1"></span>
+                <span class="font-pelak font-semibold text-xs text-blue1">
+                    برنامه‌های من
+                </span>
+            </div>
+        </div>
 
-                <div class="flex flex-wrap gap-2" id="program-filters">
+        <!-- Statistics -->
+        <div id="manage-programs-stats"
+            class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
 
-                    <button
-                        type="button"
-                        data-filter="all"
-                        class="rounded-lg bg-blue1 px-4 py-2 font-pelak text-xs font-semibold text-white">
+            <div class="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex flex-col gap-3">
+                        <p class="font-pelak font-semibold text-xs text-slate-500">
+                            کل برنامه‌ها
+                        </p>
+                        <p id="stat-total"
+                            class="font-pelak font-bold text-3xl text-slate-900">
+                            —
+                        </p>
+                    </div>
+
+                    <div class="flex size-12 items-center justify-center rounded-xl bg-blue1/10 text-blue1">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="absolute bottom-0 right-0 h-1 w-full bg-blue1"></div>
+            </div>
+
+            <div class="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex flex-col gap-3">
+                        <p class="font-pelak font-semibold text-xs text-slate-500">
+                            در انتظار تأیید
+                        </p>
+                        <p id="stat-pending"
+                            class="font-pelak font-bold text-3xl text-amber-600">
+                            —
+                        </p>
+                    </div>
+
+                    <div class="flex size-12 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="absolute bottom-0 right-0 h-1 w-full bg-amber-400"></div>
+            </div>
+
+            <div class="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex flex-col gap-3">
+                        <p class="font-pelak font-semibold text-xs text-slate-500">
+                            تأیید شده
+                        </p>
+                        <p id="stat-approved"
+                            class="font-pelak font-bold text-3xl text-emerald-600">
+                            —
+                        </p>
+                    </div>
+
+                    <div class="flex size-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="absolute bottom-0 right-0 h-1 w-full bg-emerald-500"></div>
+            </div>
+
+            <div class="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex flex-col gap-3">
+                        <p class="font-pelak font-semibold text-xs text-slate-500">
+                            رد شده
+                        </p>
+                        <p id="stat-rejected"
+                            class="font-pelak font-bold text-3xl text-red-600">
+                            —
+                        </p>
+                    </div>
+
+                    <div class="flex size-12 items-center justify-center rounded-xl bg-red-50 text-red-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="absolute bottom-0 right-0 h-1 w-full bg-red-500"></div>
+            </div>
+
+        </div>
+
+        <!-- Programs Section -->
+        <div class="rounded-3xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+
+            <!-- Section Header -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 px-6 py-6 border-b border-slate-200 bg-slate-50/80">
+
+                <div class="flex items-center gap-3">
+                    <div class="flex size-11 items-center justify-center rounded-xl bg-blue1/10 text-blue1">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
+                        </svg>
+                    </div>
+
+                    <div class="flex flex-col gap-1">
+                        <h3 class="font-pelak font-bold text-[15px] text-slate-900">
+                            فهرست برنامه‌ها
+                        </h3>
+                        <p class="font-pelak font-medium text-xs text-slate-500">
+                            مشاهده اطلاعات و وضعیت دوره‌ها و رویدادهای شما
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div id="program-filters"
+                    class="flex flex-wrap items-center gap-2">
+
+                    <button type="button" data-filter="all"
+                        class="rounded-xl border border-blue1 bg-blue1 px-5 py-3 font-pelak text-xs font-semibold text-white transition-all duration-200">
                         همه برنامه‌ها
                     </button>
 
-                    <button
-                        type="button"
-                        data-filter="course"
-                        class="rounded-lg border border-gray-200 bg-white px-4 py-2 font-pelak text-xs font-semibold text-gray-600 hover:bg-blue2">
+                    <button type="button" data-filter="course"
+                        class="rounded-xl border border-slate-300 bg-white px-5 py-3 font-pelak text-xs font-semibold text-slate-600 hover:border-blue1/40 hover:bg-blue1/5 transition-all duration-200">
                         دوره‌ها
                     </button>
 
-                    <button
-                        type="button"
-                        data-filter="event"
-                        class="rounded-lg border border-gray-200 bg-white px-4 py-2 font-pelak text-xs font-semibold text-gray-600 hover:bg-blue2">
+                    <button type="button" data-filter="event"
+                        class="rounded-xl border border-slate-300 bg-white px-5 py-3 font-pelak text-xs font-semibold text-slate-600 hover:border-blue1/40 hover:bg-blue1/5 transition-all duration-200">
                         رویدادها
                     </button>
 
                 </div>
             </div>
 
-            <div id="manage-programs-stats"
-                class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <!-- Programs List -->
+            <div class="p-5 md:p-6">
+                <div id="manage-programs-list"
+                    class="grid grid-cols-1 xl:grid-cols-2 gap-5">
 
-                <div class="rounded-xl border border-gray-200 bg-white p-4">
-                    <p class="font-pelak text-xs text-gray-500">کل برنامه‌ها</p>
-                    <p id="stat-total" class="mt-2 font-pelak text-xl font-semibold text-gray-800">—</p>
+                    <div class="col-span-full rounded-2xl border border-slate-200 bg-slate-50 p-10 text-center font-pelak text-sm text-slate-500">
+                        در حال دریافت برنامه‌ها...
+                    </div>
+
                 </div>
-
-                <div class="rounded-xl border border-gray-200 bg-white p-4">
-                    <p class="font-pelak text-xs text-gray-500">در انتظار تأیید</p>
-                    <p id="stat-pending" class="mt-2 font-pelak text-xl font-semibold text-yellow-600">—</p>
-                </div>
-
-                <div class="rounded-xl border border-gray-200 bg-white p-4">
-                    <p class="font-pelak text-xs text-gray-500">تأیید شده</p>
-                    <p id="stat-approved" class="mt-2 font-pelak text-xl font-semibold text-green-600">—</p>
-                </div>
-
-                <div class="rounded-xl border border-gray-200 bg-white p-4">
-                    <p class="font-pelak text-xs text-gray-500">رد شده</p>
-                    <p id="stat-rejected" class="mt-2 font-pelak text-xl font-semibold text-red-600">—</p>
-                </div>
-
             </div>
 
-            <div id="manage-programs-list" class="grid grid-cols-1 gap-4 xl:grid-cols-2">
+        </div>
 
-                <div class="col-span-full rounded-xl border border-gray-200 bg-white p-8 text-center font-pelak text-sm text-gray-500">
-                    در حال دریافت برنامه‌ها...
-                </div>
-
-            </div>
-
-        </section>
+    </section>
     `;
 }
+
 
 export async function initManageEvents() {
     const container = document.querySelector("#manage-programs-list");
@@ -90,8 +191,10 @@ export async function initManageEvents() {
 
     if (!token) {
         container.innerHTML = `
-            <div class="col-span-full rounded-xl border border-gray-200 bg-white p-6 text-center font-pelak text-sm text-red-500">
-                برای مشاهده برنامه‌ها ابتدا وارد حساب خود شوید.
+            <div class="col-span-full rounded-2xl border border-red-200 bg-red-50 p-8 text-center">
+                <p class="font-pelak font-semibold text-sm text-red-700">
+                    برای مشاهده برنامه‌ها ابتدا وارد حساب خود شوید.
+                </p>
             </div>
         `;
         return;
@@ -113,25 +216,35 @@ export async function initManageEvents() {
     const statusInfo = {
         pending: {
             title: "در انتظار تأیید",
-            style: "bg-yellow-50 text-yellow-700",
-            dot: "bg-yellow-500"
+            style: "bg-amber-50 text-amber-700 border-amber-200",
+            dot: "bg-amber-500",
+            indicator: "bg-amber-400",
+            message: "برنامه شما ثبت شده و در انتظار بررسی و تأیید مدیر است."
         },
         approved: {
             title: "تأیید شده",
-            style: "bg-green-50 text-green-700",
-            dot: "bg-green-500"
+            style: "bg-emerald-50 text-emerald-700 border-emerald-200",
+            dot: "bg-emerald-500",
+            indicator: "bg-emerald-500",
+            message: "برنامه شما توسط مدیر تأیید شده است."
         },
         rejected: {
             title: "رد شده",
-            style: "bg-red-50 text-red-700",
-            dot: "bg-red-500"
+            style: "bg-red-50 text-red-700 border-red-200",
+            dot: "bg-red-500",
+            indicator: "bg-red-500",
+            message: "برنامه شما توسط مدیر تأیید نشده است."
         }
     };
 
     function formatDate(value) {
         if (!value) return "—";
 
-        return new Date(value).toLocaleDateString("fa-IR");
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) return "—";
+
+        return date.toLocaleDateString("fa-IR");
     }
 
     function updateStats() {
@@ -139,13 +252,16 @@ export async function initManageEvents() {
             programs.length.toLocaleString("fa-IR");
 
         document.querySelector("#stat-pending").textContent =
-            programs.filter(item => item.status === "pending").length.toLocaleString("fa-IR");
+            programs.filter(item => item.status === "pending")
+                .length.toLocaleString("fa-IR");
 
         document.querySelector("#stat-approved").textContent =
-            programs.filter(item => item.status === "approved").length.toLocaleString("fa-IR");
+            programs.filter(item => item.status === "approved")
+                .length.toLocaleString("fa-IR");
 
         document.querySelector("#stat-rejected").textContent =
-            programs.filter(item => item.status === "rejected").length.toLocaleString("fa-IR");
+            programs.filter(item => item.status === "rejected")
+                .length.toLocaleString("fa-IR");
     }
 
     function renderPrograms() {
@@ -155,17 +271,24 @@ export async function initManageEvents() {
 
         if (!filteredPrograms.length) {
             container.innerHTML = `
-                <div class="col-span-full flex flex-col items-center gap-3 rounded-xl border border-gray-200 bg-white p-10 text-center">
-                    <div class="flex size-12 items-center justify-center rounded-xl bg-blue2 text-blue1">
-                        <span class="text-xl">—</span>
+                <div class="col-span-full flex flex-col items-center gap-4 rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 p-12 text-center">
+
+                    <div class="flex size-14 items-center justify-center rounded-2xl bg-blue1/10 text-blue1">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
+                        </svg>
                     </div>
 
-                    <p class="font-pelak text-sm font-semibold text-gray-700">
+                    <h3 class="font-pelak font-bold text-sm text-slate-800">
                         برنامه‌ای برای نمایش وجود ندارد.
-                    </p>
+                    </h3>
 
-                    <p class="font-pelak text-xs text-gray-500">
-                        برنامه‌های ثبت‌شده شما در این قسمت نمایش داده می‌شوند.
+                    <p class="font-pelak font-medium text-xs text-slate-500 leading-7">
+                        ${
+                            activeFilter === "all"
+                                ? "برنامه‌های ثبت‌شده شما در این قسمت نمایش داده می‌شوند."
+                                : "در این دسته هنوز برنامه‌ای ثبت نکرده‌اید."
+                        }
                     </p>
                 </div>
             `;
@@ -175,151 +298,152 @@ export async function initManageEvents() {
         container.innerHTML = filteredPrograms.map(program => {
             const status = statusInfo[program.status] || {
                 title: "نامشخص",
-                style: "bg-gray-100 text-gray-600",
-                dot: "bg-gray-400"
+                style: "bg-slate-100 text-slate-600 border-slate-200",
+                dot: "bg-slate-400",
+                indicator: "bg-slate-300",
+                message: "وضعیت این برنامه مشخص نیست."
             };
 
             const isCourse = program.type === "course";
 
+            const price = Number(program.price || 0);
+            const capacity = Number(program.capacity || 0);
+
+            const infoItem = (label, value) => `
+                <div class="flex flex-col gap-2 rounded-xl border border-slate-100 bg-slate-50/80 p-3.5">
+                    <span class="font-pelak font-medium text-[11px] text-slate-500">
+                        ${label}
+                    </span>
+                    <span class="font-pelak font-semibold text-[13px] text-slate-800 break-words">
+                        ${value}
+                    </span>
+                </div>
+            `;
+
             return `
-                <article class="flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white">
+                <article class="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-200 hover:border-slate-300 hover:shadow-md">
 
-                    <div class="flex items-start justify-between gap-3 p-4">
+                    <!-- Card Header -->
+                    <div class="p-5 md:p-6">
 
-                        <div class="flex min-w-0 flex-col gap-2">
+                        <div class="flex flex-wrap items-center gap-2 mb-4">
 
-                            <div class="flex flex-wrap items-center gap-2">
+                            <span class="inline-flex items-center rounded-lg border border-blue1/15 bg-blue1/5 px-3 py-1.5 font-pelak font-semibold text-xs text-blue1">
+                                ${isCourse ? "دوره آموزشی" : "رویداد"}
+                            </span>
 
-                                <span class="rounded-md bg-blue2 px-2.5 py-1 font-pelak text-[11px] font-semibold text-blue1">
-                                    ${isCourse ? "دوره آموزشی" : "رویداد"}
-                                </span>
+                            <span class="inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 font-pelak font-semibold text-xs ${status.style}">
+                                <span class="size-2 rounded-full ${status.dot}"></span>
+                                ${status.title}
+                            </span>
 
-                                <span class="flex items-center gap-1.5 rounded-md px-2.5 py-1 font-pelak text-[11px] font-medium ${status.style}">
-                                    <span class="size-1.5 rounded-full ${status.dot}"></span>
-                                    ${status.title}
-                                </span>
+                        </div>
 
-                            </div>
+                        <h3 class="font-pelak font-bold text-[16px] leading-8 text-slate-900 break-words">
+                            ${escapeHTML(program.title)}
+                        </h3>
 
-                            <h3 class="font-pelak text-sm font-semibold leading-7 text-gray-800">
-                                ${escapeHTML(program.title)}
-                            </h3>
+                        <div class="flex items-center gap-2 mt-3">
+                            <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 7h18M5 7l2-4h10l2 4M5 7v13h14V7"/>
+                            </svg>
 
-                            <p class="font-pelak text-xs text-gray-500">
+                            <p class="font-pelak font-medium text-xs text-slate-500">
                                 ${escapeHTML(program.category_name || "بدون دسته‌بندی")}
                             </p>
-
                         </div>
 
                     </div>
 
-                    <div class="mx-4 border-t border-gray-100"></div>
+                    <div class="mx-5 md:mx-6 border-t border-slate-200"></div>
 
-                    <div class="grid grid-cols-2 gap-4 p-4 sm:grid-cols-3">
+                    <!-- Program Details -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 p-5 md:p-6">
 
-                        <div class="flex flex-col gap-1.5">
-                            <span class="font-pelak text-[11px] text-gray-400">
-                                تاریخ شروع
-                            </span>
-                            <span class="font-pelak text-xs font-semibold text-gray-700">
-                                ${formatDate(program.start_date)}
-                            </span>
-                        </div>
+                        ${infoItem(
+                            "تاریخ شروع",
+                            formatDate(program.start_date)
+                        )}
 
-                        <div class="flex flex-col gap-1.5">
-                            <span class="font-pelak text-[11px] text-gray-400">
-                                ساعت شروع
-                            </span>
-                            <span class="font-pelak text-xs font-semibold text-gray-700">
-                                ${escapeHTML(program.start_time || "—")}
-                            </span>
-                        </div>
+                        ${infoItem(
+                            "ساعت شروع",
+                            escapeHTML(program.start_time || "—")
+                        )}
 
-                        <div class="flex flex-col gap-1.5">
-                            <span class="font-pelak text-[11px] text-gray-400">
-                                ظرفیت
-                            </span>
-                            <span class="font-pelak text-xs font-semibold text-gray-700">
-                                ${Number(program.capacity || 0).toLocaleString("fa-IR")} نفر
-                            </span>
-                        </div>
+                        ${infoItem(
+                            "ظرفیت",
+                            `${capacity.toLocaleString("fa-IR")} نفر`
+                        )}
 
-                        <div class="flex flex-col gap-1.5">
-                            <span class="font-pelak text-[11px] text-gray-400">
-                                هزینه ثبت‌نام
-                            </span>
-                            <span class="font-pelak text-xs font-semibold text-gray-700">
-                                ${Number(program.price || 0).toLocaleString("fa-IR")} تومان
-                            </span>
-                        </div>
+                        ${infoItem(
+                            "هزینه ثبت‌نام",
+                            price === 0
+                                ? "رایگان"
+                                : `${price.toLocaleString("fa-IR")} تومان`
+                        )}
 
-                        <div class="flex flex-col gap-1.5">
-                            <span class="font-pelak text-[11px] text-gray-400">
-                                شیوه برگزاری
-                            </span>
-                            <span class="font-pelak text-xs font-semibold text-gray-700">
-                                ${program.method === "online" ? "آنلاین" : "حضوری"}
-                            </span>
-                        </div>
+                        ${infoItem(
+                            "شیوه برگزاری",
+                            program.method === "online" ? "آنلاین" : "حضوری"
+                        )}
 
-                        <div class="flex flex-col gap-1.5">
-                            <span class="font-pelak text-[11px] text-gray-400">
-                                تاریخ ثبت
-                            </span>
-                            <span class="font-pelak text-xs font-semibold text-gray-700">
-                                ${formatDate(program.created_at)}
-                            </span>
-                        </div>
+                        ${infoItem(
+                            "تاریخ ثبت",
+                            formatDate(program.created_at)
+                        )}
 
                     </div>
 
-                    ${program.status === "pending" ? `
-                        <div class="mx-4 mb-4 rounded-lg bg-yellow-50 p-3">
-                            <p class="font-pelak text-xs leading-6 text-yellow-800">
-                                برنامه شما ثبت شده و پس از بررسی مدیر، وضعیت آن مشخص می‌شود.
-                            </p>
-                        </div>
-                    ` : ""}
+                    <!-- Status Message -->
+                    <div class="px-5 md:px-6 pb-5 md:pb-6 mt-auto">
 
-                    ${program.status === "approved" ? `
-                        <div class="mx-4 mb-4 rounded-lg bg-green-50 p-3">
-                            <p class="font-pelak text-xs leading-6 text-green-800">
-                                برنامه شما توسط مدیر تأیید شده است.
-                            </p>
-                        </div>
-                    ` : ""}
+                        <div class="flex items-stretch gap-3 rounded-xl border px-4 py-3.5 ${status.style}">
 
-                    ${program.status === "rejected" ? `
-                        <div class="mx-4 mb-4 rounded-lg bg-red-50 p-3">
-                            <p class="font-pelak text-xs leading-6 text-red-800">
-                                برنامه شما توسط مدیر تأیید نشده است.
-                            </p>
+                            <span class="w-1 shrink-0 rounded-full ${status.indicator}"></span>
+
+                            <div class="flex flex-col gap-1.5">
+                                <p class="font-pelak font-bold text-xs">
+                                    ${status.title}
+                                </p>
+
+                                <p class="font-pelak font-medium text-xs leading-7">
+                                    ${status.message}
+                                </p>
+                            </div>
+
                         </div>
-                    ` : ""}
+
+                    </div>
 
                 </article>
             `;
         }).join("");
     }
 
+    // فیلتر دوره‌ها و رویدادها
     filters.onclick = (event) => {
         const button = event.target.closest("[data-filter]");
 
-        if (!button) return;
+        if (!button || !filters.contains(button)) return;
 
         activeFilter = button.dataset.filter;
 
         filters.querySelectorAll("[data-filter]").forEach(item => {
-            item.classList.remove("bg-blue1", "text-white");
-            item.classList.add("border", "border-gray-200", "bg-white", "text-gray-600");
-        });
+            const isActive = item.dataset.filter === activeFilter;
 
-        button.classList.remove("border", "border-gray-200", "bg-white", "text-gray-600");
-        button.classList.add("bg-blue1", "text-white");
+            item.classList.toggle("bg-blue1", isActive);
+            item.classList.toggle("text-white", isActive);
+            item.classList.toggle("border-blue1", isActive);
+
+            item.classList.toggle("bg-white", !isActive);
+            item.classList.toggle("text-slate-600", !isActive);
+            item.classList.toggle("border-slate-300", !isActive);
+        });
 
         renderPrograms();
     };
 
+    // دریافت برنامه‌های برگزارکننده
     async function loadPrograms() {
         try {
             const response = await fetch(API_URL, {
@@ -341,7 +465,9 @@ export async function initManageEvents() {
 
             const result = await response.json();
 
-            programs = Array.isArray(result) ? result : result.results || [];
+            programs = Array.isArray(result)
+                ? result
+                : result.results || [];
 
             updateStats();
             renderPrograms();
@@ -350,8 +476,22 @@ export async function initManageEvents() {
             console.error(error);
 
             container.innerHTML = `
-                <div class="col-span-full rounded-xl border border-gray-200 bg-white p-6 text-center font-pelak text-sm text-red-500">
-                    دریافت اطلاعات برنامه‌ها ناموفق بود.
+                <div class="col-span-full rounded-2xl border border-red-200 bg-red-50 p-8 text-center">
+
+                    <div class="flex size-12 items-center justify-center rounded-xl bg-red-100 text-red-600 mx-auto mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </div>
+
+                    <p class="font-pelak font-bold text-sm text-red-700">
+                        دریافت اطلاعات برنامه‌ها ناموفق بود.
+                    </p>
+
+                    <p class="mt-2 font-pelak font-medium text-xs text-red-600">
+                        اتصال به سرور را بررسی کرده و صفحه را دوباره بارگذاری کنید.
+                    </p>
+
                 </div>
             `;
         }

@@ -2,253 +2,134 @@
 const API_BASE = 'http://127.0.0.1:8000/api/programs/';
 
 export function createEventSection() {
-    return `
-    <section class="flex flex-col gap-y-8">
+    const inputClass = 'w-full h-14 px-5 bg-white border border-slate-300 rounded-xl font-pelak font-medium text-sm text-slate-800 placeholder:text-slate-400 outline-none transition-all duration-200 hover:border-slate-400 focus:border-blue1 focus:ring-4 focus:ring-blue1/10';
+    const labelClass = 'block mb-2.5 font-pelak font-semibold text-[13px] text-slate-700';
 
-        <div class="flex flex-col pt-8 gap-y-2">
-            <h2 class="font-pelak font-bold text-[16px]">ایجاد دوره یا رویداد</h2>
-            <p class="font-pelak font-medium text-sm text-gray-400">
-                اطلاعات برنامه جدید را تکمیل کنید
-            </p>
+    return `
+    <section class="flex flex-col gap-6 font-pelak" dir="rtl">
+        <div class="flex flex-col gap-2">
+            <div class="flex items-center gap-2">
+                <span class="w-1.5 h-6 rounded-full bg-blue1"></span>
+                <h2 class="font-pelak font-bold text-xl text-slate-900">ایجاد دوره یا رویداد</h2>
+            </div>
+            <p class="font-pelak font-medium text-[13px] leading-7 text-slate-500">اطلاعات برنامه جدید را تکمیل کنید تا برای بررسی و تأیید مدیر ارسال شود.</p>
         </div>
 
-        <form id="create-program-form"
-            enctype="multipart/form-data"
-            class="flex flex-col gap-y-8 p-8 rounded-4xl border border-gray-300">
+        <form id="create-program-form" enctype="multipart/form-data"
+            class="flex flex-col bg-white border border-slate-200 rounded-3xl shadow-sm overflow-hidden">
 
-            <section>
-                <h2 class="font-pelak font-semibold text-[16px] pb-8">
-                    اطلاعات اصلی برنامه
-                </h2>
-
-                <div class="grid grid-cols-2 gap-x-4 gap-y-5">
-
-                    <div class="col-span-2">
-                        <input
-                            type="text"
-                            name="title"
-                            id="program-title"
-                            placeholder="عنوان برنامه"
-                            required
-                            maxlength="200"
-                            class="w-full h-16 border border-gray-300 rounded-2xl font-pelak text-xs px-6 outline-none focus:border-blue1"
-                        >
-                    </div>
-
-                    <div>
-                        <select
-                            name="type"
-                            id="program-type"
-                            required
-                            class="w-full h-16 border border-gray-300 rounded-2xl font-pelak text-gray-500 text-xs px-6 outline-none focus:border-blue1"
-                        >
-                            <option value="">نوع برنامه</option>
-                            <option value="event">رویداد</option>
-                            <option value="course">دوره</option>
-                        </select>
-                    </div>
-
-                    <div>
-                        <select
-                            name="category"
-                            id="program-category"
-                            required
-                            class="w-full h-16 border border-gray-300 rounded-2xl font-pelak text-gray-500 text-xs px-6 outline-none focus:border-blue1"
-                        >
-                            <option value="">در حال دریافت دسته‌بندی‌ها...</option>
-                        </select>
-                    </div>
-
-                    <div class="col-span-2">
-                        <textarea
-                            name="description"
-                            id="program-description"
-                            placeholder="توضیحات برنامه"
-                            required
-                            class="w-full h-32 border border-gray-300 rounded-2xl font-pelak text-xs px-6 pt-3 outline-none focus:border-blue1"
-                        ></textarea>
-                    </div>
-
+            <div class="px-6 md:px-8 py-6 border-b border-slate-200 bg-slate-50/80">
+                <h3 class="font-pelak font-bold text-[15px] text-slate-900">اطلاعات اصلی برنامه</h3>
+                <p class="mt-1.5 font-pelak text-xs text-slate-500">عنوان، نوع، دسته‌بندی و توضیحات برنامه را مشخص کنید.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 md:p-8">
+                <div class="md:col-span-2">
+                    <label for="program-title" class="${labelClass}">عنوان برنامه <span class="text-red-500">*</span></label>
+                    <input type="text" name="title" id="program-title" placeholder="عنوان دوره یا رویداد" required maxlength="200" class="${inputClass}">
                 </div>
-            </section>
-
-
-            <section>
-                <h2 class="font-pelak font-semibold text-[16px] pb-8">
-                    زمان و مکان برگزاری
-                </h2>
-
-                <div class="grid grid-cols-2 gap-x-4 gap-y-5">
-
-                    <div>
-                        <input
-                            type="text"
-                            name="start_date"
-                            id="event-date"
-                            placeholder="تاریخ شروع برگزاری"
-                            autocomplete="off"
-                            required
-                            class="w-full h-16 border border-gray-300 rounded-2xl font-pelak text-xs px-6 outline-none focus:border-blue1"
-                        >
-                    </div>
-
-                    <div>
-                        <input
-                            type="text"
-                            name="start_time"
-                            id="event-time"
-                            placeholder="ساعت شروع"
-                            autocomplete="off"
-                            required
-                            class="w-full h-16 border border-gray-300 rounded-2xl font-pelak text-xs px-6 outline-none focus:border-blue1"
-                        >
-                    </div>
-
-                    <div>
-                        <select
-                            name="method"
-                            id="program-method"
-                            required
-                            class="w-full h-16 border border-gray-300 rounded-2xl font-pelak text-gray-500 text-xs px-6 outline-none focus:border-blue1"
-                        >
-                            <option value="">روش برگزاری</option>
-                            <option value="in_person">حضوری</option>
-                            <option value="online">آنلاین</option>
-                        </select>
-                    </div>
-
-                    <div id="course-end-date-wrapper" class="hidden">
-                        <input
-                            type="text"
-                            name="end_date"
-                            id="course-end-date"
-                            placeholder="تاریخ پایان دوره"
-                            autocomplete="off"
-                            class="w-full h-16 border border-gray-300 rounded-2xl font-pelak text-xs px-6 outline-none focus:border-blue1"
-                        >
-                    </div>
-
-                    <div class="">
-                        <input
-                            type="text"
-                            name="location"
-                            id="program-location"
-                            placeholder="آدرس محل برگزاری یا لینک جلسه آنلاین"
-                            required
-                            class="w-full h-16 border border-gray-300 rounded-2xl font-pelak text-xs px-6 outline-none focus:border-blue1"
-                        >
-                    </div>
-
-                    <div class="col-span-2">
-                        <input
-                            type="text"
-                            name="contact"
-                            id="program-contact"
-                            placeholder="آدرس شبکه‌های اجتماعی برگزارکننده جهت هماهنگی (اختیاری)"
-                            class="w-full h-16 border border-gray-300 rounded-2xl font-pelak text-xs px-6 outline-none focus:border-blue1"
-                        >
-                    </div>
-
+                <div>
+                    <label for="program-type" class="${labelClass}">نوع برنامه <span class="text-red-500">*</span></label>
+                    <select name="type" id="program-type" required class="${inputClass} cursor-pointer">
+                        <option value="">انتخاب نوع برنامه</option>
+                        <option value="event">رویداد</option>
+                        <option value="course">دوره</option>
+                    </select>
                 </div>
-            </section>
-
-
-            <section>
-                <h2 class="font-pelak font-semibold text-[16px] pb-8">
-                    اطلاعات ثبت‌نام و رزرو
-                </h2>
-
-                <div class="grid grid-cols-2 gap-x-4 gap-y-5">
-
-                    <div>
-                        <input
-                            type="number"
-                            name="capacity"
-                            id="program-capacity"
-                            placeholder="ظرفیت شرکت‌کنندگان"
-                            min="1"
-                            required
-                            class="w-full h-16 border border-gray-300 rounded-2xl font-pelak text-xs px-6 outline-none focus:border-blue1"
-                        >
-                    </div>
-
-                    <div>
-                        <input
-                            type="number"
-                            name="price"
-                            id="program-price"
-                            placeholder="هزینه ثبت‌نام به تومان (رایگان: صفر)"
-                            min="0"
-                            value="0"
-                            required
-                            class="w-full h-16 border border-gray-300 rounded-2xl font-pelak text-xs px-6 outline-none focus:border-blue1"
-                        >
-                    </div>
-
-                    <div>
-                        <input
-                            type="text"
-                            name="registration_start"
-                            id="registration-start-date"
-                            placeholder="تاریخ شروع ثبت‌نام"
-                            autocomplete="off"
-                            required
-                            class="w-full h-16 border border-gray-300 rounded-2xl font-pelak text-xs px-6 outline-none focus:border-blue1"
-                        >
-                    </div>
-
-                    <div>
-                        <input
-                            type="text"
-                            name="registration_end"
-                            id="registration-end-date"
-                            placeholder="تاریخ پایان ثبت‌نام"
-                            autocomplete="off"
-                            required
-                            class="w-full h-16 border border-gray-300 rounded-2xl font-pelak text-xs px-6 outline-none focus:border-blue1"
-                        >
-                    </div>
-
+                <div>
+                    <label for="program-category" class="${labelClass}">دسته‌بندی <span class="text-red-500">*</span></label>
+                    <select name="category" id="program-category" required class="${inputClass} cursor-pointer">
+                        <option value="">در حال دریافت دسته‌بندی‌ها...</option>
+                    </select>
                 </div>
-            </section>
+                <div class="md:col-span-2">
+                    <label for="program-description" class="${labelClass}">توضیحات برنامه <span class="text-red-500">*</span></label>
+                    <textarea name="description" id="program-description" placeholder="درباره برنامه، محتوای آن و شرایط شرکت توضیح دهید..." required class="${inputClass} h-36 py-4 resize-none leading-7"></textarea>
+                </div>
+            </div>
 
+            <div class="px-6 md:px-8 py-6 border-y border-slate-200 bg-slate-50/80">
+                <h3 class="font-pelak font-bold text-[15px] text-slate-900">زمان و مکان برگزاری</h3>
+                <p class="mt-1.5 font-pelak text-xs text-slate-500">تاریخ، ساعت و شیوه برگزاری برنامه را مشخص کنید.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 md:p-8">
+                <div>
+                    <label for="event-date" class="${labelClass}">تاریخ شروع برگزاری <span class="text-red-500">*</span></label>
+                    <input type="text" name="start_date" id="event-date" placeholder="انتخاب تاریخ شروع" autocomplete="off" required class="${inputClass}">
+                </div>
+                <div>
+                    <label for="event-time" class="${labelClass}">ساعت شروع <span class="text-red-500">*</span></label>
+                    <input type="text" name="start_time" id="event-time" placeholder="انتخاب ساعت شروع" autocomplete="off" required class="${inputClass}">
+                </div>
+                <div>
+                    <label for="program-method" class="${labelClass}">روش برگزاری <span class="text-red-500">*</span></label>
+                    <select name="method" id="program-method" required class="${inputClass} cursor-pointer">
+                        <option value="">انتخاب روش برگزاری</option>
+                        <option value="in_person">حضوری</option>
+                        <option value="online">آنلاین</option>
+                    </select>
+                </div>
+                <div id="course-end-date-wrapper" class="hidden">
+                    <label for="course-end-date" class="${labelClass}">تاریخ پایان دوره <span class="text-red-500">*</span></label>
+                    <input type="text" name="end_date" id="course-end-date" placeholder="انتخاب تاریخ پایان دوره" autocomplete="off" class="${inputClass}">
+                </div>
+                <div>
+                    <label for="program-location" class="${labelClass}">محل یا لینک برگزاری <span class="text-red-500">*</span></label>
+                    <input type="text" name="location" id="program-location" placeholder="آدرس محل برگزاری یا لینک جلسه آنلاین" required class="${inputClass}">
+                </div>
+                <div class="md:col-span-2">
+                    <label for="program-contact" class="${labelClass}">راه ارتباطی برگزارکننده <span class="font-normal text-slate-400">(اختیاری)</span></label>
+                    <input type="text" name="contact" id="program-contact" placeholder="آدرس شبکه‌های اجتماعی برگزارکننده جهت هماهنگی" class="${inputClass}">
+                </div>
+            </div>
 
-            <section>
-                <h2 class="font-pelak font-semibold text-[16px] pb-5">
-                    تصویر برنامه
-                </h2>
+            <div class="px-6 md:px-8 py-6 border-y border-slate-200 bg-slate-50/80">
+                <h3 class="font-pelak font-bold text-[15px] text-slate-900">اطلاعات ثبت‌نام و رزرو</h3>
+                <p class="mt-1.5 font-pelak text-xs text-slate-500">ظرفیت، هزینه و بازه زمانی ثبت‌نام را تعیین کنید.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 md:p-8">
+                <div>
+                    <label for="program-capacity" class="${labelClass}">ظرفیت شرکت‌کنندگان <span class="text-red-500">*</span></label>
+                    <input type="number" name="capacity" id="program-capacity" placeholder="تعداد ظرفیت" min="1" required class="${inputClass}">
+                </div>
+                <div>
+                    <label for="program-price" class="${labelClass}">هزینه ثبت‌نام (تومان) <span class="text-red-500">*</span></label>
+                    <input type="number" name="price" id="program-price" placeholder="برای برنامه رایگان، صفر وارد کنید" min="0" value="0" required class="${inputClass}">
+                </div>
+                <div>
+                    <label for="registration-start-date" class="${labelClass}">تاریخ شروع ثبت‌نام <span class="text-red-500">*</span></label>
+                    <input type="text" name="registration_start" id="registration-start-date" placeholder="انتخاب تاریخ شروع ثبت‌نام" autocomplete="off" required class="${inputClass}">
+                </div>
+                <div>
+                    <label for="registration-end-date" class="${labelClass}">تاریخ پایان ثبت‌نام <span class="text-red-500">*</span></label>
+                    <input type="text" name="registration_end" id="registration-end-date" placeholder="انتخاب تاریخ پایان ثبت‌نام" autocomplete="off" required class="${inputClass}">
+                </div>
+            </div>
 
-                <input
-                    type="file"
-                    name="image"
-                    id="program-image"
-                    accept="image/*"
-                    class="w-full border border-gray-300 rounded-2xl p-5 font-pelak text-xs"
-                >
+            <div class="px-6 md:px-8 py-6 border-y border-slate-200 bg-slate-50/80">
+                <h3 class="font-pelak font-bold text-[15px] text-slate-900">تصویر برنامه</h3>
+                <p class="mt-1.5 font-pelak text-xs text-slate-500">در صورت تمایل، یک تصویر کاور برای نمایش برنامه انتخاب کنید.</p>
+            </div>
+            <div class="p-6 md:p-8">
+                <label for="program-image" class="${labelClass}">تصویر کاور <span class="font-normal text-slate-400">(اختیاری)</span></label>
+                <div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50/60 p-5">
+                    <input type="file" name="image" id="program-image" accept="image/*"
+                        class="block w-full font-pelak text-xs text-slate-600 file:ml-4 file:rounded-lg file:border-0 file:bg-blue1/10 file:px-5 file:py-3 file:font-pelak file:font-semibold file:text-blue1 hover:file:bg-blue1/15">
+                    <p class="font-pelak text-xs text-slate-500 mt-3">بارگذاری تصویر کاور اختیاری است.</p>
+                </div>
+            </div>
 
-                <p class="font-pelak text-xs text-gray-400 mt-3">
-                    بارگذاری تصویر کاور اختیاری است.
+            <div id="program-form-message" class="hidden font-pelak text-sm p-4 rounded-xl mx-6 md:mx-8" role="alert"></div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-6 md:px-8 py-5 bg-slate-50/70 border-t border-slate-200">
+                <p class="font-pelak font-medium text-xs text-slate-500 leading-6">
+                    <span class="text-red-500">*</span> تکمیل فیلدهای ستاره‌دار الزامی است.
                 </p>
-            </section>
-
-
-            <div
-                id="program-form-message"
-                class="hidden font-pelak text-sm p-4 rounded-xl"
-                role="alert"
-            ></div>
-
-
-            <button
-                type="submit"
-                id="program-submit-button"
-                class="w-full h-16 bg-blue1 text-white font-pelak font-semibold text-[16px] rounded-2xl disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-                ثبت برنامه
-            </button>
-
+                <button type="submit" id="program-submit-button"
+                    class="w-full sm:w-auto min-w-48 h-13 px-8 bg-blue1 text-white font-pelak font-bold text-sm rounded-xl shadow-[0_5px_15px_rgba(43,86,221,0.18)] hover:bg-blue-700 hover:shadow-[0_8px_20px_rgba(43,86,221,0.22)] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200">
+                    ثبت برنامه
+                </button>
+            </div>
         </form>
-
     </section>
     `;
 }
