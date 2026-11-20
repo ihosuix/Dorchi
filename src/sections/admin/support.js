@@ -13,8 +13,6 @@ let supportIsPolling = false;
 let supportLastMessageId = 0;
 let supportPageActive = false;
 
-
-// تبدیل تاریخ به شمسی
 function formatSupportDate(value) {
     if (!value) return "—";
 
@@ -40,8 +38,6 @@ function formatSupportTime(value) {
     });
 }
 
-
-// تبدیل آدرس صفحه به عنوان قابل فهم
 function getSupportPageName(page) {
     if (!page) return "صفحه نامشخص";
 
@@ -62,8 +58,6 @@ function getSupportPageName(page) {
     return found ? found.title : page;
 }
 
-
-// جلوگیری از تزریق HTML
 function escapeSupportHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, char => ({
         "&": "&amp;",
@@ -74,196 +68,417 @@ function escapeSupportHTML(value) {
     })[char]);
 }
 
-
-// اطلاعات وضعیت گفتگو
 function getSupportStatus(status) {
     const statuses = {
         open: {
             title: "باز",
-            style: "bg-green-50 text-green-600"
+            style: "border border-emerald-200 bg-emerald-50 text-emerald-700",
+            dot: "bg-emerald-500"
         },
         pending: {
             title: "نیازمند پاسخ",
-            style: "bg-orange-50 text-orange-600"
+            style: "border border-amber-200 bg-amber-50 text-amber-700",
+            dot: "bg-amber-500"
         },
         closed: {
             title: "بسته‌شده",
-            style: "bg-gray-100 text-gray-500"
+            style: "border border-slate-200 bg-slate-100 text-slate-500",
+            dot: "bg-slate-400"
         }
     };
 
     return statuses[status] || statuses.open;
 }
 
+const supportIcons = {
+    message: `
+        <svg class="size-5" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8A8.5 8.5 0 0 1 12.5 20a8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5Z"/>
+        </svg>
+    `,
+    check: `
+        <svg class="size-5" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="m8 12 3 3 5-6"/>
+        </svg>
+    `,
+    clock: `
+        <svg class="size-5" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 2"/>
+        </svg>
+    `,
+    close: `
+        <svg class="size-5" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="m9 9 6 6m0-6-6 6"/>
+        </svg>
+    `,
+    search: `
+        <svg class="size-4" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m16 16 5 5"/>
+        </svg>
+    `,
+    send: `
+        <svg class="size-4" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="m22 2-7 20-4-9-9-4 20-7Z"/>
+            <path d="M22 2 11 13"/>
+        </svg>
+    `,
+    location: `
+        <svg class="size-4" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+            <circle cx="12" cy="10" r="2.5"/>
+        </svg>
+    `
+};
 
-// صفحه مدیریت پشتیبانی
-export function adminSupportSection() {
+function supportStatCard(id, label, icon, color, description) {
     return `
-    <section class="flex flex-col gap-y-7">
-
-        <div class="flex flex-col gap-y-2">
-            <h1 class="font-pelak font-bold text-2xl text-gray-800">
-                پشتیبانی کاربران
-            </h1>
-            <p class="font-estedad text-sm text-gray-400">
-                مدیریت گفتگوها و پاسخ‌گویی به درخواست‌های کاربران
-            </p>
+        <div class="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div class="flex items-start justify-between gap-3">
+                <div class="flex flex-col gap-3">
+                    <span class="font-pelak text-xs font-semibold text-slate-500">
+                        ${label}
+                    </span>
+                    <strong id="${id}" class="font-pelak text-3xl font-bold text-slate-900">
+                        ۰
+                    </strong>
+                    <span class="font-pelak text-[11px] text-slate-400">
+                        ${description}
+                    </span>
+                </div>
+                <div class="flex size-12 shrink-0 items-center justify-center rounded-xl ${color}">
+                    ${icon}
+                </div>
+            </div>
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-
-            <div class="bg-white border border-gray-100 rounded-2xl p-5 flex items-center gap-4">
-                <div class="w-12 h-12 rounded-xl bg-blue1/10 text-blue1 flex items-center justify-center text-xl">◉</div>
-                <div>
-                    <p class="font-estedad text-xs text-gray-400">کل گفتگوها</p>
-                    <strong id="support-stat-total" class="font-pelak text-2xl text-gray-800">۰</strong>
-                </div>
-            </div>
-
-            <div class="bg-white border border-gray-100 rounded-2xl p-5 flex items-center gap-4">
-                <div class="w-12 h-12 rounded-xl bg-green-50 text-green-600 flex items-center justify-center text-xl">✓</div>
-                <div>
-                    <p class="font-estedad text-xs text-gray-400">گفتگوهای باز</p>
-                    <strong id="support-stat-open" class="font-pelak text-2xl text-gray-800">۰</strong>
-                </div>
-            </div>
-
-            <div class="bg-white border border-gray-100 rounded-2xl p-5 flex items-center gap-4">
-                <div class="w-12 h-12 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center text-xl">!</div>
-                <div>
-                    <p class="font-estedad text-xs text-gray-400">نیازمند پاسخ</p>
-                    <strong id="support-stat-pending" class="font-pelak text-2xl text-gray-800">۰</strong>
-                </div>
-            </div>
-
-            <div class="bg-white border border-gray-100 rounded-2xl p-5 flex items-center gap-4">
-                <div class="w-12 h-12 rounded-xl bg-gray-100 text-gray-500 flex items-center justify-center text-xl">✓</div>
-                <div>
-                    <p class="font-estedad text-xs text-gray-400">گفتگوهای بسته‌شده</p>
-                    <strong id="support-stat-closed" class="font-pelak text-2xl text-gray-800">۰</strong>
-                </div>
-            </div>
-
-        </div>
-
-        <div class="grid grid-cols-1 xl:grid-cols-[360px_minmax(0,1fr)] gap-5 items-start">
-
-            <div class="bg-white border border-gray-100 rounded-2xl overflow-hidden">
-
-                <div class="p-5 border-b border-gray-100">
-
-                    <div class="flex items-center justify-between mb-5">
-                        <h2 class="font-pelak font-bold text-base text-gray-800">گفتگوها</h2>
-                        <span id="support-list-count" class="font-estedad text-xs text-gray-400">۰ گفتگو</span>
-                    </div>
-
-                    <input
-                        id="support-search"
-                        type="text"
-                        placeholder="جست‌وجوی نام کاربر..."
-                        class="w-full bg-gray-50 border border-gray-100 rounded-xl py-3 px-4 font-estedad text-xs outline-none focus:border-blue1 transition">
-
-                    <div class="flex flex-wrap gap-2 mt-4">
-                        <button data-support-filter="all" class="support-filter bg-blue1 text-white px-3 py-2 rounded-lg font-estedad text-xs">همه</button>
-                        <button data-support-filter="pending" class="support-filter bg-gray-50 text-gray-500 px-3 py-2 rounded-lg font-estedad text-xs">نیازمند پاسخ</button>
-                        <button data-support-filter="open" class="support-filter bg-gray-50 text-gray-500 px-3 py-2 rounded-lg font-estedad text-xs">باز</button>
-                        <button data-support-filter="closed" class="support-filter bg-gray-50 text-gray-500 px-3 py-2 rounded-lg font-estedad text-xs">بسته‌شده</button>
-                    </div>
-
-                </div>
-
-                <div id="support-conversation-list" class="flex flex-col min-h-[420px] max-h-[650px] overflow-y-auto">
-                    <div class="p-10 text-center font-estedad text-sm text-gray-400">در حال دریافت گفتگوها...</div>
-                </div>
-
-            </div>
-
-            <div class="bg-white border border-gray-100 rounded-2xl overflow-hidden min-w-0">
-
-                <div id="support-empty-state" class="min-h-[650px] flex flex-col items-center justify-center p-8">
-                    <div class="w-20 h-20 rounded-3xl bg-blue1/5 flex items-center justify-center text-blue1 text-4xl mb-5">◉</div>
-                    <h3 class="font-pelak font-bold text-lg text-gray-700">گفتگویی انتخاب نشده</h3>
-                    <p class="font-estedad text-sm text-gray-400 mt-3 text-center leading-7">
-                        برای مشاهده پیام‌ها، یکی از گفتگوهای کاربران را انتخاب کنید.
-                    </p>
-                </div>
-
-                <div id="support-chat-content" class="hidden flex-col min-h-[650px]">
-
-                    <div class="p-5 border-b border-gray-100">
-
-                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-
-                            <div class="flex items-center gap-3 min-w-0">
-                                <div id="support-user-avatar" class="w-12 h-12 shrink-0 rounded-2xl bg-blue1/10 text-blue1 flex items-center justify-center font-pelak font-bold text-lg">ک</div>
-
-                                <div class="min-w-0">
-                                    <h3 id="support-user-name" class="font-pelak font-bold text-sm text-gray-800">نام کاربر</h3>
-                                    <p id="support-user-username" class="font-estedad text-xs text-gray-400 mt-1">نام کاربری</p>
-                                </div>
-                            </div>
-
-                            <div class="flex items-center gap-2">
-                                <span id="support-chat-status" class="px-3 py-2 rounded-lg font-estedad text-xs">وضعیت گفتگو</span>
-                                <button id="support-toggle-status" class="px-4 py-2 rounded-lg bg-gray-100 text-gray-600 font-estedad text-xs hover:bg-gray-200 transition">بستن گفتگو</button>
-                            </div>
-
-                        </div>
-
-                        <div class="mt-5 rounded-xl bg-blue1/5 border border-blue1/10 p-4">
-                            <div class="flex items-center justify-between gap-3 flex-wrap">
-                                <div>
-                                    <p class="font-estedad text-xs text-gray-400 mb-2">آخرین صفحه‌ای که کاربر از آن پیام داده</p>
-                                    <div class="flex items-center gap-2">
-                                        <span class="text-blue1">⌖</span>
-                                        <strong id="support-current-page" class="font-estedad font-semibold text-sm text-gray-700">صفحه نامشخص</strong>
-                                    </div>
-                                </div>
-                                <div class="text-left">
-                                    <p class="font-estedad text-xs text-gray-400 mb-2">آخرین فعالیت</p>
-                                    <span id="support-last-activity" class="font-estedad text-xs text-gray-600">—</span>
-                                </div>
-                            </div>
-                            <p id="support-page-url" dir="ltr" class="font-estedad text-[10px] text-gray-400 mt-3 break-all text-right"></p>
-                        </div>
-
-                    </div>
-
-                    <div id="support-message-list" class="flex-1 min-h-[350px] max-h-[520px] overflow-y-auto p-5 md:p-7 flex flex-col gap-5 bg-[#fafbfc]">
-                        <div class="text-center text-gray-400 font-estedad text-sm py-10">در حال دریافت پیام‌ها...</div>
-                    </div>
-
-                    <div id="support-reply-area" class="p-5 border-t border-gray-100">
-
-                        <form id="support-reply-form" class="flex flex-col gap-3">
-                            <textarea id="support-reply-input" rows="3" maxlength="5000" placeholder="پاسخ خود را برای کاربر بنویسید..." class="w-full resize-y border border-gray-200 rounded-xl p-4 font-estedad text-sm leading-7 outline-none focus:border-blue1 transition"></textarea>
-
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                                <span class="font-estedad text-xs text-gray-400">پاسخ شما برای کاربر ارسال خواهد شد.</span>
-                                <button id="support-send-button" type="submit" class="px-7 py-3 rounded-xl bg-blue1 text-white font-estedad text-sm hover:opacity-90 transition">ارسال پاسخ</button>
-                            </div>
-                        </form>
-
-                        <div id="support-closed-message" class="hidden bg-gray-50 rounded-xl p-4 text-center font-estedad text-sm text-gray-500">
-                            این گفتگو بسته شده است. برای ارسال پیام، ابتدا آن را باز کنید.
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <div id="support-feedback" class="hidden rounded-xl p-4 font-estedad text-sm"></div>
-
-    </section>
     `;
 }
 
+export function adminSupportSection() {
+    return `
+        <section id="admin-support-section"
+            class="flex flex-col gap-6 font-pelak" dir="rtl">
 
-// راه‌اندازی پنل پشتیبانی
+            <!-- Page Header -->
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <div class="flex flex-col gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="h-6 w-1.5 rounded-full bg-blue1"></span>
+                        <h2 class="font-pelak text-xl font-bold text-slate-900">
+                            پشتیبانی کاربران
+                        </h2>
+                    </div>
+
+                    <p class="font-pelak text-[13px] font-medium leading-7 text-slate-500">
+                        گفتگوهای کاربران را بررسی کنید و به درخواست‌های پشتیبانی پاسخ دهید.
+                    </p>
+                </div>
+
+                <div class="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5">
+                    <span class="relative flex size-2">
+                        <span class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-50"></span>
+                        <span class="relative inline-flex size-2 rounded-full bg-emerald-500"></span>
+                    </span>
+                    <span class="font-pelak text-xs font-semibold text-emerald-700">
+                        پشتیبانی فعال
+                    </span>
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+
+                ${supportStatCard(
+                    "support-stat-total",
+                    "کل گفتگوها",
+                    supportIcons.message,
+                    "bg-blue1/10 text-blue1",
+                    "تمام گفتگوهای ثبت‌شده"
+                )}
+
+                ${supportStatCard(
+                    "support-stat-open",
+                    "گفتگوهای باز",
+                    supportIcons.check,
+                    "bg-emerald-50 text-emerald-600",
+                    "گفتگوهای در جریان"
+                )}
+
+                ${supportStatCard(
+                    "support-stat-pending",
+                    "نیازمند پاسخ",
+                    supportIcons.clock,
+                    "bg-amber-50 text-amber-600",
+                    "در انتظار پاسخ پشتیبان"
+                )}
+
+                ${supportStatCard(
+                    "support-stat-closed",
+                    "گفتگوهای بسته‌شده",
+                    supportIcons.close,
+                    "bg-slate-100 text-slate-500",
+                    "گفتگوهای پایان‌یافته"
+                )}
+            </div>
+
+            <!-- Support Workspace -->
+            <div class="grid grid-cols-1 items-start gap-5 xl:grid-cols-[350px_minmax(0,1fr)]">
+
+                <!-- Conversations Sidebar -->
+                <div class="flex min-w-0 flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+
+                    <div class="border-b border-slate-200 bg-slate-50/80 p-5">
+
+                        <div class="mb-5 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <div class="flex size-10 items-center justify-center rounded-xl bg-blue1/10 text-blue1">
+                                    ${supportIcons.message}
+                                </div>
+                                <div>
+                                    <h3 class="font-pelak text-sm font-bold text-slate-900">
+                                        گفتگوها
+                                    </h3>
+                                    <p class="mt-1 font-pelak text-[11px] text-slate-500">
+                                        صندوق پیام‌های پشتیبانی
+                                    </p>
+                                </div>
+                            </div>
+
+                            <span id="support-list-count"
+                                class="whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 py-2 font-pelak text-[11px] font-semibold text-slate-600">
+                                ۰ گفتگو
+                            </span>
+                        </div>
+
+                        <!-- Search -->
+                        <div class="relative">
+                            <span class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+                                ${supportIcons.search}
+                            </span>
+
+                            <input id="support-search"
+                                type="text"
+                                placeholder="جست‌وجوی نام یا نام کاربری..."
+                                class="w-full rounded-xl border border-slate-300 bg-white py-3.5 pl-4 pr-10 font-pelak text-xs text-slate-700 outline-none transition focus:border-blue1 focus:ring-2 focus:ring-blue1/10">
+                        </div>
+
+                        <!-- Filters -->
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <button type="button" data-support-filter="all"
+                                class="support-filter rounded-lg border border-blue1 bg-blue1 px-3 py-2.5 font-pelak text-[11px] font-semibold text-white transition">
+                                همه
+                            </button>
+
+                            <button type="button" data-support-filter="pending"
+                                class="support-filter rounded-lg border border-slate-200 bg-white px-3 py-2.5 font-pelak text-[11px] font-semibold text-slate-600 transition hover:bg-slate-50">
+                                نیازمند پاسخ
+                            </button>
+
+                            <button type="button" data-support-filter="open"
+                                class="support-filter rounded-lg border border-slate-200 bg-white px-3 py-2.5 font-pelak text-[11px] font-semibold text-slate-600 transition hover:bg-slate-50">
+                                باز
+                            </button>
+
+                            <button type="button" data-support-filter="closed"
+                                class="support-filter rounded-lg border border-slate-200 bg-white px-3 py-2.5 font-pelak text-[11px] font-semibold text-slate-600 transition hover:bg-slate-50">
+                                بسته‌شده
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Conversation List -->
+                    <div id="support-conversation-list"
+                        class="flex min-h-[420px] max-h-[680px] flex-col overflow-y-auto">
+                        <div class="flex flex-col items-center gap-4 p-12 text-center">
+                            <div class="size-8 animate-spin rounded-full border-4 border-blue1/10 border-t-blue1"></div>
+                            <span class="font-pelak text-xs text-slate-500">
+                                در حال دریافت گفتگوها...
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Panel -->
+                <div class="min-w-0 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+
+                    <!-- Empty State -->
+                    <div id="support-empty-state"
+                        class="flex min-h-[650px] flex-col items-center justify-center p-8 text-center">
+
+                        <div class="mb-5 flex size-20 items-center justify-center rounded-3xl bg-blue1/10 text-blue1">
+                            <svg class="size-10" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8A8.5 8.5 0 0 1 12.5 20a8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5Z"/>
+                                <path d="M8 10h9M8 14h6"/>
+                            </svg>
+                        </div>
+
+                        <h3 class="font-pelak text-base font-bold text-slate-800">
+                            گفتگویی انتخاب نشده است
+                        </h3>
+
+                        <p class="mt-3 max-w-sm font-pelak text-xs font-medium leading-8 text-slate-500">
+                            برای مشاهده تاریخچه پیام‌ها و پاسخ‌گویی به کاربران، یک گفتگو را از فهرست انتخاب کنید.
+                        </p>
+                    </div>
+
+                    <!-- Active Chat -->
+                    <div id="support-chat-content"
+                        class="hidden min-h-[650px] flex-col">
+
+                        <!-- Chat Header -->
+                        <div class="border-b border-slate-200 bg-white p-5 md:p-6">
+
+                            <div class="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+
+                                <div class="flex min-w-0 items-center gap-3">
+                                    <div id="support-user-avatar"
+                                        class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-blue1/10 font-pelak text-lg font-bold text-blue1">
+                                        ک
+                                    </div>
+
+                                    <div class="min-w-0">
+                                        <h3 id="support-user-name"
+                                            class="truncate font-pelak text-sm font-bold text-slate-900">
+                                            نام کاربر
+                                        </h3>
+
+                                        <p id="support-user-username"
+                                            class="mt-1 font-pelak text-xs text-slate-500">
+                                            نام کاربری
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span id="support-chat-status"
+                                        class="rounded-lg px-3 py-2 font-pelak text-[11px] font-semibold">
+                                        وضعیت گفتگو
+                                    </span>
+
+                                    <button id="support-toggle-status"
+                                        type="button"
+                                        class="rounded-xl border border-slate-200 bg-slate-100 px-4 py-2.5 font-pelak text-[11px] font-semibold text-slate-600 transition hover:bg-slate-200 disabled:opacity-50">
+                                        بستن گفتگو
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Page Information -->
+                            <div class="mt-5 rounded-2xl border border-blue1/10 bg-blue1/5 p-4">
+
+                                <div class="flex flex-wrap items-start justify-between gap-4">
+
+                                    <div class="min-w-0">
+                                        <p class="font-pelak text-[11px] text-slate-500">
+                                            آخرین صفحه‌ای که کاربر از آن پیام داده
+                                        </p>
+
+                                        <div class="mt-2 flex items-center gap-2 text-blue1">
+                                            ${supportIcons.location}
+
+                                            <strong id="support-current-page"
+                                                class="font-pelak text-xs font-semibold text-slate-800">
+                                                صفحه نامشخص
+                                            </strong>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <p class="font-pelak text-[11px] text-slate-500">
+                                            آخرین فعالیت
+                                        </p>
+
+                                        <span id="support-last-activity"
+                                            class="mt-2 block font-pelak text-xs font-semibold text-slate-700">
+                                            —
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <p id="support-page-url"
+                                    dir="ltr"
+                                    class="mt-3 break-all text-right font-pelak text-[10px] text-slate-400">
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Messages -->
+                        <div id="support-message-list"
+                            class="flex max-h-[520px] min-h-[350px] flex-1 flex-col gap-5 overflow-y-auto bg-slate-50/70 p-5 md:p-6">
+                            <div class="py-12 text-center font-pelak text-xs text-slate-500">
+                                در حال دریافت پیام‌ها...
+                            </div>
+                        </div>
+
+                        <!-- Reply Area -->
+                        <div id="support-reply-area"
+                            class="border-t border-slate-200 bg-white p-5 md:p-6">
+
+                            <form id="support-reply-form" class="flex flex-col gap-4">
+
+                                <label for="support-reply-input"
+                                    class="font-pelak text-xs font-semibold text-slate-700">
+                                    پاسخ به کاربر
+                                </label>
+
+                                <textarea id="support-reply-input"
+                                    rows="3"
+                                    maxlength="5000"
+                                    placeholder="پاسخ خود را برای کاربر بنویسید..."
+                                    class="w-full resize-y rounded-xl border border-slate-300 bg-white p-4 font-pelak text-xs leading-8 text-slate-800 outline-none transition focus:border-blue1 focus:ring-2 focus:ring-blue1/10"></textarea>
+
+                                <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+
+                                    <span class="font-pelak text-[11px] text-slate-500">
+                                        پیام شما مستقیماً برای کاربر ارسال می‌شود.
+                                    </span>
+
+                                    <button id="support-send-button"
+                                        type="submit"
+                                        class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue1 px-6 py-3 font-pelak text-xs font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50">
+                                        ${supportIcons.send}
+                                        ارسال پاسخ
+                                    </button>
+                                </div>
+                            </form>
+
+                            <div id="support-closed-message"
+                                class="hidden rounded-xl border border-slate-200 bg-slate-50 p-5 text-center font-pelak text-xs font-medium leading-7 text-slate-500">
+                                این گفتگو بسته شده است. برای ارسال پیام، ابتدا آن را باز کنید.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="support-feedback"
+                role="status"
+                class="hidden rounded-xl border p-4 font-pelak text-xs">
+            </div>
+
+        </section>
+    `;
+}
+
 export function initAdminSupport() {
     stopSupportPolling();
 
@@ -276,72 +491,80 @@ export function initAdminSupport() {
     supportIsLoading = false;
     supportIsPolling = false;
 
-    const list = document.querySelector("#support-conversation-list");
+    const section = document.querySelector("#admin-support-section");
+    const list = section?.querySelector("#support-conversation-list");
 
-    if (!list) {
-        return;
-    }
+    if (!list) return;
 
     const token = localStorage.getItem("adminToken");
 
     if (!token) {
         list.innerHTML = `
-            <div class="p-8 text-center text-red-500 font-estedad text-sm">
+            <div class="p-8 text-center font-pelak text-xs text-red-600">
                 دسترسی مدیر معتبر نیست.
             </div>
         `;
         return;
     }
 
-    const searchInput = document.querySelector("#support-search");
-    const messageList = document.querySelector("#support-message-list");
-    const chatContent = document.querySelector("#support-chat-content");
-    const emptyState = document.querySelector("#support-empty-state");
-    const replyForm = document.querySelector("#support-reply-form");
-    const replyInput = document.querySelector("#support-reply-input");
-    const sendButton = document.querySelector("#support-send-button");
-    const toggleStatusButton = document.querySelector("#support-toggle-status");
-    const feedback = document.querySelector("#support-feedback");
+    const searchInput = section.querySelector("#support-search");
+    const messageList = section.querySelector("#support-message-list");
+    const chatContent = section.querySelector("#support-chat-content");
+    const emptyState = section.querySelector("#support-empty-state");
+    const replyForm = section.querySelector("#support-reply-form");
+    const replyInput = section.querySelector("#support-reply-input");
+    const sendButton = section.querySelector("#support-send-button");
+    const toggleStatusButton = section.querySelector("#support-toggle-status");
+    const feedback = section.querySelector("#support-feedback");
 
     function authHeaders(json = false) {
         const headers = {
-            "Authorization": `Token ${token}`
+            Authorization: `Token ${token}`
         };
 
         if (json) headers["Content-Type"] = "application/json";
-
         return headers;
     }
 
     function showFeedback(message, success = true) {
         feedback.textContent = message;
-
         feedback.className =
-            "rounded-xl p-4 font-estedad text-sm " +
+            "rounded-xl border p-4 font-pelak text-xs font-medium " +
             (success
-                ? "bg-green-50 text-green-700"
-                : "bg-red-50 text-red-600");
+                ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                : "border-red-200 bg-red-50 text-red-600");
     }
 
     function updateStatistics() {
-        document.querySelector("#support-stat-total").textContent =
-            supportConversations.length;
+        const values = {
+            "support-stat-total": supportConversations.length,
+            "support-stat-open": supportConversations.filter(
+                item => item.status === "open"
+            ).length,
+            "support-stat-pending": supportConversations.filter(
+                item => item.status === "pending"
+            ).length,
+            "support-stat-closed": supportConversations.filter(
+                item => item.status === "closed"
+            ).length
+        };
 
-        document.querySelector("#support-stat-open").textContent =
-            supportConversations.filter(item => item.status === "open").length;
+        Object.entries(values).forEach(([id, value]) => {
+            const element = section.querySelector(`#${id}`);
 
-        document.querySelector("#support-stat-pending").textContent =
-            supportConversations.filter(item => item.status === "pending").length;
-
-        document.querySelector("#support-stat-closed").textContent =
-            supportConversations.filter(item => item.status === "closed").length;
+            if (element) {
+                element.textContent = value.toLocaleString("fa-IR");
+            }
+        });
     }
 
     function getFilteredConversations() {
         let result = [...supportConversations];
 
         if (activeSupportFilter !== "all") {
-            result = result.filter(item => item.status === activeSupportFilter);
+            result = result.filter(
+                item => item.status === activeSupportFilter
+            );
         }
 
         if (supportSearchValue) {
@@ -362,15 +585,23 @@ export function initAdminSupport() {
     function renderConversationList() {
         const filtered = getFilteredConversations();
 
-        document.querySelector("#support-list-count").textContent =
-            `${filtered.length} گفتگو`;
+        section.querySelector("#support-list-count").textContent =
+            `${filtered.length.toLocaleString("fa-IR")} گفتگو`;
 
         if (!filtered.length) {
             list.innerHTML = `
-                <div class="flex flex-col items-center justify-center flex-1 p-8 text-center">
-                    <div class="w-14 h-14 rounded-2xl bg-gray-50 flex items-center justify-center text-gray-300 text-2xl mb-4">◉</div>
-                    <h3 class="font-pelak font-bold text-sm text-gray-700">گفتگویی پیدا نشد</h3>
-                    <p class="font-estedad text-xs text-gray-400 mt-2">موردی مطابق فیلتر یا جست‌وجوی شما وجود ندارد.</p>
+                <div class="flex min-h-[350px] flex-1 flex-col items-center justify-center p-8 text-center">
+                    <div class="mb-4 flex size-14 items-center justify-center rounded-2xl bg-blue1/10 text-blue1">
+                        ${supportIcons.message}
+                    </div>
+
+                    <h3 class="font-pelak text-sm font-bold text-slate-800">
+                        گفتگویی پیدا نشد
+                    </h3>
+
+                    <p class="mt-3 font-pelak text-xs leading-7 text-slate-500">
+                        موردی مطابق جست‌وجو یا فیلتر انتخاب‌شده وجود ندارد.
+                    </p>
                 </div>
             `;
             return;
@@ -379,8 +610,11 @@ export function initAdminSupport() {
         list.innerHTML = filtered.map(item => {
             const user = item.user || {};
             const status = getSupportStatus(item.status);
-            const lastMessage = item.last_message?.message || "هنوز پیامی ثبت نشده";
-            const selected = String(activeSupportConversation) === String(item.id);
+            const lastMessage = item.last_message?.message ||
+                "هنوز پیامی ثبت نشده است.";
+
+            const selected =
+                String(activeSupportConversation) === String(item.id);
 
             const pageName = getSupportPageName(
                 item.last_message?.page_title ||
@@ -392,35 +626,49 @@ export function initAdminSupport() {
             return `
                 <button type="button"
                     data-support-conversation="${escapeSupportHTML(item.id)}"
-                    class="w-full text-right p-4 border-b border-gray-100 hover:bg-gray-50 transition ${selected ? "bg-blue1/5 border-r-4 border-r-blue1" : ""}">
+                    class="w-full border-b border-slate-100 p-4 text-right transition hover:bg-slate-50 ${
+                        selected
+                            ? "border-r-[3px] border-r-blue1 bg-blue1/5"
+                            : "border-r-[3px] border-r-transparent"
+                    }">
 
                     <div class="flex items-start gap-3">
-                        <div class="w-11 h-11 shrink-0 rounded-xl bg-blue1/10 text-blue1 flex items-center justify-center font-pelak font-bold">
-                            ${escapeSupportHTML((user.full_name || user.username || "ک").charAt(0))}
+
+                        <div class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-blue1/10 font-pelak text-sm font-bold text-blue1">
+                            ${escapeSupportHTML(
+                                (user.full_name || user.username || "ک").charAt(0)
+                            )}
                         </div>
 
-                        <div class="flex-1 min-w-0">
+                        <div class="min-w-0 flex-1">
+
                             <div class="flex items-center justify-between gap-2">
-                                <strong class="font-pelak text-xs text-gray-800 truncate">
-                                    ${escapeSupportHTML(user.full_name || user.username || "کاربر")}
+                                <strong class="truncate font-pelak text-xs font-bold text-slate-900">
+                                    ${escapeSupportHTML(
+                                        user.full_name || user.username || "کاربر"
+                                    )}
                                 </strong>
 
                                 ${item.unread_count > 0 ? `
-                                    <span class="min-w-5 h-5 px-1 rounded-full bg-blue1 text-white text-[10px] flex items-center justify-center">
-                                        ${escapeSupportHTML(item.unread_count)}
+                                    <span class="flex size-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-blue1 px-1 font-pelak text-[10px] font-semibold text-white">
+                                        ${escapeSupportHTML(
+                                            Number(item.unread_count).toLocaleString("fa-IR")
+                                        )}
                                     </span>
                                 ` : ""}
                             </div>
 
-                            <p class="font-estedad text-xs text-gray-400 mt-2 truncate">
+                            <p class="mt-2 truncate font-pelak text-[11px] leading-6 text-slate-500">
                                 ${escapeSupportHTML(lastMessage)}
                             </p>
 
-                            <div class="flex items-center justify-between gap-2 mt-3">
-                                <span class="font-estedad text-[10px] text-gray-400 truncate">
+                            <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+                                <span class="max-w-[130px] truncate font-pelak text-[10px] text-slate-400">
                                     ${escapeSupportHTML(pageName)}
                                 </span>
-                                <span class="px-2 py-1 rounded-md font-estedad text-[10px] ${status.style}">
+
+                                <span class="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-pelak text-[10px] font-semibold ${status.style}">
+                                    <span class="size-1.5 rounded-full ${status.dot}"></span>
                                     ${status.title}
                                 </span>
                             </div>
@@ -431,13 +679,17 @@ export function initAdminSupport() {
         }).join("");
     }
 
-
     function renderMessages(messages, append = false) {
         if (!Array.isArray(messages) || !messages.length) {
             if (!append) {
                 messageList.innerHTML = `
-                    <div class="text-center text-gray-400 font-estedad text-sm py-16">
-                        هنوز پیامی در این گفتگو ثبت نشده است.
+                    <div class="flex flex-1 flex-col items-center justify-center gap-3 py-16 text-center">
+                        <div class="flex size-12 items-center justify-center rounded-xl bg-blue1/10 text-blue1">
+                            ${supportIcons.message}
+                        </div>
+                        <p class="font-pelak text-xs text-slate-500">
+                            هنوز پیامی در این گفتگو ثبت نشده است.
+                        </p>
                     </div>
                 `;
             }
@@ -445,34 +697,41 @@ export function initAdminSupport() {
         }
 
         const wasNearBottom =
-            messageList.scrollHeight - messageList.scrollTop - messageList.clientHeight < 100;
+            messageList.scrollHeight -
+            messageList.scrollTop -
+            messageList.clientHeight < 100;
 
         const html = messages.map(message => {
             const isAdmin = message.sender_type === "admin";
             const pageTitle = message.page_title || message.page_url || "";
 
             return `
-                <div class="flex flex-col ${isAdmin ? "items-start" : "items-end"}" data-support-message-id="${escapeSupportHTML(message.id)}">
+                <div class="flex flex-col ${
+                    isAdmin ? "items-start" : "items-end"
+                }"
+                    data-support-message-id="${escapeSupportHTML(message.id)}">
 
-                    <div class="max-w-[85%] md:max-w-[75%] rounded-2xl p-4
-                        ${isAdmin
-                            ? "bg-blue1 text-white rounded-tr-sm"
-                            : "bg-white border border-gray-100 text-gray-700 rounded-tl-sm"}">
+                    <div class="max-w-[85%] rounded-2xl px-4 py-3.5 shadow-sm md:max-w-[75%] ${
+                        isAdmin
+                            ? "rounded-tr-sm bg-blue1 text-white"
+                            : "rounded-tl-sm border border-slate-200 bg-white text-slate-800"
+                    }">
 
-                        <p class="font-estedad text-sm leading-7 whitespace-pre-wrap break-words">
+                        <p class="whitespace-pre-wrap break-words font-pelak text-xs leading-8">
                             ${escapeSupportHTML(message.message)}
                         </p>
-
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-2 mt-2 font-estedad text-[10px] text-gray-400">
-                        <span>${isAdmin ? "پشتیبانی Dorchi" : "کاربر"}</span>
+                    <div class="mt-2 flex flex-wrap items-center gap-2 font-pelak text-[10px] text-slate-400">
+                        <span>${isAdmin ? "پشتیبانی دورچی" : "کاربر"}</span>
                         <span>•</span>
                         <span>${formatSupportTime(message.created_at)}</span>
 
                         ${!isAdmin && pageTitle ? `
                             <span>•</span>
-                            <span class="text-blue1">${escapeSupportHTML(getSupportPageName(pageTitle))}</span>
+                            <span class="text-blue1">
+                                ${escapeSupportHTML(getSupportPageName(pageTitle))}
+                            </span>
                         ` : ""}
                     </div>
                 </div>
@@ -496,7 +755,6 @@ export function initAdminSupport() {
         }
     }
 
-
     function renderActiveConversation(conversation) {
         if (!conversation) {
             chatContent.classList.add("hidden");
@@ -512,13 +770,13 @@ export function initAdminSupport() {
         const user = conversation.user || {};
         const status = getSupportStatus(conversation.status);
 
-        document.querySelector("#support-user-name").textContent =
+        section.querySelector("#support-user-name").textContent =
             user.full_name || "کاربر";
 
-        document.querySelector("#support-user-username").textContent =
+        section.querySelector("#support-user-username").textContent =
             user.username ? `@${user.username}` : "نام کاربری ثبت نشده";
 
-        document.querySelector("#support-user-avatar").textContent =
+        section.querySelector("#support-user-avatar").textContent =
             (user.full_name || user.username || "ک").charAt(0);
 
         const pageUrl = conversation.last_page_url ||
@@ -527,19 +785,25 @@ export function initAdminSupport() {
         const pageTitle = conversation.last_page_title ||
             conversation.last_message?.page_title || pageUrl;
 
-        document.querySelector("#support-current-page").textContent =
+        section.querySelector("#support-current-page").textContent =
             getSupportPageName(pageTitle);
 
-        document.querySelector("#support-page-url").textContent = pageUrl;
+        section.querySelector("#support-page-url").textContent = pageUrl;
 
-        document.querySelector("#support-last-activity").textContent =
+        section.querySelector("#support-last-activity").textContent =
             formatSupportTime(conversation.updated_at);
 
-        const statusElement = document.querySelector("#support-chat-status");
+        const statusElement = section.querySelector("#support-chat-status");
 
-        statusElement.textContent = status.title;
+        statusElement.innerHTML = `
+            <span class="inline-flex items-center gap-2">
+                <span class="size-1.5 rounded-full ${status.dot}"></span>
+                ${status.title}
+            </span>
+        `;
+
         statusElement.className =
-            `px-3 py-2 rounded-lg font-estedad text-xs ${status.style}`;
+            `rounded-lg px-3 py-2 font-pelak text-[11px] font-semibold ${status.style}`;
 
         const isClosed = conversation.status === "closed";
 
@@ -548,10 +812,9 @@ export function initAdminSupport() {
 
         replyForm.classList.toggle("hidden", isClosed);
 
-        document.querySelector("#support-closed-message")
+        section.querySelector("#support-closed-message")
             .classList.toggle("hidden", !isClosed);
     }
-
 
     function mergeConversations(data) {
         const incoming = Array.isArray(data)
@@ -578,7 +841,6 @@ export function initAdminSupport() {
         }
     }
 
-
     async function loadConversations(showLoading = false) {
         if (supportIsLoading || !supportPageActive) return;
 
@@ -586,8 +848,11 @@ export function initAdminSupport() {
 
         if (showLoading) {
             list.innerHTML = `
-                <div class="p-10 text-center font-estedad text-sm text-gray-400">
-                    در حال دریافت گفتگوها...
+                <div class="flex flex-col items-center gap-4 p-12 text-center">
+                    <div class="size-8 animate-spin rounded-full border-4 border-blue1/10 border-t-blue1"></div>
+                    <p class="font-pelak text-xs text-slate-500">
+                        در حال دریافت گفتگوها...
+                    </p>
                 </div>
             `;
         }
@@ -612,8 +877,12 @@ export function initAdminSupport() {
 
             if (showLoading && supportPageActive) {
                 list.innerHTML = `
-                    <div class="p-8 text-center text-red-500 font-estedad text-sm leading-7">
-                        دریافت گفتگوها ممکن نیست. اتصال به سرور را بررسی کنید.
+                    <div class="p-8 text-center">
+                        <div class="rounded-xl border border-red-200 bg-red-50 p-5">
+                            <p class="font-pelak text-xs leading-7 text-red-600">
+                                دریافت گفتگوها ممکن نیست. اتصال به سرور را بررسی کنید.
+                            </p>
+                        </div>
                     </div>
                 `;
             }
@@ -623,7 +892,6 @@ export function initAdminSupport() {
         }
     }
 
-
     async function loadConversation(id, initial = true) {
         activeSupportConversation = id;
 
@@ -632,8 +900,11 @@ export function initAdminSupport() {
             renderConversationList();
 
             messageList.innerHTML = `
-                <div class="text-center text-gray-400 font-estedad text-sm py-10">
-                    در حال دریافت پیام‌ها...
+                <div class="flex flex-col items-center gap-4 py-12 text-center">
+                    <div class="size-8 animate-spin rounded-full border-4 border-blue1/10 border-t-blue1"></div>
+                    <p class="font-pelak text-xs text-slate-500">
+                        در حال دریافت پیام‌ها...
+                    </p>
                 </div>
             `;
 
@@ -717,7 +988,7 @@ export function initAdminSupport() {
             }
 
             messageList.innerHTML = `
-                <div class="text-center text-red-500 font-estedad text-sm py-10 leading-8">
+                <div class="rounded-xl border border-red-200 bg-red-50 p-5 text-center font-pelak text-xs leading-8 text-red-600">
                     ${error.name === "AbortError"
                         ? "زمان دریافت پیام‌ها به پایان رسید. دوباره گفتگو را انتخاب کنید."
                         : "دریافت پیام‌ها امکان‌پذیر نیست. اتصال به سرور را بررسی کنید."}
@@ -725,7 +996,6 @@ export function initAdminSupport() {
             `;
         }
     }
-
 
     async function pollNewMessages() {
         if (
@@ -804,7 +1074,6 @@ export function initAdminSupport() {
         }
     }
 
-
     function startSupportPolling() {
         if (supportPollingTimer) {
             clearInterval(supportPollingTimer);
@@ -824,7 +1093,6 @@ export function initAdminSupport() {
         }, SUPPORT_POLL_INTERVAL);
     }
 
-
     // انتخاب گفتگو
     list.addEventListener("click", event => {
         const button = event.target.closest("[data-support-conversation]");
@@ -834,31 +1102,29 @@ export function initAdminSupport() {
         loadConversation(button.dataset.supportConversation);
     });
 
-
     // جست‌وجو
     searchInput.addEventListener("input", () => {
         supportSearchValue = searchInput.value.trim().toLowerCase();
         renderConversationList();
     });
 
-
-    // فیلتر
-    document.querySelectorAll("[data-support-filter]").forEach(button => {
+    // فیلتر گفتگوها
+    section.querySelectorAll("[data-support-filter]").forEach(button => {
         button.addEventListener("click", () => {
             activeSupportFilter = button.dataset.supportFilter;
 
-            document.querySelectorAll("[data-support-filter]").forEach(item => {
-                item.className =
-                    "support-filter bg-gray-50 text-gray-500 px-3 py-2 rounded-lg font-estedad text-xs";
-            });
+            section.querySelectorAll("[data-support-filter]").forEach(item => {
+                const active =
+                    item.dataset.supportFilter === activeSupportFilter;
 
-            button.className =
-                "support-filter bg-blue1 text-white px-3 py-2 rounded-lg font-estedad text-xs";
+                item.className = active
+                    ? "support-filter rounded-lg border border-blue1 bg-blue1 px-3 py-2.5 font-pelak text-[11px] font-semibold text-white transition"
+                    : "support-filter rounded-lg border border-slate-200 bg-white px-3 py-2.5 font-pelak text-[11px] font-semibold text-slate-600 transition hover:bg-slate-50";
+            });
 
             renderConversationList();
         });
     });
-
 
     // ارسال پاسخ
     replyForm.addEventListener("submit", async event => {
@@ -903,10 +1169,12 @@ export function initAdminSupport() {
 
         } finally {
             sendButton.disabled = false;
-            sendButton.textContent = "ارسال پاسخ";
+            sendButton.innerHTML = `
+                ${supportIcons.send}
+                ارسال پاسخ
+            `;
         }
     });
-
 
     // بستن یا بازکردن گفتگو
     toggleStatusButton.addEventListener("click", async () => {
@@ -963,7 +1231,6 @@ export function initAdminSupport() {
         }
     });
 
-
     // دریافت اولیه و شروع Polling
     loadConversations(true).then(() => {
         if (supportPageActive) {
@@ -971,7 +1238,6 @@ export function initAdminSupport() {
         }
     });
 }
-
 
 // توقف Polling هنگام خروج از صفحه
 export function stopSupportPolling() {

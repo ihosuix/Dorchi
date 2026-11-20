@@ -3,33 +3,76 @@ const API_URL = "http://127.0.0.1:8000/api/programs/admin/programs/";
 
 export function coursesSection() {
     return `
-        <section class="flex flex-col gap-y-8">
+        <section class="flex flex-col gap-6 font-pelak" dir="rtl">
 
-            <!-- Header -->
-            <div class="flex flex-col gap-y-2">
-                <h2 class="font-pelak text-2xl font-bold text-gray-800">
-                    مدیریت دوره‌ها
-                </h2>
+            <!-- Page Heading -->
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <div class="flex flex-col gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="h-6 w-1.5 rounded-full bg-blue1"></span>
 
-                <p class="font-estedad text-sm text-gray-400">
-                    مشاهده، بررسی و مدیریت دوره‌های ثبت‌شده در دورچی
-                </p>
-            </div>
+                        <h2 class="font-pelak text-xl font-bold text-slate-900">
+                            مدیریت دوره‌ها
+                        </h2>
+                    </div>
 
-            <!-- Content -->
-            <div id="courses-content" class="flex flex-col gap-5">
-
-                <div class="rounded-2xl border border-gray-100 bg-white p-10 text-center">
-                    <p class="font-estedad text-sm text-gray-400">
-                        در حال دریافت دوره‌ها...
+                    <p class="font-pelak text-[13px] font-medium leading-7 text-slate-500">
+                        دوره‌های ثبت‌شده توسط برگزارکنندگان را مشاهده، بررسی و مدیریت کنید.
                     </p>
                 </div>
 
+                <div class="flex items-center gap-2 rounded-xl border border-blue1/15 bg-blue1/5 px-4 py-2">
+                    <span class="size-2 rounded-full bg-blue1"></span>
+                    <span class="font-pelak text-xs font-semibold text-blue1">
+                        مدیریت دوره‌ها
+                    </span>
+                </div>
             </div>
 
+            <!-- Main Panel -->
+            <div class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+
+                <!-- Panel Header -->
+                <div class="flex items-center gap-3 border-b border-slate-200 bg-slate-50/80 px-6 py-6">
+
+                    <div class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-blue1/10 text-blue1">
+                        <svg class="size-5" fill="none"
+                            stroke="currentColor" stroke-width="1.8"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M4 19.5A2.5 2.5 0 016.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+                        </svg>
+                    </div>
+
+                    <div class="flex flex-col gap-1">
+                        <h3 class="font-pelak text-[15px] font-bold text-slate-900">
+                            فهرست دوره‌ها
+                        </h3>
+
+                        <p class="font-pelak text-xs font-medium text-slate-500">
+                            بررسی اطلاعات و وضعیت تأیید دوره‌های آموزشی
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Content -->
+                <div id="courses-content" class="flex flex-col gap-5 p-5 md:p-6">
+
+                    <div class="flex flex-col items-center gap-4 rounded-2xl border border-slate-200 bg-slate-50/70 px-6 py-12 text-center">
+                        <div class="size-9 animate-spin rounded-full border-4 border-blue1/10 border-t-blue1"></div>
+
+                        <p class="font-pelak text-sm font-medium text-slate-500">
+                            در حال دریافت دوره‌ها...
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
         </section>
     `;
 }
+
 
 export async function initCourses() {
     const container = document.querySelector("#courses-content");
@@ -40,8 +83,8 @@ export async function initCourses() {
 
     if (!token) {
         container.innerHTML = `
-            <div class="rounded-2xl border border-gray-100 bg-white p-8 text-center">
-                <p class="font-estedad text-sm text-red-500">
+            <div class="rounded-2xl border border-red-200 bg-red-50 px-6 py-10 text-center">
+                <p class="font-pelak text-sm font-medium text-red-600">
                     دسترسی مدیر پیدا نشد.
                 </p>
             </div>
@@ -62,15 +105,18 @@ export async function initCourses() {
     const statusInfo = {
         pending: {
             title: "در انتظار تأیید",
-            style: "bg-amber-50 text-amber-700"
+            style: "border-amber-200 bg-amber-50 text-amber-700",
+            dot: "bg-amber-500"
         },
         approved: {
             title: "تأیید شده",
-            style: "bg-green-50 text-green-700"
+            style: "border-emerald-200 bg-emerald-50 text-emerald-700",
+            dot: "bg-emerald-500"
         },
         rejected: {
             title: "رد شده",
-            style: "bg-red-50 text-red-600"
+            style: "border-red-200 bg-red-50 text-red-600",
+            dot: "bg-red-500"
         }
     };
 
@@ -87,20 +133,22 @@ export async function initCourses() {
     function renderCourses(courses) {
         if (!courses.length) {
             container.innerHTML = `
-                <div class="rounded-2xl border border-gray-100 bg-white px-6 py-14 text-center">
+                <div class="flex flex-col items-center gap-4 rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 px-6 py-14 text-center">
 
-                    <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue1/5 text-blue1">
-                        <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>
+                    <div class="flex size-14 items-center justify-center rounded-2xl bg-blue1/10 text-blue1">
+                        <svg class="size-7" fill="none"
+                            stroke="currentColor" stroke-width="1.8"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M4 19.5A2.5 2.5 0 016.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
                         </svg>
                     </div>
 
-                    <h3 class="font-pelak text-sm font-semibold text-gray-700">
+                    <h3 class="font-pelak text-sm font-bold text-slate-800">
                         دوره‌ای وجود ندارد
                     </h3>
 
-                    <p class="mt-2 font-estedad text-xs text-gray-400">
+                    <p class="font-pelak text-xs font-medium text-slate-500">
                         هنوز هیچ دوره‌ای برای نمایش ثبت نشده است.
                     </p>
 
@@ -112,111 +160,133 @@ export async function initCourses() {
         container.innerHTML = courses.map(course => {
             const status = statusInfo[course.status] || {
                 title: "نامشخص",
-                style: "bg-gray-100 text-gray-600"
+                style: "border-slate-200 bg-slate-100 text-slate-600",
+                dot: "bg-slate-400"
             };
 
+            const price = Number(course.price || 0);
+
             return `
-                <article class="overflow-hidden rounded-2xl border border-gray-100 bg-white">
+                <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-200 hover:border-slate-300 hover:shadow-sm">
 
                     <!-- Card Header -->
-                    <div class="flex flex-col gap-4 border-b border-gray-100 p-5 sm:flex-row sm:items-start sm:justify-between">
+                    <div class="flex flex-col gap-4 border-b border-slate-100 p-5 md:p-6">
 
-                        <div class="flex min-w-0 flex-col gap-3">
+                        <div class="flex flex-wrap items-center gap-2">
 
-                            <div class="flex flex-wrap items-center gap-2">
+                            <span class="inline-flex items-center rounded-lg border border-blue1/15 bg-blue1/5 px-3 py-1.5 font-pelak text-[11px] font-semibold text-blue1">
+                                دوره آموزشی
+                            </span>
 
-                                <span class="rounded-lg bg-blue1/5 px-3 py-1.5 font-estedad text-xs text-blue1">
-                                    دوره آموزشی
-                                </span>
-
-                                <span class="rounded-lg px-3 py-1.5 font-estedad text-xs ${status.style}">
-                                    ${status.title}
-                                </span>
-
-                            </div>
-
-                            <h3 class="font-pelak text-base font-bold text-gray-800">
-                                ${escapeHTML(course.title)}
-                            </h3>
-
-                            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 font-estedad text-xs text-gray-400">
-
-                                <span>
-                                    دسته‌بندی:
-                                    <span class="text-gray-600">
-                                        ${escapeHTML(course.category_name || "—")}
-                                    </span>
-                                </span>
-
-                                <span>
-                                    برگزارکننده:
-                                    <span class="text-gray-600">
-                                        ${escapeHTML(course.organizer || "—")}
-                                    </span>
-                                </span>
-
-                            </div>
+                            <span class="inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 font-pelak text-[11px] font-semibold ${status.style}">
+                                <span class="size-1.5 rounded-full ${status.dot}"></span>
+                                ${status.title}
+                            </span>
 
                         </div>
 
+                        <h3 class="break-words font-pelak text-base font-bold leading-8 text-slate-900">
+                            ${escapeHTML(course.title)}
+                        </h3>
+
+                        <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+
+                            <div class="flex items-center gap-2">
+                                <svg class="size-4 shrink-0 text-slate-400"
+                                    fill="none" stroke="currentColor"
+                                    stroke-width="1.8" viewBox="0 0 24 24">
+                                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                                    <rect x="14" y="14" width="7" height="7" rx="1"/>
+                                </svg>
+
+                                <span class="font-pelak text-xs font-medium text-slate-500">
+                                    دسته‌بندی:
+                                    <span class="font-semibold text-slate-700">
+                                        ${escapeHTML(course.category_name || "—")}
+                                    </span>
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <svg class="size-4 shrink-0 text-slate-400"
+                                    fill="none" stroke="currentColor"
+                                    stroke-width="1.8" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="8" r="4"/>
+                                    <path stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M4 21a8 8 0 0116 0"/>
+                                </svg>
+
+                                <span class="font-pelak text-xs font-medium text-slate-500">
+                                    برگزارکننده:
+                                    <span class="font-semibold text-slate-700">
+                                        ${escapeHTML(course.organizer || "—")}
+                                    </span>
+                                </span>
+                            </div>
+
+                        </div>
                     </div>
 
-                    <!-- Information -->
-                    <div class="p-5">
+                    <!-- Course Information -->
+                    <div class="p-5 md:p-6">
 
                         <div class="grid grid-cols-2 gap-3 md:grid-cols-4">
 
-                            <div class="flex flex-col gap-2 rounded-xl bg-gray-50 p-4">
-                                <span class="font-estedad text-xs text-gray-400">
+                            <div class="flex flex-col gap-2 rounded-xl border border-slate-100 bg-slate-50/80 p-4">
+                                <span class="font-pelak text-[11px] font-medium text-slate-500">
                                     تاریخ شروع
                                 </span>
 
-                                <span class="font-pelak text-sm font-semibold text-gray-700">
+                                <span class="font-pelak text-[13px] font-semibold text-slate-800">
                                     ${formatDate(course.start_date)}
                                 </span>
                             </div>
 
-                            <div class="flex flex-col gap-2 rounded-xl bg-gray-50 p-4">
-                                <span class="font-estedad text-xs text-gray-400">
+                            <div class="flex flex-col gap-2 rounded-xl border border-slate-100 bg-slate-50/80 p-4">
+                                <span class="font-pelak text-[11px] font-medium text-slate-500">
                                     ساعت شروع
                                 </span>
 
-                                <span class="font-pelak text-sm font-semibold text-gray-700">
+                                <span class="font-pelak text-[13px] font-semibold text-slate-800">
                                     ${escapeHTML(course.start_time || "—")}
                                 </span>
                             </div>
 
-                            <div class="flex flex-col gap-2 rounded-xl bg-gray-50 p-4">
-                                <span class="font-estedad text-xs text-gray-400">
+                            <div class="flex flex-col gap-2 rounded-xl border border-slate-100 bg-slate-50/80 p-4">
+                                <span class="font-pelak text-[11px] font-medium text-slate-500">
                                     ظرفیت
                                 </span>
 
-                                <span class="font-pelak text-sm font-semibold text-gray-700">
+                                <span class="font-pelak text-[13px] font-semibold text-slate-800">
                                     ${escapeHTML(course.capacity ?? "—")}
                                 </span>
                             </div>
 
-                            <div class="flex flex-col gap-2 rounded-xl bg-gray-50 p-4">
-                                <span class="font-estedad text-xs text-gray-400">
+                            <div class="flex flex-col gap-2 rounded-xl border border-slate-100 bg-slate-50/80 p-4">
+                                <span class="font-pelak text-[11px] font-medium text-slate-500">
                                     هزینه شرکت
                                 </span>
 
-                                <span class="font-pelak text-sm font-semibold text-gray-700">
-                                    ${Number(course.price || 0).toLocaleString("fa-IR")}
-                                    <span class="text-xs font-normal text-gray-400">تومان</span>
+                                <span class="font-pelak text-[13px] font-semibold text-slate-800">
+                                    ${price === 0
+                                        ? "رایگان"
+                                        : `${price.toLocaleString("fa-IR")} تومان`}
                                 </span>
                             </div>
 
                         </div>
 
                         ${course.description ? `
-                            <div class="mt-4 rounded-xl bg-gray-50 p-4">
+                            <div class="mt-4 rounded-xl border border-slate-100 bg-slate-50/80 p-4">
 
-                                <span class="mb-2 block font-estedad text-xs text-gray-400">
+                                <span class="mb-2 block font-pelak text-[11px] font-semibold text-slate-500">
                                     توضیحات دوره
                                 </span>
 
-                                <p class="font-estedad text-sm leading-7 text-gray-600">
+                                <p class="whitespace-pre-line break-words font-pelak text-[13px] font-medium leading-8 text-slate-600">
                                     ${escapeHTML(course.description)}
                                 </p>
 
@@ -224,14 +294,22 @@ export async function initCourses() {
                         ` : ""}
 
                         <!-- Actions -->
-                        <div class="mt-5 flex flex-wrap items-center gap-2 border-t border-gray-100 pt-5">
+                        <div class="mt-5 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-5">
 
                             ${course.status !== "approved" ? `
                                 <button
                                     type="button"
                                     data-action="approve"
                                     data-id="${course.id}"
-                                    class="rounded-xl bg-green-50 px-5 py-2.5 font-estedad text-xs font-medium text-green-700 transition hover:bg-green-100 disabled:cursor-not-allowed disabled:opacity-50">
+                                    class="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-5 py-3 font-pelak text-xs font-semibold text-emerald-700 transition hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-50"
+                                >
+                                    <svg class="size-4" fill="none"
+                                        stroke="currentColor" stroke-width="2"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            d="M5 13l4 4L19 7"/>
+                                    </svg>
                                     تأیید دوره
                                 </button>
                             ` : ""}
@@ -241,7 +319,16 @@ export async function initCourses() {
                                     type="button"
                                     data-action="reject"
                                     data-id="${course.id}"
-                                    class="rounded-xl bg-amber-50 px-5 py-2.5 font-estedad text-xs font-medium text-amber-700 transition hover:bg-amber-100 disabled:cursor-not-allowed disabled:opacity-50">
+                                    class="inline-flex items-center justify-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-5 py-3 font-pelak text-xs font-semibold text-amber-700 transition hover:bg-amber-100 disabled:cursor-not-allowed disabled:opacity-50"
+                                >
+                                    <svg class="size-4" fill="none"
+                                        stroke="currentColor" stroke-width="1.8"
+                                        viewBox="0 0 24 24">
+                                        <circle cx="12" cy="12" r="9"/>
+                                        <path stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            d="M9 9l6 6M15 9l-6 6"/>
+                                    </svg>
                                     رد دوره
                                 </button>
                             ` : ""}
@@ -250,7 +337,15 @@ export async function initCourses() {
                                 type="button"
                                 data-action="delete"
                                 data-id="${course.id}"
-                                class="rounded-xl bg-red-50 px-5 py-2.5 font-estedad text-xs font-medium text-red-600 transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-50">
+                                class="inline-flex items-center justify-center gap-2 rounded-xl border border-red-200 bg-red-50 px-5 py-3 font-pelak text-xs font-semibold text-red-600 transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-50"
+                            >
+                                <svg class="size-4" fill="none"
+                                    stroke="currentColor" stroke-width="1.8"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m5 4v6m4-6v6"/>
+                                </svg>
                                 حذف دوره
                             </button>
 
@@ -291,16 +386,27 @@ export async function initCourses() {
             console.error(error);
 
             container.innerHTML = `
-                <div class="rounded-2xl border border-gray-100 bg-white p-8 text-center">
+                <div class="flex flex-col items-center gap-4 rounded-2xl border border-red-200 bg-red-50/50 px-6 py-12 text-center">
 
-                    <p class="font-estedad text-sm text-red-500">
+                    <div class="flex size-12 items-center justify-center rounded-xl bg-red-100 text-red-600">
+                        <svg class="size-6" fill="none"
+                            stroke="currentColor" stroke-width="1.8"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </div>
+
+                    <p class="font-pelak text-sm font-medium text-red-600">
                         دریافت اطلاعات دوره‌ها ناموفق بود.
                     </p>
 
                     <button
                         type="button"
                         data-action="retry"
-                        class="mt-4 rounded-xl bg-blue1 px-5 py-2.5 font-estedad text-xs text-white transition hover:opacity-90">
+                        class="rounded-xl bg-blue1 px-5 py-3 font-pelak text-xs font-semibold text-white transition hover:opacity-90"
+                    >
                         تلاش مجدد
                     </button>
 

@@ -26,114 +26,156 @@ function escapeCategoryHTML(value) {
 
 export function categoriesSection() {
     return `
-        <section class="flex flex-col gap-y-8">
+        <section class="flex flex-col gap-6 font-pelak" dir="rtl">
 
-            <!-- Header -->
-            <div class="flex flex-col gap-y-2">
+            <!-- Page Heading -->
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <div class="flex flex-col gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="h-6 w-1.5 rounded-full bg-blue1"></span>
 
-                <h1 class="font-pelak font-bold text-2xl text-gray-800">
-                    مدیریت دسته‌بندی‌ها
-                </h1>
+                        <h2 class="font-pelak text-xl font-bold text-slate-900">
+                            مدیریت دسته‌بندی‌ها
+                        </h2>
+                    </div>
 
-                <p class="font-estedad text-sm text-gray-400">
-                    دسته‌بندی برنامه‌ها و حوزه‌های فعالیت برگزارکنندگان را مدیریت کنید.
-                </p>
+                    <p class="font-pelak text-[13px] font-medium leading-7 text-slate-500">
+                        دسته‌بندی دوره‌ها، رویدادها و حوزه‌های فعالیت برگزارکنندگان را مدیریت کنید.
+                    </p>
+                </div>
 
+                <div class="flex items-center gap-2 rounded-xl border border-blue1/15 bg-blue1/5 px-4 py-2">
+                    <span class="h-2 w-2 rounded-full bg-blue1"></span>
+                    <span class="font-pelak text-xs font-semibold text-blue1">
+                        مدیریت دسته‌بندی‌ها
+                    </span>
+                </div>
             </div>
-
 
             <!-- Statistics -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
 
-                <div class="bg-white rounded-2xl border border-gray-100 p-6 flex items-center gap-x-4">
+                <!-- Program Categories -->
+                <div class="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                    <div class="flex items-center justify-between gap-4">
+                        <div class="flex flex-col gap-3">
+                            <p class="font-pelak text-xs font-semibold text-slate-500">
+                                دسته‌بندی برنامه‌ها
+                            </p>
 
-                    <div class="w-12 h-12 shrink-0 rounded-xl bg-blue1/10 flex items-center justify-center text-blue1 text-xl">
-                        ▦
+                            <strong
+                                id="program-category-count"
+                                class="font-pelak text-3xl font-bold text-slate-900"
+                            >
+                                —
+                            </strong>
+
+                            <p class="font-pelak text-[11px] font-medium text-slate-400">
+                                مشترک بین دوره‌ها و رویدادها
+                            </p>
+                        </div>
+
+                        <div class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-blue1/10 text-blue1">
+                            <svg class="size-6" fill="none"
+                                stroke="currentColor" stroke-width="1.8"
+                                viewBox="0 0 24 24">
+                                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                                <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                            </svg>
+                        </div>
                     </div>
 
-                    <div class="flex flex-col gap-y-1">
-
-                        <span class="font-estedad text-sm text-gray-400">
-                            دسته‌بندی برنامه‌ها
-                        </span>
-
-                        <strong id="program-category-count" class="font-pelak text-2xl text-gray-800">
-                            ۰
-                        </strong>
-
-                        <span class="font-estedad text-xs text-gray-400">
-                            مشترک بین دوره‌ها و رویدادها
-                        </span>
-
-                    </div>
-
+                    <div class="absolute bottom-0 right-0 h-1 w-full bg-blue1"></div>
                 </div>
 
+                <!-- Activity Fields -->
+                <div class="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                    <div class="flex items-center justify-between gap-4">
+                        <div class="flex flex-col gap-3">
+                            <p class="font-pelak text-xs font-semibold text-slate-500">
+                                حوزه‌های فعالیت
+                            </p>
 
-                <div class="bg-white rounded-2xl border border-gray-100 p-6 flex items-center gap-x-4">
+                            <strong
+                                id="activity-category-count"
+                                class="font-pelak text-3xl font-bold text-amber-600"
+                            >
+                                ${activityFields.length.toLocaleString("fa-IR")}
+                            </strong>
 
-                    <div class="w-12 h-12 shrink-0 rounded-xl bg-orange-50 flex items-center justify-center text-orange-500 text-xl">
-                        ◈
+                            <p class="font-pelak text-[11px] font-medium text-slate-400">
+                                قابل انتخاب در فرم ارتقای حساب
+                            </p>
+                        </div>
+
+                        <div class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+                            <svg class="size-6" fill="none"
+                                stroke="currentColor" stroke-width="1.8"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M12 3l2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z"/>
+                            </svg>
+                        </div>
                     </div>
 
-                    <div class="flex flex-col gap-y-1">
-
-                        <span class="font-estedad text-sm text-gray-400">
-                            حوزه‌های فعالیت
-                        </span>
-
-                        <strong id="activity-category-count" class="font-pelak text-2xl text-gray-800">
-                            ${activityFields.length.toLocaleString("fa-IR")}
-                        </strong>
-
-                        <span class="font-estedad text-xs text-gray-400">
-                            قابل انتخاب در فرم درخواست ارتقای حساب
-                        </span>
-
-                    </div>
-
+                    <div class="absolute bottom-0 right-0 h-1 w-full bg-amber-400"></div>
                 </div>
-
             </div>
 
+            <!-- Main Panel -->
+            <div class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
 
-            <!-- Main Content -->
-            <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden">
+                <!-- Panel Header -->
+                <div class="flex flex-col gap-5 border-b border-slate-200 bg-slate-50/80 px-6 py-6">
 
-                <!-- Header -->
-                <div class="p-6 border-b border-gray-100 flex flex-col gap-y-5">
+                    <div class="flex flex-col justify-between gap-4 md:flex-row md:items-center">
 
-                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="flex items-center gap-3">
+                            <div class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-blue1/10 text-blue1">
+                                <svg class="size-5" fill="none"
+                                    stroke="currentColor" stroke-width="1.8"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M4 6h16M4 12h16M4 18h16"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M8 4v4M15 10v4M11 16v4"/>
+                                </svg>
+                            </div>
 
-                        <div>
-                            <h2 class="font-pelak font-bold text-lg text-gray-800">
-                                مدیریت موارد
-                            </h2>
+                            <div class="flex flex-col gap-1">
+                                <h3 class="font-pelak text-[15px] font-bold text-slate-900">
+                                    مدیریت موارد
+                                </h3>
 
-                            <p class="font-estedad text-xs text-gray-400 mt-2">
-                                دسته‌بندی‌های برنامه‌ها و حوزه‌های فعالیت را مدیریت کنید.
-                            </p>
+                                <p class="font-pelak text-xs font-medium text-slate-500">
+                                    دسته‌بندی‌ها را مشاهده، اضافه یا ویرایش کنید.
+                                </p>
+                            </div>
                         </div>
 
                         <button
                             id="add-category"
                             type="button"
-                            class="flex items-center justify-center gap-x-2 bg-blue1 text-white px-5 py-3 rounded-xl font-estedad text-sm hover:opacity-90 transition"
+                            class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue1 px-5 py-3 font-pelak text-xs font-semibold text-white transition-all duration-200 hover:opacity-90"
                         >
-                            <span class="text-lg">+</span>
+                            <svg class="size-4" fill="none"
+                                stroke="currentColor" stroke-width="2"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M12 5v14M5 12h14"/>
+                            </svg>
                             افزودن مورد جدید
                         </button>
-
                     </div>
 
-
                     <!-- Tabs -->
-                    <div class="flex flex-wrap items-center gap-3">
-
+                    <div id="category-tabs" class="flex flex-wrap items-center gap-2">
                         <button
                             data-category-tab="programs"
                             type="button"
-                            class="category-tab px-5 py-3 rounded-xl font-estedad text-sm bg-blue1 text-white transition"
+                            class="category-tab rounded-xl border border-blue1 bg-blue1 px-5 py-3 font-pelak text-xs font-semibold text-white transition-all duration-200"
                         >
                             دسته‌بندی برنامه‌ها
                         </button>
@@ -141,132 +183,153 @@ export function categoriesSection() {
                         <button
                             data-category-tab="activities"
                             type="button"
-                            class="category-tab px-5 py-3 rounded-xl font-estedad text-sm border border-gray-200 text-gray-500 hover:border-blue1 transition"
+                            class="category-tab rounded-xl border border-slate-300 bg-white px-5 py-3 font-pelak text-xs font-semibold text-slate-600 transition-all duration-200 hover:bg-blue1/5"
                         >
                             حوزه‌های فعالیت
                         </button>
-
                     </div>
 
                 </div>
 
-
-                <!-- List Header -->
-                <div class="px-6 py-4 bg-gray-50/70 flex items-center justify-between gap-3">
-
-                    <div class="flex flex-col gap-y-1">
-
-                        <span id="category-list-title" class="font-pelak font-bold text-sm text-gray-800">
+                <!-- List Heading -->
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-6 py-5">
+                    <div class="flex flex-col gap-1.5">
+                        <h4
+                            id="category-list-title"
+                            class="font-pelak text-sm font-bold text-slate-900"
+                        >
                             دسته‌بندی دوره‌ها و رویدادها
-                        </span>
+                        </h4>
 
-                        <span class="font-estedad text-xs text-gray-400">
+                        <p class="font-pelak text-xs font-medium text-slate-500">
                             فهرست موارد ثبت‌شده
-                        </span>
-
+                        </p>
                     </div>
 
                     <span
                         id="category-list-count"
-                        class="font-estedad text-xs text-gray-500 whitespace-nowrap"
-                    ></span>
-
+                        class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-pelak text-xs font-semibold text-slate-600"
+                    >
+                        —
+                    </span>
                 </div>
 
-
                 <!-- List -->
-                <div id="category-list" class="p-6 flex flex-col gap-y-3">
-
-                    <p class="text-center py-10 text-gray-400 font-estedad text-sm">
-                        در حال دریافت اطلاعات...
-                    </p>
-
+                <div id="category-list" class="flex flex-col gap-3 p-5 md:p-6">
+                    <div class="flex flex-col items-center gap-4 py-12">
+                        <div class="size-9 animate-spin rounded-full border-4 border-blue1/10 border-t-blue1"></div>
+                        <p class="font-pelak text-sm font-medium text-slate-500">
+                            در حال دریافت اطلاعات...
+                        </p>
+                    </div>
                 </div>
 
             </div>
 
-
             <!-- Modal -->
             <div
                 id="category-modal"
-                class="hidden fixed inset-0 z-50 bg-black/40 items-center justify-center p-4"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="category-modal-title"
+                class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/50 p-4"
             >
+                <div class="w-full max-w-lg overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl">
 
-                <div class="bg-white rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-xl">
+                    <!-- Modal Heading -->
+                    <div class="flex items-center justify-between gap-4 border-b border-slate-200 bg-slate-50/80 px-6 py-5">
+                        <div class="flex items-center gap-3">
 
-                    <div class="flex justify-between items-center p-6 border-b border-gray-100">
+                            <div class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-blue1/10 text-blue1">
+                                <svg class="size-5" fill="none"
+                                    stroke="currentColor" stroke-width="1.8"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M12 5v14M5 12h14"/>
+                                </svg>
+                            </div>
 
-                        <div>
-                            <h3 id="category-modal-title" class="font-pelak font-bold text-xl text-gray-800">
-                                افزودن دسته‌بندی
-                            </h3>
+                            <div class="flex flex-col gap-1">
+                                <h3
+                                    id="category-modal-title"
+                                    class="font-pelak text-base font-bold text-slate-900"
+                                >
+                                    افزودن دسته‌بندی
+                                </h3>
 
-                            <p class="font-estedad text-xs text-gray-400 mt-2">
-                                اطلاعات مورد جدید را وارد کنید.
-                            </p>
+                                <p class="font-pelak text-xs font-medium text-slate-500">
+                                    اطلاعات مورد را وارد کنید.
+                                </p>
+                            </div>
                         </div>
 
                         <button
                             id="close-category-modal"
                             type="button"
-                            class="w-9 h-9 rounded-lg bg-gray-50 text-gray-500 text-2xl hover:bg-gray-100 transition"
+                            aria-label="بستن پنجره"
+                            class="flex size-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 transition hover:bg-slate-100"
                         >
-                            ×
+                            <svg class="size-5" fill="none"
+                                stroke="currentColor" stroke-width="2"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M6 6l12 12M18 6L6 18"/>
+                            </svg>
                         </button>
-
                     </div>
 
+                    <!-- Modal Body -->
+                    <div class="flex flex-col gap-5 p-6">
 
-                    <div class="p-6 flex flex-col gap-y-5">
-
-                        <div class="flex flex-col gap-y-3">
-
-                            <label for="category-name" class="font-estedad text-sm text-gray-700">
+                        <div class="flex flex-col gap-2.5">
+                            <label
+                                for="category-name"
+                                class="font-pelak text-xs font-semibold text-slate-700"
+                            >
                                 نام مورد
                             </label>
 
                             <input
                                 id="category-name"
                                 type="text"
-                                placeholder="نام را وارد کنید"
-                                class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-blue1 font-estedad text-sm transition"
+                                placeholder="نام دسته‌بندی را وارد کنید"
+                                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3.5 font-pelak text-sm text-slate-800 outline-none transition focus:border-blue1 focus:ring-2 focus:ring-blue1/10"
                             >
 
+                            <p class="font-pelak text-[11px] font-medium leading-6 text-slate-400">
+                                یک نام کوتاه و مشخص برای این مورد انتخاب کنید.
+                            </p>
                         </div>
-
 
                         <p
                             id="category-error"
-                            class="hidden text-red-600 text-xs font-estedad"
+                            role="alert"
+                            class="hidden rounded-xl border border-red-200 bg-red-50 px-4 py-3 font-pelak text-xs font-medium text-red-600"
                         >
                             نام را وارد کنید.
                         </p>
 
-
-                        <div class="flex flex-col sm:flex-row gap-3">
-
-                            <button
-                                id="save-category"
-                                type="button"
-                                class="flex-1 bg-blue1 text-white rounded-xl py-3 font-estedad text-sm hover:opacity-90 transition"
-                            >
-                                ذخیره
-                            </button>
-
+                        <!-- Actions -->
+                        <div class="flex flex-col-reverse gap-3 border-t border-slate-100 pt-5 sm:flex-row">
                             <button
                                 id="cancel-category"
                                 type="button"
-                                class="flex-1 bg-gray-100 text-gray-600 rounded-xl py-3 font-estedad text-sm hover:bg-gray-200 transition"
+                                class="flex-1 rounded-xl border border-slate-200 bg-slate-100 px-5 py-3.5 font-pelak text-xs font-semibold text-slate-600 transition hover:bg-slate-200"
                             >
                                 انصراف
                             </button>
 
+                            <button
+                                id="save-category"
+                                type="button"
+                                class="flex-1 rounded-xl bg-blue1 px-5 py-3.5 font-pelak text-xs font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+                            >
+                                ذخیره
+                            </button>
                         </div>
 
                     </div>
-
                 </div>
-
             </div>
 
         </section>
@@ -333,9 +396,13 @@ export function initCategories() {
     async function loadProgramCategories() {
 
         list.innerHTML = `
-            <p class="text-center py-10 text-gray-400 font-estedad text-sm">
-                در حال دریافت دسته‌بندی‌ها...
-            </p>
+            <div class="flex flex-col items-center gap-4 py-12">
+                <div class="size-9 animate-spin rounded-full border-4 border-blue1/10 border-t-blue1"></div>
+
+                <p class="font-pelak text-sm font-medium text-slate-500">
+                    در حال دریافت دسته‌بندی‌ها...
+                </p>
+            </div>
         `;
 
         try {
@@ -357,16 +424,25 @@ export function initCategories() {
         } catch (err) {
 
             list.innerHTML = `
-                <div class="flex flex-col items-center gap-y-3 py-12">
+                <div class="flex flex-col items-center gap-4 rounded-2xl border border-red-200 bg-red-50/50 px-5 py-10 text-center">
 
-                    <span class="text-red-500 text-sm font-estedad">
+                    <div class="flex size-12 items-center justify-center rounded-xl bg-red-100 text-red-600">
+                        <svg class="size-6" fill="none"
+                            stroke="currentColor" stroke-width="1.8"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </div>
+
+                    <p class="font-pelak text-sm font-medium text-red-600">
                         ${escapeCategoryHTML(err.message)}
-                    </span>
+                    </p>
 
                     <button
                         type="button"
                         id="retry-category-load"
-                        class="px-4 py-2 rounded-lg bg-blue1/10 text-blue1 font-estedad text-xs"
+                        class="rounded-xl border border-red-200 bg-white px-5 py-3 font-pelak text-xs font-semibold text-red-600 transition hover:bg-red-50"
                     >
                         تلاش مجدد
                     </button>
@@ -402,46 +478,65 @@ export function initCategories() {
 
             ? items.map(item => `
 
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-gray-100 rounded-xl p-5 bg-white hover:bg-gray-50/50 transition">
+                <div class="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 transition-all duration-200 hover:border-slate-300 hover:shadow-sm sm:flex-row sm:items-center sm:justify-between md:p-5">
 
-                    <div class="flex items-center gap-x-4 min-w-0">
+                    <!-- Category Information -->
+                    <div class="flex min-w-0 items-center gap-4">
 
-                        <span class="w-11 h-11 shrink-0 flex items-center justify-center bg-blue1/10 text-blue1 rounded-xl text-lg">
-                            ◈
-                        </span>
+                        <div class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-blue1/10 text-blue1">
+                            <svg class="size-6" fill="none"
+                                stroke="currentColor" stroke-width="1.8"
+                                viewBox="0 0 24 24">
+                                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                                <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                            </svg>
+                        </div>
 
-                        <div class="flex flex-col gap-y-1 min-w-0">
+                        <div class="flex min-w-0 flex-col gap-2">
 
-                            <span class="font-pelak font-bold text-sm text-gray-800">
+                            <h4 class="break-words font-pelak text-sm font-bold text-slate-900">
                                 ${escapeCategoryHTML(item.name)}
-                            </span>
+                            </h4>
 
-                            <span class="font-estedad text-xs text-gray-400">
+                            <p class="font-pelak text-xs font-medium leading-6 text-slate-500">
                                 ${activeCategoryTab === "programs"
                                     ? "قابل استفاده برای دوره و رویداد"
                                     : "قابل انتخاب در فرم ارتقای حساب"}
-                            </span>
+                            </p>
 
                         </div>
-
                     </div>
 
-
-                    <div class="flex items-center gap-x-2">
+                    <!-- Actions -->
+                    <div class="flex shrink-0 items-center gap-2">
 
                         <button
                             type="button"
                             data-edit="${item.id}"
-                            class="px-4 py-2 rounded-lg bg-blue1/10 text-blue1 font-estedad text-xs hover:bg-blue1/15 transition"
+                            class="inline-flex items-center justify-center gap-2 rounded-xl border border-blue1/15 bg-blue1/5 px-4 py-2.5 font-pelak text-xs font-semibold text-blue1 transition hover:bg-blue1/10"
                         >
+                            <svg class="size-4" fill="none"
+                                stroke="currentColor" stroke-width="1.8"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L9 17l-4 1 1-4L16.5 3.5z"/>
+                            </svg>
                             ویرایش
                         </button>
 
                         <button
                             type="button"
                             data-delete="${item.id}"
-                            class="px-4 py-2 rounded-lg bg-red-50 text-red-600 font-estedad text-xs hover:bg-red-100 transition"
+                            class="inline-flex items-center justify-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 font-pelak text-xs font-semibold text-red-600 transition hover:bg-red-100"
                         >
+                            <svg class="size-4" fill="none"
+                                stroke="currentColor" stroke-width="1.8"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m5 4v6m4-6v6"/>
+                            </svg>
                             حذف
                         </button>
 
@@ -452,17 +547,22 @@ export function initCategories() {
             `).join("")
 
             : `
-                <div class="flex flex-col items-center gap-y-3 py-14">
+                <div class="flex flex-col items-center gap-4 rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 px-6 py-12 text-center">
 
-                    <div class="w-14 h-14 rounded-2xl bg-gray-50 flex items-center justify-center text-gray-300 text-2xl">
-                        ◈
+                    <div class="flex size-14 items-center justify-center rounded-2xl bg-blue1/10 text-blue1">
+                        <svg class="size-7" fill="none"
+                            stroke="currentColor" stroke-width="1.8"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 5v14M5 12h14"/>
+                        </svg>
                     </div>
 
-                    <h3 class="font-pelak font-bold text-sm text-gray-700">
+                    <h3 class="font-pelak text-sm font-bold text-slate-800">
                         هنوز موردی ثبت نشده است
                     </h3>
 
-                    <p class="font-estedad text-xs text-gray-400">
+                    <p class="font-pelak text-xs font-medium text-slate-500">
                         برای شروع، یک مورد جدید اضافه کنید.
                     </p>
 
@@ -531,7 +631,6 @@ export function initCategories() {
 
             return;
         }
-
 
         saveButton.disabled = true;
         saveButton.textContent = "در حال ذخیره...";
@@ -652,8 +751,8 @@ export function initCategories() {
                 const active = tab.dataset.categoryTab === activeCategoryTab;
 
                 tab.className = active
-                    ? "category-tab px-5 py-3 rounded-xl font-estedad text-sm bg-blue1 text-white transition"
-                    : "category-tab px-5 py-3 rounded-xl font-estedad text-sm border border-gray-200 text-gray-500 hover:border-blue1 transition";
+                    ? "category-tab rounded-xl border border-blue1 bg-blue1 px-5 py-3 font-pelak text-xs font-semibold text-white transition-all duration-200"
+                    : "category-tab rounded-xl border border-slate-300 bg-white px-5 py-3 font-pelak text-xs font-semibold text-slate-600 transition-all duration-200 hover:bg-blue1/5";
 
             });
 
@@ -731,9 +830,11 @@ export function initCategories() {
     if (!token) {
 
         list.innerHTML = `
-            <p class="text-center py-10 text-red-500 font-estedad text-sm">
-                دسترسی مدیر معتبر نیست. دوباره وارد شوید.
-            </p>
+            <div class="rounded-2xl border border-red-200 bg-red-50 px-5 py-10 text-center">
+                <p class="font-pelak text-sm font-medium text-red-600">
+                    دسترسی مدیر معتبر نیست. دوباره وارد شوید.
+                </p>
+            </div>
         `;
 
         return;
