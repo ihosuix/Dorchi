@@ -1,6 +1,10 @@
 
 const API_URL = "http://127.0.0.1:8000/api/programs/my-registrations/";
+const API_BASE = "http://127.0.0.1:8000/api/programs/";
 const PROGRAM_DETAILS_PAGE = "/src/pages/program-details.html";
+
+const CANCEL_API = (registrationId) =>
+    `${API_BASE}registrations/${encodeURIComponent(registrationId)}/cancel/`;
 
 export function myCoursesSection() {
     return `
@@ -163,15 +167,84 @@ export function myCoursesSection() {
                 </div>
             </div>
         </div>
+
+        <!-- Cancel Confirmation Modal -->
+        <div
+            id="my-cancel-modal"
+            class="fixed inset-0 z-[1000] hidden items-center justify-center bg-slate-950/50 p-4 backdrop-blur-sm"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="my-cancel-modal-title"
+        >
+            <div class="w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-2xl">
+
+                <div class="p-6 md:p-8">
+
+                    <div class="mb-5 flex size-14 items-center justify-center rounded-2xl bg-red-50 text-red-600">
+                        <svg class="size-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.3 3.9L2.6 17.3A2 2 0 004.3 20h15.4a2 2 0 001.7-2.7L13.7 3.9a2 2 0 00-3.4 0z"/>
+                        </svg>
+                    </div>
+
+                    <h3 id="my-cancel-modal-title" class="font-pelak text-lg font-bold text-slate-900">
+                        لغو ثبت‌نام
+                    </h3>
+
+                    <p class="mt-3 font-pelak text-sm leading-8 text-slate-600">
+                        آیا مطمئن هستید که می‌خواهید ثبت‌نام خود را در برنامه
+                        <span id="my-cancel-program-title" class="font-bold text-slate-900"></span>
+                        لغو کنید؟
+                    </p>
+
+                    <p class="mt-3 rounded-xl bg-amber-50 px-4 py-3 font-pelak text-xs leading-7 text-amber-800">
+                        پس از لغو، وضعیت ثبت‌نام شما تغییر می‌کند. ثبت‌نام مجدد فقط در صورت باز بودن مهلت ثبت‌نام و وجود ظرفیت امکان‌پذیر است.
+                    </p>
+
+                    <p id="my-cancel-error"
+                        role="alert"
+                        class="mt-4 hidden rounded-xl border border-red-200 bg-red-50 px-4 py-3 font-pelak text-xs leading-7 text-red-700">
+                    </p>
+
+                    <div class="mt-7 flex flex-col-reverse sm:flex-row gap-3">
+                        <button
+                            id="my-cancel-dismiss"
+                            type="button"
+                            class="flex-1 rounded-xl border border-slate-200 bg-white px-5 py-3.5 font-pelak text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                        >
+                            انصراف
+                        </button>
+
+                        <button
+                            id="my-cancel-confirm"
+                            type="button"
+                            class="flex-1 rounded-xl bg-red-600 px-5 py-3.5 font-pelak text-xs font-semibold text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+                        >
+                            تأیید لغو ثبت‌نام
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feedback -->
+        <div
+            id="my-courses-feedback"
+            role="status"
+            aria-live="polite"
+            class="fixed bottom-6 left-6 z-[1100] hidden max-w-sm rounded-2xl border bg-white px-5 py-4 font-pelak text-xs font-semibold shadow-xl"
+        ></div>
+
     </section>
     `;
 }
 
 
+// ==========================================
 // Initialize
+// ==========================================
+
 export async function initMyCourses() {
     const filters = document.querySelector("#my-program-filters");
-
     if (!filters) return;
 
     const container = document.querySelector("#my-programs-list");
@@ -182,13 +255,30 @@ export async function initMyCourses() {
     const emptyTitle = document.querySelector("#my-programs-empty-title");
     const emptyDescription = document.querySelector("#my-programs-empty-description");
 
-    if (!container || !loading || !empty || !errorBox) return;
+    const modal = document.querySelector("#my-cancel-modal");
+    const modalTitle = document.querySelector("#my-cancel-program-title");
+    const modalError = document.querySelector("#my-cancel-error");
+    const cancelDismiss = document.querySelector("#my-cancel-dismiss");
+    const cancelConfirm = document.querySelector("#my-cancel-confirm");
+    const feedback = document.querySelector("#my-courses-feedback");
+
+    if (
+        !container || !loading || !empty || !errorBox ||
+        !modal || !modalTitle || !modalError ||
+        !cancelDismiss || !cancelConfirm || !feedback
+    ) return;
 
     let registrations = [];
     let activeFilter = "all";
+    let selectedRegistration = null;
+    let isCancelling = false;
+    let feedbackTimer = null;
 
-    // Escape HTML
-    const escapeHTML = (value) => {
+    // ==========================================
+    // Helpers
+    // ==========================================
+
+    function escapeHTML(value) {
         return String(value ?? "").replace(/[&<>"']/g, char => ({
             "&": "&amp;",
             "<": "&lt;",
@@ -196,9 +286,8 @@ export async function initMyCourses() {
             '"': "&quot;",
             "'": "&#39;"
         })[char]);
-    };
+    }
 
-    // Format date
     function formatDate(value) {
         if (!value) return "—";
 
@@ -209,31 +298,84 @@ export async function initMyCourses() {
         return date.toLocaleDateString("fa-IR");
     }
 
-    // Finished program
-    function isFinished(program) {
-        const finalDate = program?.end_date || program?.start_date;
+    function parseProgramDate(value) {
+        if (!value) return null;
 
-        if (!finalDate) return false;
+        const date = new Date(`${value}T00:00:00`);
 
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-
-        const endDate = new Date(`${finalDate}T00:00:00`);
-
-        return !Number.isNaN(endDate.getTime()) && endDate < today;
+        return Number.isNaN(date.getTime()) ? null : date;
     }
 
-    // Statistics
-    function updateStats() {
-        const active = registrations.filter(item => {
-            return item.status !== "cancelled" &&
-                !isFinished(item.program);
-        }).length;
+    function getToday() {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        return today;
+    }
 
-        const finished = registrations.filter(item => {
-            return item.status !== "cancelled" &&
-                isFinished(item.program);
-        }).length;
+    function isFinished(program) {
+        const finalDate = program?.end_date || program?.start_date;
+        const endDate = parseProgramDate(finalDate);
+
+        return endDate ? endDate < getToday() : false;
+    }
+
+    function canCancelRegistration(item) {
+        if (!item || item.status !== "registered") {
+            return false;
+        }
+
+        const startDate = parseProgramDate(item.program?.start_date);
+
+        if (!startDate) return false;
+
+        return getToday() < startDate;
+    }
+
+    function showFeedback(message, type = "success") {
+        if (feedbackTimer) {
+            clearTimeout(feedbackTimer);
+        }
+
+        feedback.textContent = message;
+
+        feedback.className = [
+            "fixed bottom-6 left-6 z-[1100] max-w-sm",
+            "rounded-2xl border bg-white px-5 py-4",
+            "font-pelak text-xs font-semibold shadow-xl",
+            type === "success"
+                ? "border-emerald-200 text-emerald-700"
+                : "border-red-200 text-red-700"
+        ].join(" ");
+
+        feedbackTimer = setTimeout(() => {
+            feedback.classList.add("hidden");
+        }, 4500);
+    }
+
+    function showError(message) {
+        container.innerHTML = "";
+
+        empty.classList.add("hidden");
+        empty.classList.remove("flex");
+
+        errorBox.textContent = message;
+        errorBox.classList.remove("hidden");
+    }
+
+    // ==========================================
+    // Statistics
+    // ==========================================
+
+    function updateStats() {
+        const active = registrations.filter(item =>
+            item.status !== "cancelled" &&
+            !isFinished(item.program)
+        ).length;
+
+        const finished = registrations.filter(item =>
+            item.status !== "cancelled" &&
+            isFinished(item.program)
+        ).length;
 
         document.querySelector("#my-stat-total").textContent =
             registrations.length.toLocaleString("fa-IR");
@@ -245,7 +387,10 @@ export async function initMyCourses() {
             finished.toLocaleString("fa-IR");
     }
 
-    // Registration status
+    // ==========================================
+    // Registration Status
+    // ==========================================
+
     function getRegistrationStatus(item) {
         if (item.status === "cancelled") {
             return {
@@ -280,7 +425,10 @@ export async function initMyCourses() {
         };
     }
 
-    // Render programs
+    // ==========================================
+    // Render Programs
+    // ==========================================
+
     function renderPrograms() {
         const filtered = registrations.filter(item => {
             const program = item.program || {};
@@ -333,9 +481,8 @@ export async function initMyCourses() {
         container.innerHTML = filtered.map(item => {
             const program = item.program || {};
             const isCourse = program.type === "course";
-            const status = getRegistrationStatus(item);
+            const registrationStatus = getRegistrationStatus(item);
 
-            // لینک اختصاصی جزئیات هر برنامه
             const programId = Number(program.id);
 
             const detailsHref =
@@ -344,6 +491,7 @@ export async function initMyCourses() {
                     : null;
 
             const price = Number(program.price || 0);
+            const canCancel = canCancelRegistration(item);
 
             const imageHTML = program.image
                 ? `
@@ -384,9 +532,9 @@ export async function initMyCourses() {
                                     ${isCourse ? "دوره آموزشی" : "رویداد"}
                                 </span>
 
-                                <span class="inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 font-pelak font-semibold text-[11px] ${status.style}">
-                                    <span class="size-2 rounded-full ${status.dot}"></span>
-                                    ${status.title}
+                                <span class="inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 font-pelak font-semibold text-[11px] ${registrationStatus.style}">
+                                    <span class="size-2 rounded-full ${registrationStatus.dot}"></span>
+                                    ${registrationStatus.title}
                                 </span>
 
                             </div>
@@ -406,7 +554,9 @@ export async function initMyCourses() {
                                 </svg>
 
                                 <p class="font-pelak font-medium text-xs text-slate-500">
-                                    ${program.method === "online" ? "برگزاری آنلاین" : "برگزاری حضوری"}
+                                    ${program.method === "online"
+                                        ? "برگزاری آنلاین"
+                                        : "برگزاری حضوری"}
                                 </p>
                             </div>
 
@@ -447,34 +597,47 @@ export async function initMyCourses() {
                     <!-- Registration Status -->
                     <div class="px-5 md:px-6 pb-5 md:pb-6 mt-auto">
 
-                        <div class="flex items-stretch gap-3 rounded-xl border px-4 py-3.5 ${status.style}">
+                        <div class="flex items-stretch gap-3 rounded-xl border px-4 py-3.5 ${registrationStatus.style}">
 
-                            <span class="w-1 shrink-0 rounded-full ${status.indicator}"></span>
+                            <span class="w-1 shrink-0 rounded-full ${registrationStatus.indicator}"></span>
 
                             <div class="flex flex-col gap-1.5">
 
                                 <p class="font-pelak font-bold text-xs">
-                                    ${status.title}
+                                    ${registrationStatus.title}
                                 </p>
 
                                 <p class="font-pelak font-medium text-xs leading-7">
-                                    ${status.message}
+                                    ${registrationStatus.message}
                                 </p>
 
                             </div>
-
                         </div>
 
-                        <!-- Program Details Link -->
-                        ${detailsHref ? `
-                            <a
-                                href="${detailsHref}"
-                                class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-blue1 px-5 py-3.5 font-pelak text-xs font-semibold text-white transition-all duration-200 hover:opacity-90"
-                            >
-                                مشاهده جزئیات برنامه
-                                <span aria-hidden="true">←</span>
-                            </a>
-                        ` : ""}
+                        <!-- Actions -->
+                        <div class="mt-4 flex flex-col sm:flex-row gap-3">
+
+                            ${detailsHref ? `
+                                <a
+                                    href="${detailsHref}"
+                                    class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-blue1 px-5 py-3.5 font-pelak text-xs font-semibold text-white transition-all duration-200 hover:opacity-90"
+                                >
+                                    مشاهده جزئیات برنامه
+                                    <span aria-hidden="true">←</span>
+                                </a>
+                            ` : ""}
+
+                            ${canCancel ? `
+                                <button
+                                    type="button"
+                                    data-cancel-registration="${escapeHTML(item.id)}"
+                                    class="flex flex-1 items-center justify-center gap-2 rounded-xl border border-red-200 bg-red-50 px-5 py-3.5 font-pelak text-xs font-semibold text-red-600 transition-all duration-200 hover:border-red-300 hover:bg-red-100"
+                                >
+                                    لغو ثبت‌نام
+                                </button>
+                            ` : ""}
+
+                        </div>
 
                     </div>
 
@@ -483,7 +646,173 @@ export async function initMyCourses() {
         }).join("");
     }
 
+    // ==========================================
+    // Cancel Modal
+    // ==========================================
+
+    function openCancelModal(registration) {
+        if (!canCancelRegistration(registration)) return;
+
+        selectedRegistration = registration;
+
+        modalTitle.textContent =
+            `«${registration.program?.title || "این برنامه"}»`;
+
+        modalError.textContent = "";
+        modalError.classList.add("hidden");
+
+        cancelConfirm.disabled = false;
+        cancelConfirm.textContent = "تأیید لغو ثبت‌نام";
+
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+
+        document.body.style.overflow = "hidden";
+        cancelDismiss.focus();
+    }
+
+    function closeCancelModal() {
+        if (isCancelling) return;
+
+        selectedRegistration = null;
+
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+
+        document.body.style.overflow = "";
+    }
+
+    function showModalError(message) {
+        modalError.textContent = message;
+        modalError.classList.remove("hidden");
+    }
+
+    // ==========================================
+    // Cancel Registration
+    // ==========================================
+
+    async function cancelRegistration() {
+        if (isCancelling || !selectedRegistration) return;
+
+        const registration = selectedRegistration;
+
+        if (!canCancelRegistration(registration)) {
+            showModalError(
+                "امکان لغو این ثبت‌نام وجود ندارد."
+            );
+            return;
+        }
+
+        const token = localStorage.getItem("token");
+
+        if (!token) {
+            showModalError(
+                "برای لغو ثبت‌نام ابتدا وارد حساب کاربری شوید."
+            );
+            return;
+        }
+
+        isCancelling = true;
+        cancelConfirm.disabled = true;
+        cancelDismiss.disabled = true;
+        cancelConfirm.textContent = "در حال لغو ثبت‌نام...";
+
+        modalError.classList.add("hidden");
+
+        try {
+            const response = await fetch(
+                CANCEL_API(registration.id),
+                {
+                    method: "POST",
+                    headers: {
+                        "Authorization": `Token ${token}`
+                    }
+                }
+            );
+
+            const data = await response.json().catch(() => ({}));
+
+            if (!response.ok) {
+                throw new Error(
+                    typeof data.detail === "string"
+                        ? data.detail
+                        : "لغو ثبت‌نام انجام نشد."
+                );
+            }
+
+            registration.status = "cancelled";
+
+            updateStats();
+            renderPrograms();
+
+            selectedRegistration = null;
+
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.body.style.overflow = "";
+
+            showFeedback(
+                "ثبت‌نام شما با موفقیت لغو شد.",
+                "success"
+            );
+
+        } catch (error) {
+            console.error("Cancel registration error:", error);
+
+            showModalError(
+                error.message ||
+                "خطایی هنگام لغو ثبت‌نام رخ داد."
+            );
+
+        } finally {
+            isCancelling = false;
+            cancelConfirm.disabled = false;
+            cancelDismiss.disabled = false;
+            cancelConfirm.textContent = "تأیید لغو ثبت‌نام";
+        }
+    }
+
+    // ==========================================
+    // Events
+    // ==========================================
+
+    container.onclick = (event) => {
+        const button = event.target.closest(
+            "[data-cancel-registration]"
+        );
+
+        if (!button || !container.contains(button)) return;
+
+        const registrationId = button.dataset.cancelRegistration;
+
+        const registration = registrations.find(
+            item => String(item.id) === registrationId
+        );
+
+        if (!registration) return;
+
+        openCancelModal(registration);
+    };
+
+    cancelDismiss.onclick = closeCancelModal;
+    cancelConfirm.onclick = cancelRegistration;
+
+    modal.onclick = (event) => {
+        if (event.target === modal) {
+            closeCancelModal();
+        }
+    };
+
+    modal.onkeydown = (event) => {
+        if (event.key === "Escape") {
+            closeCancelModal();
+        }
+    };
+
+    // ==========================================
     // Filters
+    // ==========================================
+
     filters.onclick = (event) => {
         const button = event.target.closest("[data-filter]");
 
@@ -506,22 +835,17 @@ export async function initMyCourses() {
         renderPrograms();
     };
 
-    // Error
-    function showError(message) {
-        container.innerHTML = "";
-        empty.classList.add("hidden");
-        empty.classList.remove("flex");
+    // ==========================================
+    // Load Registrations
+    // ==========================================
 
-        errorBox.textContent = message;
-        errorBox.classList.remove("hidden");
-    }
-
-    // Load registrations
     async function loadRegistrations() {
         const token = localStorage.getItem("token");
 
         if (!token) {
-            showError("برای مشاهده برنامه‌های خود ابتدا وارد حساب کاربری شوید.");
+            showError(
+                "برای مشاهده برنامه‌های خود ابتدا وارد حساب کاربری شوید."
+            );
             return;
         }
 
@@ -548,21 +872,28 @@ export async function initMyCourses() {
             }
 
             if (!response.ok) {
-                throw new Error("دریافت برنامه‌های ثبت‌نام‌شده ناموفق بود.");
+                throw new Error(
+                    "دریافت برنامه‌های ثبت‌نام‌شده ناموفق بود."
+                );
             }
 
             const result = await response.json();
 
             registrations = Array.isArray(result)
                 ? result
-                : result.results || [];
+                : Array.isArray(result.results)
+                    ? result.results
+                    : [];
 
             updateStats();
             renderPrograms();
 
         } catch (error) {
-            console.error(error);
-            showError(error.message || "ارتباط با سرور برقرار نشد.");
+            console.error("Load registrations error:", error);
+
+            showError(
+                error.message || "ارتباط با سرور برقرار نشد."
+            );
 
         } finally {
             loading.classList.add("hidden");

@@ -960,12 +960,11 @@ function manageRegistrationName(item) {
         || item.user?.username || "—";
 }
 
+
 function manageRegistrationsHTML(program, data) {
     if (data.status === "error") {
         return `
-            <div class="rounded-2xl border border-amber-200
-                        bg-amber-50 p-6">
-
+            <div class="rounded-2xl border border-amber-200 bg-amber-50 p-6">
                 <h3 class="font-pelak text-sm font-bold text-amber-800">
                     دریافت ثبت‌نام‌کنندگان امکان‌پذیر نیست
                 </h3>
@@ -974,33 +973,30 @@ function manageRegistrationsHTML(program, data) {
                     ${manageEscape(data.message)}
                 </p>
 
-                <p class="mt-3 font-estedad text-xs leading-8 text-amber-700">
-                    مسیر دریافت ثبت‌نام‌کنندگان باید در بک‌اند
-                    برای برگزارکننده این برنامه فعال باشد.
-                </p>
-
                 <button
                     type="button"
                     data-refresh-registrations="${Number(program.id)}"
-                    class="mt-5 rounded-xl border border-amber-300
-                           bg-white px-5 py-3 font-pelak
-                           text-xs font-semibold text-amber-800"
+                    class="mt-5 rounded-xl border border-amber-300 bg-white px-5 py-3 font-pelak text-xs font-semibold text-amber-800"
                 >
                     تلاش مجدد
                 </button>
-
             </div>
         `;
     }
 
-    const registrations = data.items;
+    const registrations = data.items || [];
+
+    const activeCount = registrations.filter(
+        item => !["cancelled", "canceled"].includes(
+            String(item.status || "").toLowerCase()
+        )
+    ).length;
+
+    const cancelledCount = registrations.length - activeCount;
 
     if (!registrations.length) {
         return `
-            <div class="rounded-2xl border border-dashed
-                        border-[#C8D7F2] bg-[#F8FAFF]
-                        p-12 text-center">
-
+            <div class="rounded-2xl border border-dashed border-[#C8D7F2] bg-[#F8FAFF] p-12 text-center">
                 <h3 class="font-pelak text-sm font-bold text-[#172B67]">
                     هنوز ثبت‌نامی وجود ندارد
                 </h3>
@@ -1009,32 +1005,36 @@ function manageRegistrationsHTML(program, data) {
                     ثبت‌نام‌کنندگان این برنامه در این قسمت نمایش داده می‌شوند.
                 </p>
 
+                <button
+                    type="button"
+                    data-refresh-registrations="${Number(program.id)}"
+                    class="mt-5 rounded-xl bg-blue1 px-5 py-3 font-pelak text-xs text-white"
+                >
+                    به‌روزرسانی
+                </button>
             </div>
         `;
     }
 
     return `
-        <div class="space-y-5">
+        <div class="space-y-6">
 
             <div class="flex flex-wrap items-center justify-between gap-4">
-
                 <div>
                     <h3 class="font-pelak text-base font-bold text-[#172B67]">
                         ثبت‌نام‌کنندگان برنامه
                     </h3>
 
                     <p class="mt-2 font-estedad text-xs text-slate-500">
-                        ${manageNumber(registrations.length)} رکورد ثبت‌نام
+                        مدیریت و مشاهده وضعیت ثبت‌نام شرکت‌کنندگان
                     </p>
                 </div>
 
                 <div class="flex flex-wrap gap-2">
-
                     <button
                         type="button"
                         data-refresh-registrations="${Number(program.id)}"
-                        class="rounded-xl border border-[#C8D7F2]
-                               px-4 py-3 font-pelak text-xs text-blue1"
+                        class="rounded-xl border border-[#C8D7F2] bg-white px-4 py-3 font-pelak text-xs text-blue1"
                     >
                         به‌روزرسانی
                     </button>
@@ -1042,27 +1042,58 @@ function manageRegistrationsHTML(program, data) {
                     <button
                         type="button"
                         data-export-registrations="${Number(program.id)}"
-                        class="rounded-xl bg-blue1 px-5 py-3
-                               font-pelak text-xs text-white"
+                        class="rounded-xl bg-blue1 px-5 py-3 font-pelak text-xs text-white"
                     >
                         خروجی CSV
                     </button>
+                </div>
+            </div>
 
+            <!-- Registration Statistics -->
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+
+                <div class="rounded-2xl border border-[#D7E2F5] bg-[#F8FAFF] p-5">
+                    <p class="font-pelak text-xs text-slate-500">
+                        کل ثبت‌نام‌ها
+                    </p>
+
+                    <p class="mt-3 font-pelak text-2xl font-bold text-[#172B67]">
+                        ${manageNumber(registrations.length)}
+                    </p>
+                </div>
+
+                <div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
+                    <p class="font-pelak text-xs text-emerald-700">
+                        ثبت‌نام‌های فعال
+                    </p>
+
+                    <p class="mt-3 font-pelak text-2xl font-bold text-emerald-700">
+                        ${manageNumber(activeCount)}
+                    </p>
+                </div>
+
+                <div class="rounded-2xl border border-red-200 bg-red-50 p-5">
+                    <p class="font-pelak text-xs text-red-700">
+                        ثبت‌نام‌های لغوشده
+                    </p>
+
+                    <p class="mt-3 font-pelak text-2xl font-bold text-red-700">
+                        ${manageNumber(cancelledCount)}
+                    </p>
                 </div>
 
             </div>
 
+            <!-- Search -->
             <input
                 id="manage-registration-search"
                 type="search"
                 placeholder="جست‌وجوی نام، شماره تماس یا ایمیل..."
-                class="w-full rounded-xl border border-[#C8D7F2]
-                       bg-[#F8FAFF] px-4 py-3.5
-                       font-pelak text-sm outline-none focus:border-blue1"
+                class="w-full rounded-xl border border-[#C8D7F2] bg-[#F8FAFF] px-4 py-3.5 font-pelak text-sm outline-none focus:border-blue1"
             >
 
-            <div class="overflow-x-auto rounded-2xl
-                        border border-[#D7E2F5]">
+            <!-- Registration Table -->
+            <div class="overflow-x-auto rounded-2xl border border-[#D7E2F5]">
 
                 <table class="w-full min-w-[750px] text-right">
 
@@ -1072,7 +1103,7 @@ function manageRegistrationsHTML(program, data) {
                             <th class="p-4">شماره تماس</th>
                             <th class="p-4">ایمیل</th>
                             <th class="p-4">تاریخ ثبت‌نام</th>
-                            <th class="p-4">وضعیت</th>
+                            <th class="p-4">وضعیت ثبت‌نام</th>
                             <th class="p-4">توضیحات</th>
                         </tr>
                     </thead>
@@ -1081,23 +1112,27 @@ function manageRegistrationsHTML(program, data) {
                         ${registrations.map(item => {
                             const name = manageRegistrationName(item);
 
+                            const isCancelled = [
+                                "cancelled",
+                                "canceled"
+                            ].includes(
+                                String(item.status || "").toLowerCase()
+                            );
+
                             const searchText = [
                                 name,
                                 item.phone,
                                 item.email
                             ].join(" ").toLowerCase();
 
-                            const isCancelled =
-                                !manageRegistrationRecordIsActive(item);
-
                             return `
                                 <tr
                                     data-registration-row
                                     data-search="${manageEscape(searchText)}"
-                                    class="border-t border-[#E2EAF6]
-                                           font-estedad text-xs text-slate-700"
+                                    class="border-t border-[#E2EAF6] font-estedad text-xs text-slate-700 ${isCancelled ? "bg-red-50/30" : ""}"
                                 >
-                                    <td class="p-4">
+
+                                    <td class="p-4 font-semibold">
                                         ${manageEscape(name)}
                                     </td>
 
@@ -1114,17 +1149,29 @@ function manageRegistrationsHTML(program, data) {
                                     </td>
 
                                     <td class="p-4">
-                                        <span class="rounded-lg px-3 py-1.5
+                                        <span class="inline-flex items-center gap-2 rounded-lg border px-3 py-2 font-pelak text-[11px] font-semibold ${
+                                            isCancelled
+                                                ? "border-red-200 bg-red-50 text-red-700"
+                                                : "border-emerald-200 bg-emerald-50 text-emerald-700"
+                                        }">
+
+                                            <span class="size-2 rounded-full ${
+                                                isCancelled
+                                                    ? "bg-red-500"
+                                                    : "bg-emerald-500"
+                                            }"></span>
+
                                             ${isCancelled
-                                                ? "bg-red-50 text-red-700"
-                                                : "bg-emerald-50 text-emerald-700"}">
-                                            ${isCancelled ? "لغوشده" : "ثبت‌شده"}
+                                                ? "لغو شده"
+                                                : "ثبت‌نام شده"}
+
                                         </span>
                                     </td>
 
                                     <td class="max-w-[220px] break-words p-4">
                                         ${manageEscape(item.description || "—")}
                                     </td>
+
                                 </tr>
                             `;
                         }).join("")}
@@ -1137,6 +1184,7 @@ function manageRegistrationsHTML(program, data) {
         </div>
     `;
 }
+
 
 function manageReportsHTML(program) {
     const cached = manageRegistrationCache.get(String(program.id));
