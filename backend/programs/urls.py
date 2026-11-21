@@ -31,6 +31,9 @@ from .views import (
     MyProgramEditRequestsView,
     AdminProgramEditRequestListView,
     AdminProgramEditDecisionView,
+
+    OrganizerProgramRegistrationsView,
+
 )
 
 
@@ -179,5 +182,14 @@ urlpatterns = [
         AdminProgramEditDecisionView.as_view(),
         name='admin-program-edit-decision'
     ),
+
+
+    # ثبت‌نام‌کنندگان یک برنامه برای برگزارکننده
+    path(
+      '<int:program_id>/registrations/',
+      OrganizerProgramRegistrationsView.as_view(),
+      name='organizer-program-registrations'
+    ),
+
 
 ]

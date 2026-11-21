@@ -24,7 +24,6 @@ from .models import (
     ProgramRegistration,
     ProgramEditRequest,
 )
-
 from .serializers import (
     ProgramSerializer,
     CategorySerializer,
@@ -35,7 +34,6 @@ from .serializers import (
     ProgramEditRequestCreateSerializer,
     ProgramEditRequestSerializer,
 )
-
 from notifications.models import Notification
 
 
@@ -305,7 +303,6 @@ class ProgramRegistrationCreateView(APIView):
                 )
                 registration.status = 'registered'
                 registration.save()
-
             else:
                 registration = ProgramRegistration.objects.create(
                     program=program,
@@ -413,7 +410,7 @@ class AdminRegistrationListView(generics.ListAPIView):
             )
 
         if program_type in ['course', 'event']:
-            queryset = queryset.filter(type=program_type) if False else queryset.filter(
+            queryset = queryset.filter(
                 program__type=program_type
             )
 
@@ -913,3 +910,56 @@ class AdminProgramEditDecisionView(APIView):
                 edit_request
             ).data
         })
+
+
+# ==========================================
+# Organizer Program Registrations
+# ==========================================
+
+class OrganizerProgramRegistrationsView(generics.ListAPIView):
+    serializer_class = AdminProgramRegistrationSerializer
+    permission_classes = [IsAuthenticated]
+    pagination_class = None
+
+    def get_queryset(self):
+        user = self.request.user
+        program_id = self.kwargs['program_id']
+
+        profile = getattr(user, 'profile', None)
+
+        if not user.is_staff and (
+            not profile or profile.user_type != 'organizer'
+        ):
+            raise PermissionDenied(
+                'فقط برگزارکنندگان تأییدشده می‌توانند '
+                'ثبت‌نام‌کنندگان برنامه را مشاهده کنند.'
+            )
+
+        try:
+            program = Program.objects.get(
+                pk=program_id
+            )
+        except Program.DoesNotExist:
+            raise NotFound(
+                'دوره یا رویداد موردنظر پیدا نشد.'
+            )
+
+        if (
+            program.organizer_id != user.id
+            and not user.is_staff
+        ):
+            raise PermissionDenied(
+                'شما اجازه مشاهده ثبت‌نام‌کنندگان '
+                'این برنامه را ندارید.'
+            )
+
+        return (
+            ProgramRegistration.objects
+            .filter(program=program)
+            .select_related(
+                'user',
+                'program',
+                'program__organizer'
+            )
+            .order_by('-created_at')
+        )
