@@ -9,7 +9,10 @@ import {
     initAccountRequest
 } from "../sections/accountRequest.js";
 
-import { overviewSection } from "../sections/overview.js";
+import {
+    overviewSection,
+    initOverview
+} from "../sections/overview.js";
 
 import {
     myCoursesSection,

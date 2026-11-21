@@ -19,11 +19,6 @@ export function dashboardsidebar() {
                 <span class="font-estedad font-semibold text-xs">برنامه های من</span>
             </a>
 
-            <a data-page="favorites" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
-                <img src="/pic/signpost.svg" data-icon-default="../../public/pic/signpost.svg" data-icon-active="../../public/pic/signpost2.svg" alt="">
-                <span class="font-estedad font-semibold text-xs">علاقه مندی ها</span>
-            </a>
-
             <a data-page="notifications" class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
                 <img src="/pic/signpost.svg" data-icon-default="../../public/pic/signpost.svg" data-icon-active="../../public/pic/signpost2.svg" alt="">
                 <span class="font-estedad font-semibold text-xs">اعلان ها</span>
@@ -89,7 +84,7 @@ export function dashboardsidebar() {
                 <span class="font-estedad font-semibold text-xs">درخواست تغییر حساب</span>
             </a>
 
-            <a class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="#">
+            <a class="flex flex-row justify-start items-center rounded-2xl gap-x-2 px-6 py-5" href="../../index.html">
                 <img src="/pic/signpost.svg" alt="">
                 <span class="font-estedad font-semibold text-xs">بازگشت به سایت</span>
             </a>
