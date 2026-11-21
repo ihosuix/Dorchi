@@ -1,3 +1,4 @@
+
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, char => ({
         "&": "&amp;",
@@ -11,11 +12,17 @@ function escapeHTML(value) {
 function formatDate(date) {
     if (!date) return "مشخص نشده";
 
+    const parsed = new Date(date);
+
+    if (Number.isNaN(parsed.getTime())) {
+        return "مشخص نشده";
+    }
+
     return new Intl.DateTimeFormat("fa-IR", {
         year: "numeric",
         month: "long",
         day: "numeric"
-    }).format(new Date(date));
+    }).format(parsed);
 }
 
 function formatPrice(price) {
@@ -41,7 +48,8 @@ export function reservationForm(program) {
         <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
 
             <div class="font-pelak text-sm text-gray-400">
-                <a href="./courses.html" class="transition hover:text-blue1">
+                <a href="./courses.html"
+                   class="transition hover:text-blue1">
                     دوره‌ها و رویدادها
                 </a>
 
@@ -53,22 +61,32 @@ export function reservationForm(program) {
                 </a>
 
                 <span class="mx-2">/</span>
-                <span class="text-gray-700">ثبت‌نام و رزرو</span>
+
+                <span class="font-medium text-[#172B67]">
+                    ثبت‌نام و رزرو
+                </span>
             </div>
 
             <a href="./program-details.html?id=${encodeURIComponent(program.id)}"
-               class="rounded-xl border border-gray-200 px-4 py-2.5 font-pelak text-sm text-gray-600 transition hover:border-blue1 hover:text-blue1">
+               class="rounded-xl border border-[#C8D7F2] bg-white
+                      px-5 py-3 font-pelak text-sm text-[#172B67]
+                      shadow-[0_4px_14px_rgba(23,43,103,0.04)]
+                      transition-all hover:border-blue1 hover:bg-blue2">
                 بازگشت به جزئیات
             </a>
 
         </div>
 
         <div class="mb-10">
-            <span class="mb-3 inline-flex rounded-lg bg-blue2 px-4 py-2 font-pelak text-xs text-blue1">
+
+            <span class="mb-3 inline-flex rounded-lg
+                         border border-[#CAD8F5] bg-blue2
+                         px-4 py-2 font-pelak text-xs text-blue1">
                 ${programType}
             </span>
 
-            <h1 class="mb-3 font-pelak text-2xl font-bold text-gray-900 md:text-3xl">
+            <h1 class="mb-3 font-pelak text-2xl font-bold
+                       text-[#172B67] md:text-3xl">
                 ${actionText}
             </h1>
 
@@ -76,38 +94,51 @@ export function reservationForm(program) {
                 اطلاعات خود را وارد کنید تا درخواست شرکت در برنامه ثبت شود.
                 پیش از تأیید، مشخصات برنامه را بررسی کنید.
             </p>
+
         </div>
 
         <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-3">
 
             <section class="lg:col-span-2">
 
-                <form id="reservation-form"
-                      class="overflow-hidden rounded-2xl border border-gray-200 bg-white">
+                <form
+                    id="reservation-form"
+                    class="overflow-hidden rounded-[22px]
+                           border-2 border-[#D7E2F5] bg-white
+                           shadow-[0_10px_30px_rgba(23,43,103,0.06)]"
+                >
 
-                    <div class="border-b border-gray-100 p-6 md:p-8">
+                    <div class="border-b border-[#E2EAF6] p-6 md:p-8">
 
                         <div class="mb-7 flex items-center gap-3">
-                            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue2 font-pelak text-lg text-blue1">
+
+                            <div class="flex h-11 w-11 items-center
+                                        justify-center rounded-xl
+                                        border border-[#CAD8F5]
+                                        bg-blue2 font-pelak
+                                        text-lg font-semibold text-blue1">
                                 ۱
                             </div>
 
                             <div>
-                                <h2 class="font-pelak text-lg font-bold text-gray-900">
+                                <h2 class="font-pelak text-lg font-bold text-[#172B67]">
                                     اطلاعات ثبت‌نام‌کننده
                                 </h2>
 
-                                <p class="mt-1 font-estedad text-xs text-gray-400">
+                                <p class="mt-1 font-estedad text-xs text-gray-500">
                                     مشخصات خود را با دقت وارد کنید.
                                 </p>
                             </div>
+
                         </div>
 
                         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
 
                             <div>
-                                <label for="full-name"
-                                       class="mb-2 block font-pelak text-sm text-gray-700">
+                                <label
+                                    for="full-name"
+                                    class="mb-2 block font-pelak text-sm text-[#172B67]"
+                                >
                                     نام و نام خانوادگی
                                     <span class="text-red-500">*</span>
                                 </label>
@@ -120,13 +151,23 @@ export function reservationForm(program) {
                                     minlength="3"
                                     autocomplete="name"
                                     placeholder="نام و نام خانوادگی خود را وارد کنید"
-                                    class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3.5 font-estedad text-sm outline-none transition placeholder:text-gray-400 focus:border-blue1 focus:bg-white focus:ring-2 focus:ring-blue1/10"
+                                    class="w-full rounded-xl
+                                           border border-[#C8D7F2]
+                                           bg-[#F8FAFF] px-4 py-3.5
+                                           font-estedad text-sm outline-none
+                                           transition-all duration-200
+                                           placeholder:text-gray-400
+                                           hover:border-[#AFC4EB]
+                                           focus:border-blue1 focus:bg-white
+                                           focus:ring-2 focus:ring-blue1/10"
                                 >
                             </div>
 
                             <div>
-                                <label for="phone"
-                                       class="mb-2 block font-pelak text-sm text-gray-700">
+                                <label
+                                    for="phone"
+                                    class="mb-2 block font-pelak text-sm text-[#172B67]"
+                                >
                                     شماره تماس
                                     <span class="text-red-500">*</span>
                                 </label>
@@ -141,15 +182,26 @@ export function reservationForm(program) {
                                     pattern="09[0-9]{9}"
                                     maxlength="11"
                                     placeholder="09123456789"
-                                    class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3.5 font-estedad text-sm outline-none transition placeholder:text-gray-400 focus:border-blue1 focus:bg-white focus:ring-2 focus:ring-blue1/10"
+                                    class="w-full rounded-xl
+                                           border border-[#C8D7F2]
+                                           bg-[#F8FAFF] px-4 py-3.5
+                                           font-estedad text-sm outline-none
+                                           transition-all duration-200
+                                           placeholder:text-gray-400
+                                           hover:border-[#AFC4EB]
+                                           focus:border-blue1 focus:bg-white
+                                           focus:ring-2 focus:ring-blue1/10"
                                 >
                             </div>
 
                         </div>
 
                         <div class="mt-5">
-                            <label for="email"
-                                   class="mb-2 block font-pelak text-sm text-gray-700">
+
+                            <label
+                                for="email"
+                                class="mb-2 block font-pelak text-sm text-[#172B67]"
+                            >
                                 ایمیل
                                 <span class="text-gray-400">(اختیاری)</span>
                             </label>
@@ -160,32 +212,49 @@ export function reservationForm(program) {
                                 name="email"
                                 autocomplete="email"
                                 placeholder="example@email.com"
-                                class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3.5 font-estedad text-sm outline-none transition placeholder:text-gray-400 focus:border-blue1 focus:bg-white focus:ring-2 focus:ring-blue1/10"
+                                class="w-full rounded-xl
+                                       border border-[#C8D7F2]
+                                       bg-[#F8FAFF] px-4 py-3.5
+                                       font-estedad text-sm outline-none
+                                       transition-all duration-200
+                                       placeholder:text-gray-400
+                                       hover:border-[#AFC4EB]
+                                       focus:border-blue1 focus:bg-white
+                                       focus:ring-2 focus:ring-blue1/10"
                             >
+
                         </div>
 
                     </div>
 
-                    <div class="border-b border-gray-100 p-6 md:p-8">
+                    <div class="border-b border-[#E2EAF6] p-6 md:p-8">
 
                         <div class="mb-6 flex items-center gap-3">
-                            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue2 font-pelak text-lg text-blue1">
+
+                            <div class="flex h-11 w-11 items-center
+                                        justify-center rounded-xl
+                                        border border-[#CAD8F5]
+                                        bg-blue2 font-pelak
+                                        text-lg font-semibold text-blue1">
                                 ۲
                             </div>
 
                             <div>
-                                <h2 class="font-pelak text-lg font-bold text-gray-900">
+                                <h2 class="font-pelak text-lg font-bold text-[#172B67]">
                                     توضیحات تکمیلی
                                 </h2>
 
-                                <p class="mt-1 font-estedad text-xs text-gray-400">
+                                <p class="mt-1 font-estedad text-xs text-gray-500">
                                     در صورت نیاز، توضیحات خود را بنویسید.
                                 </p>
                             </div>
+
                         </div>
 
-                        <label for="description"
-                               class="mb-2 block font-pelak text-sm text-gray-700">
+                        <label
+                            for="description"
+                            class="mb-2 block font-pelak text-sm text-[#172B67]"
+                        >
                             پیام یا توضیحات
                             <span class="text-gray-400">(اختیاری)</span>
                         </label>
@@ -196,14 +265,26 @@ export function reservationForm(program) {
                             rows="4"
                             maxlength="500"
                             placeholder="اگر نکته‌ای درباره ثبت‌نام یا حضور در برنامه دارید، اینجا بنویسید..."
-                            class="w-full resize-y rounded-xl border border-gray-200 bg-gray-50 px-4 py-3.5 font-estedad text-sm leading-7 outline-none transition placeholder:text-gray-400 focus:border-blue1 focus:bg-white focus:ring-2 focus:ring-blue1/10"
+                            class="w-full resize-y rounded-xl
+                                   border border-[#C8D7F2]
+                                   bg-[#F8FAFF] px-4 py-3.5
+                                   font-estedad text-sm leading-7
+                                   outline-none transition-all duration-200
+                                   placeholder:text-gray-400
+                                   hover:border-[#AFC4EB]
+                                   focus:border-blue1 focus:bg-white
+                                   focus:ring-2 focus:ring-blue1/10"
                         ></textarea>
 
                     </div>
 
                     <div class="p-6 md:p-8">
 
-                        <label class="flex cursor-pointer items-start gap-3">
+                        <label
+                            class="flex cursor-pointer items-start gap-3
+                                   rounded-xl border border-[#D7E2F5]
+                                   bg-[#F8FAFF] p-4"
+                        >
                             <input
                                 type="checkbox"
                                 id="terms"
@@ -219,23 +300,38 @@ export function reservationForm(program) {
                         <button
                             type="submit"
                             id="reservation-submit"
-                            class="mt-7 flex w-full items-center justify-center gap-3 rounded-xl bg-blue1 px-6 py-4 font-pelak text-sm font-medium text-white transition hover:opacity-90 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+                            class="mt-7 flex min-h-[58px] w-full
+                                   items-center justify-center gap-3
+                                   rounded-xl border border-[#2148C5]
+                                   bg-blue1 px-6 py-4
+                                   font-pelak text-sm font-semibold text-white
+                                   shadow-[0_7px_20px_rgba(43,86,221,0.22)]
+                                   transition-all duration-200
+                                   hover:-translate-y-0.5
+                                   hover:bg-[#2148C5]
+                                   hover:shadow-[0_10px_26px_rgba(43,86,221,0.28)]
+                                   active:scale-[0.99]
+                                   disabled:cursor-not-allowed
+                                   disabled:opacity-60"
                         >
                             <span>${actionText}</span>
                             <span>←</span>
                         </button>
 
-                        <p class="mt-4 text-center font-estedad text-xs leading-6 text-gray-400">
+                        <p class="mt-4 text-center font-estedad
+                                  text-xs leading-6 text-gray-400">
                             پس از ثبت موفق، اطلاعات ثبت‌نام شما در حساب کاربری ذخیره خواهد شد.
                         </p>
 
                     </div>
 
-                    <div id="reservation-message"
-                         role="status"
-                         aria-live="polite"
-                         class="hidden border-t border-gray-100 px-6 py-5 font-estedad text-sm leading-7">
-                    </div>
+                    <div
+                        id="reservation-message"
+                        role="status"
+                        aria-live="polite"
+                        class="hidden border-t border-[#E2EAF6]
+                               px-6 py-5 font-estedad text-sm leading-7"
+                    ></div>
 
                 </form>
 
@@ -243,16 +339,21 @@ export function reservationForm(program) {
 
             <aside class="lg:sticky lg:top-8">
 
-                <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white">
+                <div class="overflow-hidden rounded-[22px]
+                            border-2 border-[#C6D5F0] bg-white
+                            shadow-[0_12px_35px_rgba(23,43,103,0.09)]">
 
-                    <div class="border-b border-gray-100 p-5">
-                        <h2 class="font-pelak text-lg font-bold text-gray-900">
+                    <div class="border-b border-[#DCE6F7]
+                                bg-[#F4F7FF] p-6">
+
+                        <h2 class="font-pelak text-lg font-bold text-[#172B67]">
                             خلاصه برنامه
                         </h2>
 
-                        <p class="mt-1 font-estedad text-xs text-gray-400">
+                        <p class="mt-1 font-estedad text-xs text-gray-500">
                             مشخصات برنامه انتخاب‌شده
                         </p>
+
                     </div>
 
                     ${
@@ -265,75 +366,105 @@ export function reservationForm(program) {
                                 >
                             `
                             : `
-                                <div class="flex h-40 items-center justify-center bg-gradient-to-br from-blue1 to-blue2 text-5xl text-white">
-                                    ✦
+                                <div class="flex h-40 items-center
+                                            justify-center bg-gradient-to-br
+                                            from-blue1 to-[#172B67]
+                                            text-white">
+
+                                    <svg
+                                        width="48"
+                                        height="48"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.5"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    >
+                                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>
+                                    </svg>
+
                                 </div>
                             `
                     }
 
-                    <div class="space-y-5 p-5">
+                    <div class="space-y-5 p-6">
 
                         <div>
-                            <span class="mb-2 inline-flex rounded-lg bg-blue2 px-3 py-1.5 font-pelak text-xs text-blue1">
+
+                            <span class="mb-3 inline-flex rounded-lg
+                                         border border-[#CAD8F5]
+                                         bg-blue2 px-3 py-1.5
+                                         font-pelak text-xs text-blue1">
                                 ${programType}
                             </span>
 
-                            <h3 class="font-pelak text-base font-bold leading-8 text-gray-900">
+                            <h3 class="font-pelak text-base font-bold
+                                       leading-8 text-[#172B67]">
                                 ${escapeHTML(program.title)}
                             </h3>
+
                         </div>
 
                         <div class="space-y-4">
 
-                            <div class="flex items-center justify-between gap-3">
-                                <span class="font-pelak text-xs text-gray-400">
+                            <div class="flex items-start justify-between gap-3">
+                                <span class="font-pelak text-xs text-gray-500">
                                     تاریخ شروع
                                 </span>
 
-                                <span class="font-pelak text-xs font-medium text-gray-700">
+                                <span class="font-pelak text-xs font-semibold
+                                             text-[#172B67]">
                                     ${formatDate(program.start_date)}
                                 </span>
                             </div>
 
-                            <div class="h-px bg-gray-100"></div>
+                            <div class="h-px bg-[#E2EAF6]"></div>
 
-                            <div class="flex items-center justify-between gap-3">
-                                <span class="font-pelak text-xs text-gray-400">
+                            <div class="flex items-start justify-between gap-3">
+                                <span class="font-pelak text-xs text-gray-500">
                                     ساعت شروع
                                 </span>
 
-                                <span class="font-pelak text-xs font-medium text-gray-700">
+                                <span class="font-pelak text-xs font-semibold
+                                             text-[#172B67]">
                                     ${escapeHTML(program.start_time || "مشخص نشده")}
                                 </span>
                             </div>
 
-                            <div class="h-px bg-gray-100"></div>
+                            <div class="h-px bg-[#E2EAF6]"></div>
 
-                            <div class="flex items-center justify-between gap-3">
-                                <span class="font-pelak text-xs text-gray-400">
+                            <div class="flex items-start justify-between gap-3">
+                                <span class="font-pelak text-xs text-gray-500">
                                     شیوه برگزاری
                                 </span>
 
-                                <span class="font-pelak text-xs font-medium text-gray-700">
+                                <span class="font-pelak text-xs font-semibold
+                                             text-[#172B67]">
                                     ${program.method === "online" ? "آنلاین" : "حضوری"}
                                 </span>
                             </div>
 
-                            <div class="h-px bg-gray-100"></div>
+                            <div class="h-px bg-[#E2EAF6]"></div>
 
-                            <div class="flex items-center justify-between gap-3">
-                                <span class="font-pelak text-xs text-gray-400">
+                            <div class="flex items-start justify-between gap-3">
+                                <span class="font-pelak text-xs text-gray-500">
                                     محل برگزاری
                                 </span>
 
-                                <span class="max-w-[60%] text-left font-pelak text-xs font-medium text-gray-700">
+                                <span class="max-w-[60%] break-words text-left
+                                             font-pelak text-xs font-semibold
+                                             leading-6 text-[#172B67]">
                                     ${escapeHTML(program.location || "مشخص نشده")}
                                 </span>
                             </div>
 
                         </div>
 
-                        <div class="rounded-xl bg-blue2 p-4">
+                        <div class="rounded-xl border border-[#C8D7F2]
+                                    bg-blue2 p-5">
+
                             <span class="mb-2 block font-pelak text-xs text-gray-500">
                                 هزینه شرکت در برنامه
                             </span>
@@ -341,15 +472,20 @@ export function reservationForm(program) {
                             <span class="font-pelak text-xl font-bold text-blue1">
                                 ${escapeHTML(formatPrice(program.price))}
                             </span>
+
                         </div>
 
-                        <div class="flex items-start gap-3 rounded-xl border border-gray-100 p-4">
+                        <div class="flex items-start gap-3 rounded-xl
+                                    border border-[#D7E2F5]
+                                    bg-[#FAFBFF] p-4">
+
                             <span class="text-lg text-blue1">ⓘ</span>
 
                             <p class="font-estedad text-xs leading-7 text-gray-500">
                                 اطلاعات این بخش از مشخصات برنامه دریافت شده است.
                                 پیش از تأیید نهایی، آن‌ها را بررسی کنید.
                             </p>
+
                         </div>
 
                     </div>
@@ -444,11 +580,15 @@ export function initReservationForm({ onSuccess } = {}) {
         };
 
         submitButton.disabled = true;
+
         submitButton.innerHTML = `
             <span>در حال ثبت درخواست...</span>
         `;
 
         message.className = "hidden";
+
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 15000);
 
         try {
             const response = await fetch(
@@ -459,7 +599,8 @@ export function initReservationForm({ onSuccess } = {}) {
                         "Content-Type": "application/json",
                         "Authorization": `Token ${token}`
                     },
-                    body: JSON.stringify(payload)
+                    body: JSON.stringify(payload),
+                    signal: controller.signal
                 }
             );
 
@@ -488,15 +629,20 @@ export function initReservationForm({ onSuccess } = {}) {
             }
 
         } catch (error) {
-            showMessage(
-                error.message ||
-                "ارتباط با سرور برقرار نشد. دوباره تلاش کنید."
-            );
+            const errorMessage = error.name === "AbortError"
+                ? "زمان پاسخ‌گویی سرور به پایان رسید. وضعیت ثبت‌نام خود را بررسی کنید و سپس دوباره تلاش کنید."
+                : error.message ||
+                  "ارتباط با سرور برقرار نشد. دوباره تلاش کنید.";
+
+            showMessage(errorMessage);
 
             submitButton.disabled = false;
             submitButton.innerHTML = originalButtonHTML;
 
             console.error("Registration error:", error);
+
+        } finally {
+            clearTimeout(timeoutId);
         }
     });
 }
