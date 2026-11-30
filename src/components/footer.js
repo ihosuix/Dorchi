@@ -119,13 +119,6 @@ export function footer() {
                             </a>
                         </li>
 
-                        <li>
-                            <a href="/src/pages/contact.html"
-                               class="hover:text-blue1 transition-colors">
-                                ارسال پیام
-                            </a>
-                        </li>
-
                     </ul>
 
                 </div>
