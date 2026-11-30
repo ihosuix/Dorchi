@@ -19,13 +19,13 @@ export function footer() {
                         <span class="w-2 h-2 rounded-full bg-[#FFD220]"></span>
                     </a>
 
-                    <p class="mt-6 max-w-sm font-estedad text-sm leading-9 text-gray-600">
+                    <p class="mt-6 max-w-sm font-estedad font-medium text-sm leading-9 text-gray-700">
                         دورچی بستری برای معرفی دوره‌ها و رویدادهای آموزشی،
                         ثبت‌نام در برنامه‌ها و ارتباط میان شرکت‌کنندگان و برگزارکنندگان است.
                     </p>
 
                     <a href="/src/pages/courses.html"
-                       class="inline-flex items-center gap-3 mt-7 font-estedad text-sm font-bold text-blue1 hover:text-[#172B67] transition-colors">
+                       class="inline-flex items-center gap-3 mt-7 font-estedad font-bold text-sm text-blue1 hover:text-[#172B67] transition-colors">
                         مشاهده دوره‌ها و رویدادها
                         <span class="text-lg">←</span>
                     </a>
@@ -40,7 +40,7 @@ export function footer() {
                         دورچی
                     </h3>
 
-                    <ul class="flex flex-col gap-5 font-estedad text-sm text-gray-600">
+                    <ul class="flex flex-col gap-5 font-estedad font-medium text-sm text-gray-700">
 
                         <li>
                             <a href="/index.html"
@@ -75,7 +75,7 @@ export function footer() {
                         دسترسی به خدمات
                     </h3>
 
-                    <ul class="flex flex-col gap-5 font-estedad text-sm text-gray-600">
+                    <ul class="flex flex-col gap-5 font-estedad font-medium text-sm text-gray-700">
 
                         <li>
                             <a href="/src/pages/courses.html"
@@ -92,7 +92,7 @@ export function footer() {
                         </li>
 
                         <li>
-                            <a href="/src/pages/login.html"
+                            <a href="/src/pages/auth.html"
                                class="hover:text-blue1 transition-colors">
                                 ورود به حساب کاربری
                             </a>
@@ -110,7 +110,7 @@ export function footer() {
                         راهنما و پشتیبانی
                     </h3>
 
-                    <ul class="flex flex-col gap-5 font-estedad text-sm text-gray-600">
+                    <ul class="flex flex-col gap-5 font-estedad font-medium text-sm text-gray-700">
 
                         <li>
                             <a href="/src/pages/contact.html"
@@ -134,7 +134,7 @@ export function footer() {
                         نمادها و مجوزها
                     </h3>
 
-                    <p class="mt-2 font-estedad text-xs text-gray-500">
+                    <p class="mt-2 font-estedad font-medium text-xs text-gray-600">
                         مجوزها و نشان‌های اعتبار دورچی
                     </p>
                 </div>
@@ -143,14 +143,14 @@ export function footer() {
 
                     <div class="w-[90px] h-[95px] rounded-xl bg-white border border-[#E5EAF3] flex items-center justify-center p-2">
                         <!-- کد رسمی نماد را اینجا قرار بده -->
-                        <span class="font-estedad text-[11px] text-gray-400 text-center leading-6">
+                        <span class="font-estedad font-medium text-[11px] text-gray-500 text-center leading-6">
                             نماد اعتماد
                         </span>
                     </div>
 
                     <div class="w-[90px] h-[95px] rounded-xl bg-white border border-[#E5EAF3] flex items-center justify-center p-2">
                         <!-- کد نماد دوم -->
-                        <span class="font-estedad text-[11px] text-gray-400 text-center leading-6">
+                        <span class="font-estedad font-medium text-[11px] text-gray-500 text-center leading-6">
                             نماد و مجوز
                         </span>
                     </div>
@@ -165,16 +165,16 @@ export function footer() {
 
                 <div class="flex flex-col md:flex-row items-center justify-between gap-4">
 
-                    <p class="font-estedad text-xs text-gray-500">
+                    <p class="font-estedad font-medium text-xs text-gray-600">
                         طراحی و توسعه: نگار حق‌دوست
                     </p>
 
-                    <p class="font-estedad text-xs text-gray-500 text-center">
+                    <p class="font-estedad font-medium text-xs text-gray-600 text-center">
                         تمامی حقوق مادی و معنوی این وب‌سایت متعلق به دورچی است.
                     </p>
 
                     <a href="#header"
-                       class="font-estedad text-xs text-gray-500 hover:text-blue1 transition-colors">
+                       class="font-estedad font-semibold text-xs text-gray-600 hover:text-blue1 transition-colors">
                         بازگشت به بالا ↑
                     </a>
 
