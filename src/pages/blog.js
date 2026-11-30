@@ -310,7 +310,7 @@ function renderPage() {
                     <div class="lg:col-span-4">
 
                         <div
-                            class="rounded-2xl border border-blue1/10
+                            class="rounded-2xl border border-blue1/30
                             bg-white p-6"
                         >
 

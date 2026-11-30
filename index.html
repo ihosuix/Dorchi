@@ -1,5 +1,6 @@
+
 <!doctype html>
-<html lang="Fa" dir="rtl">
+<html lang="fa" dir="rtl">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -7,88 +8,241 @@
     <link rel="stylesheet" href="src/style.css">
     <title>دورچی | صفحه اصلی</title>
   </head>
-  <body>
+  <body class="dorchi-home-page">
 
     <div id="header"></div>
 
     <main class="mt-20 site-container page-entrance">
 
-      <!-- baner -->
-      <section>
-        <div class="relative">
-         <img src="/public/pic/baner.png" alt="baner" class="w-full">
-         <a href="#" class="absolute block h-20 w-[180px] right-12 top-2/3"></a>
+      <!-- banner -->
+      <section data-reveal>
+        <div class="relative hero-banner">
+          <img
+            src="/public/pic/baner.png"
+            alt="banner"
+            class="w-full"
+          >
+          <a
+            href="#"
+            class="absolute block h-20 w-[180px] right-12 top-2/3"
+          ></a>
         </div>
       </section>
 
       <!-- icon -->
-       <div class="flex flex-row justify-between px-36 mt-32">
+      <div class="flex flex-row justify-between px-36 mt-32 feature-grid">
 
-        <div class="flex flex-col gap-y-8">
-          <img src="/public/pic/icongraphy1.png" alt="icon" class="h-64">
+        <div class="flex flex-col gap-y-8 feature-card" data-reveal>
+          <img
+            src="/public/pic/icongraphy1.png"
+            alt="icon"
+            class="h-64 feature-icon"
+          >
           <div class="flex flex-col gap-y-2 items-center">
-            <h2 class="font-pelak font-bold text-2xl">انعطاف در مدیریت</h2>
-            <p class="font-estedad font-normal text-xs text-center leading-6">پنل برگزارکنندگان با انعطاف پذیری بالا و ساده‌ترین  <br>حالت ممکن طراحی شده</p>
+            <h2 class="font-pelak font-bold text-2xl">
+              انعطاف در مدیریت
+            </h2>
+            <p class="font-estedad font-normal text-xs text-center leading-6">
+              پنل برگزارکنندگان با انعطاف پذیری بالا و ساده‌ترین
+              <br>
+              حالت ممکن طراحی شده
+            </p>
           </div>
         </div>
 
-        <div class="flex flex-col gap-y-8">
-          <img src="/public/pic/icongraphy2.png" alt="icon" class="h-64">
+        <div class="flex flex-col gap-y-8 feature-card" data-reveal>
+          <img
+            src="/public/pic/icongraphy2.png"
+            alt="icon"
+            class="h-64 feature-icon"
+          >
           <div class="flex flex-col gap-y-2 items-center">
-            <h2 class="font-pelak font-bold text-2xl">خدمات کاربردی</h2>
-            <p class="font-estedad font-normal text-xs text-center leading-6">ما خدمات متنوع و کاربردی برای کاربران و <br> برگزارکنندگان در نظر گرفته ایم</p>
+            <h2 class="font-pelak font-bold text-2xl">
+              خدمات کاربردی
+            </h2>
+            <p class="font-estedad font-normal text-xs text-center leading-6">
+              ما خدمات متنوع و کاربردی برای کاربران و
+              <br>
+              برگزارکنندگان در نظر گرفته ایم
+            </p>
           </div>
         </div>
 
-        <div class="flex flex-col gap-y-8">
-          <img src="/public/pic/icongraphy3.png" alt="icon" class="h-64">
+        <div class="flex flex-col gap-y-8 feature-card" data-reveal>
+          <img
+            src="/public/pic/icongraphy3.png"
+            alt="icon"
+            class="h-64 feature-icon"
+          >
           <div class="flex flex-col gap-y-2 items-center">
-            <h2 class="font-pelak font-bold text-2xl">تنوع دوره ها</h2>
-            <p class="font-estedad font-normal text-xs text-center leading-6">در دورچی از دوره ها و رویداد های فنی گرفته تا <br>هنری و علمی رو پیدا میکنی</p>
+            <h2 class="font-pelak font-bold text-2xl">
+              تنوع دوره ها
+            </h2>
+            <p class="font-estedad font-normal text-xs text-center leading-6">
+              در دورچی از دوره ها و رویداد های فنی گرفته تا
+              <br>
+              هنری و علمی رو پیدا میکنی
+            </p>
           </div>
-        </div>
-        
-       </div>
-
-       <!-- section search & card -->
-       <section class="flex flex-col px-36 mt-20 gap-y-12">
-
-        <div class=" flex flex-col gap-y-8">
-        <div class="flex flex-row justify-between items-center">
-
-          <div class=" flex flex-col gap-y-1">
-            <p class="font-estedad font-medium text[16px]">جستجو کنید و پیدا کنید</p>
-            <h2 class="font-pelak font-bold text-[32px]">جستجو در رویدادها</h2>
-            <span class="border-blue1 border-4 w-12 rounded-full"></span>
-          </div>
-          
-          <div class="flex flex-row gap-x-2">
-            <button class="bg-blue1 font-pelak font-semibold text-xs text-white rounded-2xl w-[130px] h-14"><a href="#">جدیدترین</a></button>
-            <button class="bg-white font-pelak font-semibold text-xs rounded-2xl w-[130px] h-14"><a href="#">محبوب ترین</a></button>
-          </div>
-
-        </div>
-
-
-        <div class="flex flex-row items-center border border-gray-300 rounded-2xl px-4 py-3">
-          <input class="flex-1 font-pelak font-medium text-xs outline-none bg-transparent" type="text" placeholder="بنویسید و پیدا کنید..">
-          <button class="shrink-0"><img class="w-5 h-5" src="/public/pic/search-icon.svg" alt="iconsearch"></button>
         </div>
 
       </div>
 
-      <div id="eventcard"></div>
-      
+      <!-- section search & card -->
+      <section class="flex flex-col px-36 mt-20 gap-y-12 search-section">
+
+        <div class="flex flex-col gap-y-8">
+
+          <div class="flex flex-row justify-between items-center">
+
+            <div class="flex flex-col gap-y-1" data-reveal>
+              <p class="font-estedad font-medium text-[16px]">
+                جستجو کنید و پیدا کنید
+              </p>
+              <h2 class="font-pelak font-bold text-[32px]">
+                جستجو در رویدادها
+              </h2>
+              <span class="border-blue1 border-4 w-12 rounded-full"></span>
+            </div>
+
+            <div class="flex flex-row gap-x-2 search-tabs">
+              <button class="bg-blue1 font-pelak font-semibold text-xs text-white rounded-2xl w-[130px] h-14">
+                <a href="#">جدیدترین</a>
+              </button>
+
+              <button class="bg-white font-pelak font-semibold text-xs rounded-2xl w-[130px] h-14">
+                <a href="#">محبوب ترین</a>
+              </button>
+            </div>
+
+          </div>
+
+          <div class="flex flex-row items-center border border-gray-300 rounded-2xl px-4 py-3 search-box">
+            <input
+              class="flex-1 font-pelak font-medium text-xs outline-none bg-transparent"
+              type="text"
+              placeholder="بنویسید و پیدا کنید.."
+            >
+            <button class="shrink-0">
+              <img
+                class="w-5 h-5"
+                src="/public/pic/search-icon.svg"
+                alt="iconsearch"
+              >
+            </button>
+          </div>
+
+        </div>
+
+        <div id="eventcard"></div>
+
       </section>
 
       <div id="blogcard"></div>
-       
+
+      <!-- Home Testimonials Section -->
+
+<section id="home-testimonials" class="mt-32 mb-24 px-5 md:px-16" data-reveal>
+
+    <div class="text-center mb-12">
+
+        <p class="font-estedad text-blue1 text-sm mb-3">
+            تجربه کاربران ما
+        </p>
+
+        <h2 class="font-pelak font-bold text-3xl">
+            کاربران درباره دورچی چه می‌گویند؟
+        </h2>
+
+        <p class="font-estedad text-gray-500 text-sm mt-4">
+            نگاهی به تجربه استفاده از امکانات و خدمات دورچی
+        </p>
+
+        <div class="bg-blue1 w-14 h-1 rounded-full mx-auto mt-5"></div>
+
+    </div>
+
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+
+
+        <!-- Comment Card 1 -->
+
+        <article class="testimonial-card">
+
+            <div class="testimonial-stars">★★★★★</div>
+
+            <p class="testimonial-text">
+                پیدا کردن دوره‌های مورد علاقه‌ام با دورچی خیلی راحت‌تر شده.
+                دسته‌بندی دوره‌ها باعث می‌شه سریع‌تر به چیزی که می‌خوام برسم.
+            </p>
+
+            <div class="testimonial-user">
+                <div class="testimonial-avatar">ن</div>
+
+                <div>
+                    <h3>نگین محمدی</h3>
+                    <span>کاربر دورچی</span>
+                </div>
+            </div>
+
+        </article>
+
+
+        <!-- Comment Card 2 -->
+
+        <article class="testimonial-card">
+
+            <div class="testimonial-stars">★★★★★</div>
+
+            <p class="testimonial-text">
+                طراحی ساده و دسترسی راحت به اطلاعات رویدادها باعث شده
+                تجربه خوبی از استفاده از این سامانه داشته باشم.
+            </p>
+
+            <div class="testimonial-user">
+                <div class="testimonial-avatar">م</div>
+
+                <div>
+                    <h3>مریم رضایی</h3>
+                    <span>کاربر دورچی</span>
+                </div>
+            </div>
+
+        </article>
+
+
+        <!-- Comment Card 3 -->
+
+        <article class="testimonial-card">
+
+            <div class="testimonial-stars">★★★★★</div>
+
+            <p class="testimonial-text">
+                تنوع دوره‌ها و امکان مشاهده اطلاعات رویدادها در یک محیط
+                باعث شده انتخاب دوره مناسب برام ساده‌تر بشه.
+            </p>
+
+            <div class="testimonial-user">
+                <div class="testimonial-avatar">س</div>
+
+                <div>
+                    <h3>سارا احمدی</h3>
+                    <span>کاربر دورچی</span>
+                </div>
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
 
     </main>
 
     <div id="footer"></div>
 
-      
     <script type="module" src="/src/main.js"></script>
+
   </body>
 </html>

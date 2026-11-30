@@ -49,7 +49,6 @@ function blogCard(article, index) {
                 class="relative flex min-h-[250px] flex-col
                 justify-between overflow-hidden p-7
                 ${getCoverClasses(article.cover)}
-                ${isFeatured ? "lg:min-h-[290px]" : ""}
                 text-white"
                 aria-label="مطالعه ${article.title}"
             >

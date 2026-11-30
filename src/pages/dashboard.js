@@ -219,6 +219,10 @@ function openDashboardPage(page, updateUrl = true) {
     content.innerHTML = pages[page]();
 
     // مقداردهی اولیه سکشن‌ها
+    if (page === "dashboard") {
+        initOverview();
+    }
+
     if (page === "myCourses") {
         initMyCourses();
     }

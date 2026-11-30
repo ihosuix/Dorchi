@@ -107,3 +107,373 @@
         animation: none;
     }
 }
+
+
+/* ==============================
+   Scroll Reveal Animations
+================================ */
+
+html.reveal-enabled [data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+        opacity 750ms ease,
+        transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.reveal-enabled [data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    html.reveal-enabled [data-reveal],
+    html.reveal-enabled [data-reveal].is-visible {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+
+/* Home Feature Cards Hover Animation */
+
+.feature-card {
+    cursor: default;
+    transition: transform 400ms ease;
+}
+
+.feature-icon {
+    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+}
+
+.feature-card:hover .feature-icon {
+    transform: translateY(-10px) scale(1.06);
+}
+
+.feature-card h2 {
+    transition: color 300ms ease;
+}
+
+.feature-card:hover h2 {
+    color: #2b56dd;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .feature-card,
+    .feature-icon,
+    .feature-card h2 {
+        transition: none;
+    }
+}
+
+/* Event Card Animation */
+
+#eventcard > div {
+    transition:
+        transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 450ms ease;
+}
+
+#eventcard > div:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 35px rgba(43, 86, 221, 0.13);
+}
+
+/* Timer Badge */
+
+#eventcard > div > div:first-of-type > span {
+    transition: transform 350ms ease;
+}
+
+#eventcard > div:hover > div:first-of-type > span {
+    transform: scale(1.04);
+}
+
+/* Event Buttons */
+
+#eventcard button {
+    transition:
+        transform 300ms ease,
+        box-shadow 300ms ease,
+        background-color 300ms ease;
+}
+
+#eventcard button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(255, 210, 32, 0.3);
+}
+
+#eventcard button:active {
+    transform: scale(0.96);
+}
+
+/* Event Details Link */
+
+#eventcard > div > div:last-child > a {
+    transition:
+        color 300ms ease,
+        transform 300ms ease;
+}
+
+#eventcard > div > div:last-child > a:hover {
+    color: #2B56DD;
+    transform: translateY(-3px);
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+    #eventcard > div,
+    #eventcard button,
+    #eventcard a,
+    #eventcard > div > div:first-of-type > span {
+        transition: none;
+    }
+}
+
+/* Home Blog Cards Animation */
+
+#blogcard article.group {
+    transition:
+        transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 450ms ease,
+        border-color 350ms ease;
+}
+
+#blogcard article.group:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(23, 74, 126, 0.13);
+    border-color: rgba(23, 74, 126, 0.25);
+}
+
+/* Colored Cover */
+
+#blogcard article.group > a:first-child {
+    transition: filter 450ms ease;
+}
+
+#blogcard article.group:hover > a:first-child {
+    filter: brightness(1.08);
+}
+
+/* Decorative Circles */
+
+#blogcard article.group > a:first-child > div:first-child,
+#blogcard article.group > a:first-child > div:nth-child(2) {
+    transition:
+        transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 500ms ease;
+}
+
+#blogcard article.group:hover > a:first-child > div:first-child {
+    transform: translate(12px, 8px) scale(1.12);
+}
+
+#blogcard article.group:hover > a:first-child > div:nth-child(2) {
+    transform: translate(7px, 5px) scale(1.15);
+}
+
+/* Book Icon */
+
+#blogcard article.group > a:first-child svg {
+    transition: transform 450ms ease;
+}
+
+#blogcard article.group:hover > a:first-child svg {
+    transform: translateY(-5px) rotate(-8deg);
+}
+
+/* Article Link */
+
+#blogcard article.group > div:last-child a {
+    transition:
+        color 300ms ease,
+        gap 300ms ease;
+}
+
+#blogcard article.group > div:last-child a:hover {
+    color: #174a7e;
+    gap: 12px;
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+    #blogcard article.group,
+    #blogcard article.group * {
+        transition: none !important;
+    }
+}
+
+/* =================================
+   Home Testimonials Section
+================================= */
+
+#home-testimonials {
+    position: relative;
+    padding-top: 55px;
+    padding-bottom: 55px;
+    border-radius: 32px;
+    background-color: #EFF3FF;
+    overflow: hidden;
+}
+
+/* Section Heading */
+
+#home-testimonials h2 {
+    color: #174a7e;
+    line-height: 1.8;
+}
+
+#home-testimonials > div:first-child > p {
+    font-family: Estedad, sans-serif;
+}
+
+/* Decorative Line */
+
+#home-testimonials > div:first-child > div {
+    background-color: #FFD220;
+}
+
+/* Testimonial Cards */
+
+#home-testimonials .testimonial-card {
+    position: relative;
+    padding: 28px 25px;
+    background-color: #ffffff;
+    border: 1px solid rgba(43, 86, 221, 0.10);
+    border-radius: 24px;
+    box-shadow: 0 8px 25px rgba(43, 86, 221, 0.05);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    min-height: 260px;
+
+    transition:
+        transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 450ms ease,
+        border-color 350ms ease;
+}
+
+/* Card Hover */
+
+#home-testimonials .testimonial-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 18px 35px rgba(43, 86, 221, 0.12);
+    border-color: rgba(43, 86, 221, 0.25);
+}
+
+/* Stars */
+
+#home-testimonials .testimonial-stars {
+    color: #FFD220;
+    font-size: 25px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+/* Comment Text */
+
+#home-testimonials .testimonial-text {
+    font-family: Estedad, sans-serif;
+    font-size: 14px;
+    line-height: 2.2;
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+/* User Information */
+
+#home-testimonials .testimonial-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid #EFF3FF;
+    padding-top: 18px;
+}
+
+/* Avatar */
+
+#home-testimonials .testimonial-avatar {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    border-radius: 50%;
+    background-color: #EFF3FF;
+    color: #2B56DD;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-family: Pelak, sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+
+    transition:
+        background-color 350ms ease,
+        color 350ms ease,
+        transform 350ms ease;
+}
+
+/* Avatar Hover */
+
+#home-testimonials .testimonial-card:hover .testimonial-avatar {
+    background-color: #2B56DD;
+    color: #ffffff;
+    transform: scale(1.08);
+}
+
+/* User Name */
+
+#home-testimonials .testimonial-user h3 {
+    font-family: Pelak, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #174a7e;
+    margin-bottom: 4px;
+}
+
+/* User Role */
+
+#home-testimonials .testimonial-user span {
+    font-family: Estedad, sans-serif;
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+/* Responsive */
+
+@media (max-width: 767px) {
+    #home-testimonials {
+        padding: 40px 18px;
+        border-radius: 24px;
+    }
+
+    #home-testimonials .testimonial-card {
+        min-height: 230px;
+    }
+
+    #home-testimonials h2 {
+        font-size: 23px;
+    }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+    #home-testimonials .testimonial-card,
+    #home-testimonials .testimonial-avatar {
+        transition: none;
+    }
+}
+
+
