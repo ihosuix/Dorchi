@@ -526,88 +526,85 @@ function renderPage() {
         </section>
 
 
-        <!-- Organizer Services -->
-        <section id="organizers" class="py-20 md:py-24">
+       <!-- Organizer Services -->
+<section id="organizers" class="py-20 md:py-24">
 
-            <div class="site-container px-5 xl:px-0">
+    <div class="site-container px-5 xl:px-0">
+
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+
+            <!-- Intro -->
+            <div class="lg:col-span-4">
+
+                <p class="mb-4 font-pelak text-sm text-blue1">
+                    خدمات برگزارکنندگان
+                </p>
+
+                <h2
+                    class="font-pelak text-2xl font-semibold
+                    leading-[1.8] md:text-3xl"
+                >
+                    برنامه‌هات رو
+                    <span class="text-blue1">ساده‌تر</span>
+                    مدیریت کن
+                </h2>
+
+                <p
+                    class="mt-5 font-estedad text-sm
+                    leading-9 text-gray-500"
+                >
+                    برای ایجاد و مدیریت دوره‌ها و رویدادها،
+                    ابزارهای موردنیاز برگزارکنندگان
+                    در داشبورد دورچی قرار گرفته.
+                </p>
 
                 <div
-                    class="grid grid-cols-1 gap-10
-                    lg:grid-cols-12 lg:gap-14"
+                    class="mt-9 rounded-2xl
+                    border border-blue1/10 bg-blue2 p-6"
                 >
 
-                    <!-- Intro -->
-                    <div class="lg:col-span-4">
-
-                        <p class="mb-4 font-pelak text-sm text-blue1">
-                            خدمات برگزارکنندگان
-                        </p>
-
-                        <h2
-                            class="font-pelak text-2xl font-semibold
-                            leading-[1.8] md:text-3xl"
-                        >
-                            برنامه‌هات رو
-                            <span class="text-blue1">ساده‌تر</span>
-                            مدیریت کن
-                        </h2>
-
-                        <p
-                            class="mt-5 font-estedad text-sm
-                            leading-9 text-gray-500"
-                        >
-                            برای ایجاد و مدیریت دوره‌ها و رویدادها،
-                            ابزارهای موردنیاز برگزارکنندگان
-                            در داشبورد دورچی قرار گرفته.
-                        </p>
-
-                        <div
-                            class="mt-9 rounded-2xl
-                            border border-blue1/10 bg-blue2 p-6"
-                        >
-
-                            <div
-                                class="mb-5 flex h-12 w-12 items-center
-                                justify-center rounded-xl bg-white
-                                text-blue1"
-                            >
-                                ${icons.shield}
-                            </div>
-
-                            <h3
-                                class="font-pelak text-sm
-                                font-semibold text-gray-900"
-                            >
-                                چطور برگزارکننده بشم؟
-                            </h3>
-
-                            <p
-                                class="mt-3 font-estedad text-sm
-                                leading-8 text-gray-600"
-                            >
-                                بعد از ایجاد حساب کاربری، از بخش
-                                درخواست تغییر حساب در داشبورد اقدام کن.
-                                امکانات برگزارکننده پس از تأیید فعال می‌شن.
-                            </p>
-
-                        </div>
-
+                    <div
+                        class="mb-5 flex h-12 w-12 items-center
+                        justify-center rounded-xl bg-white
+                        text-blue1"
+                    >
+                        ${icons.shield}
                     </div>
 
-                    <!-- Organizer Features -->
-                    <div class="lg:col-span-8">
+                    <h3
+                        class="font-pelak text-sm
+                        font-semibold text-gray-900"
+                    >
+                        چطور برگزارکننده بشم؟
+                    </h3>
 
-                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                            ${organizerServices.map(organizerServiceCard).join("")}
-                        </div>
-
-                    </div>
+                    <p
+                        class="mt-3 font-estedad text-sm
+                        leading-8 text-gray-600"
+                    >
+                        بعد از ایجاد حساب کاربری، از بخش
+                        درخواست تغییر حساب در داشبورد اقدام کن.
+                        امکانات برگزارکننده پس از تأیید فعال می‌شن.
+                    </p>
 
                 </div>
 
             </div>
 
-        </section>
+            <!-- Organizer Features -->
+            <div class="lg:col-span-8 flex items-center">
+
+                <div class="grid w-full grid-cols-1 gap-4 sm:grid-cols-2">
+                    ${organizerServices.map(organizerServiceCard).join("")}
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
 
 
         <!-- Getting Started -->
