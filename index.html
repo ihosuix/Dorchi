@@ -89,54 +89,75 @@
       </div>
 
       <!-- section search & card -->
-      <section class="flex flex-col px-36 mt-20 gap-y-12 search-section">
+<section class="flex flex-col px-36 mt-20 gap-y-12 search-section">
 
-        <div class="flex flex-col gap-y-8">
+  <div class="flex flex-col gap-y-8">
 
-          <div class="flex flex-row justify-between items-center">
+    <div class="flex flex-row justify-between items-center">
 
-            <div class="flex flex-col gap-y-1" data-reveal>
-              <p class="font-estedad font-medium text-[16px]">
-                جستجو کنید و پیدا کنید
-              </p>
-              <h2 class="font-pelak font-bold text-[32px]">
-                جستجو در رویدادها
-              </h2>
-              <span class="border-blue1 border-4 w-12 rounded-full"></span>
-            </div>
+      <div class="flex flex-col gap-y-1" data-reveal>
+        <p class="font-estedad font-medium text-[16px]">
+          جستجو کنید و پیدا کنید
+        </p>
 
-            <div class="flex flex-row gap-x-2 search-tabs">
-              <button class="bg-blue1 font-pelak font-semibold text-xs text-white rounded-2xl w-[130px] h-14">
-                <a href="#">جدیدترین</a>
-              </button>
+        <h2 class="font-pelak font-bold text-[32px]">
+          جستجو در دوره‌ها و رویدادها
+        </h2>
 
-              <button class="bg-white font-pelak font-semibold text-xs rounded-2xl w-[130px] h-14">
-                <a href="#">محبوب ترین</a>
-              </button>
-            </div>
+        <span class="border-blue1 border-4 w-12 rounded-full"></span>
+      </div>
 
-          </div>
+      <div class="flex flex-row gap-x-2 search-tabs">
 
-          <div class="flex flex-row items-center border border-gray-300 rounded-2xl px-4 py-3 search-box">
-            <input
-              class="flex-1 font-pelak font-medium text-xs outline-none bg-transparent"
-              type="text"
-              placeholder="بنویسید و پیدا کنید.."
-            >
-            <button class="shrink-0">
-              <img
-                class="w-5 h-5"
-                src="/public/pic/search-icon.svg"
-                alt="iconsearch"
-              >
-            </button>
-          </div>
+        <button
+          id="courses-tab"
+          type="button"
+          data-type="course"
+          class="bg-blue1 font-pelak font-semibold text-xs text-white rounded-2xl w-[130px] h-14"
+        >
+          دوره‌ها
+        </button>
 
-        </div>
+        <button
+          id="events-tab"
+          type="button"
+          data-type="event"
+          class="bg-white font-pelak font-semibold text-xs rounded-2xl w-[130px] h-14"
+        >
+          رویدادها
+        </button>
 
-        <div id="eventcard"></div>
+      </div>
 
-      </section>
+    </div>
+
+    <div class="flex flex-row items-center border border-gray-300 rounded-2xl px-4 py-3 search-box">
+
+      <input
+        id="program-search"
+        class="flex-1 font-pelak font-medium text-xs outline-none bg-transparent"
+        type="text"
+        placeholder="بنویسید و پیدا کنید..."
+      >
+
+      <button id="program-search-button" type="button" class="shrink-0">
+        <img
+          class="w-5 h-5"
+          src="/public/pic/search-icon.svg"
+          alt="جستجو"
+        >
+      </button>
+
+    </div>
+
+  </div>
+
+ <div
+  id="eventcard"
+  class="flex flex-col gap-y-6 max-h-[440px] overflow-y-auto pr-2"
+></div>
+
+</section>
 
       <div id="blogcard"></div>
 

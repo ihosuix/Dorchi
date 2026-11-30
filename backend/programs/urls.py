@@ -33,7 +33,6 @@ from .views import (
     AdminProgramEditDecisionView,
 
     OrganizerProgramRegistrationsView,
-
 )
 
 
@@ -155,41 +154,37 @@ urlpatterns = [
     # Program Edit Requests
     # ==========================================
 
-    # ارسال درخواست ویرایش توسط برگزارکننده
     path(
         '<int:program_id>/edit-request/',
         ProgramEditRequestCreateView.as_view(),
         name='program-edit-request-create'
     ),
 
-    # مشاهده درخواست‌های ویرایش برگزارکننده
     path(
         'edit-requests/my/',
         MyProgramEditRequestsView.as_view(),
         name='my-program-edit-requests'
     ),
 
-    # مشاهده درخواست‌های ویرایش توسط مدیر
     path(
         'edit-requests/admin/',
         AdminProgramEditRequestListView.as_view(),
         name='admin-program-edit-requests'
     ),
 
-    # تأیید یا رد درخواست ویرایش توسط مدیر
     path(
         'edit-requests/admin/<int:pk>/decision/',
         AdminProgramEditDecisionView.as_view(),
         name='admin-program-edit-decision'
     ),
 
+    # ==========================================
+    # Organizer Program Registrations
+    # ==========================================
 
-    # ثبت‌نام‌کنندگان یک برنامه برای برگزارکننده
     path(
-      '<int:program_id>/registrations/',
-      OrganizerProgramRegistrationsView.as_view(),
-      name='organizer-program-registrations'
+        '<int:program_id>/registrations/',
+        OrganizerProgramRegistrationsView.as_view(),
+        name='organizer-program-registrations'
     ),
-
-
 ]

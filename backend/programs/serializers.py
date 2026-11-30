@@ -234,7 +234,6 @@ class ProgramEditRequestCreateSerializer(serializers.Serializer):
                 'دوره یا رویداد موردنظر مشخص نشده است.'
             )
 
-        # Validate submitted fields using the original program serializer.
         program_serializer = ProgramSerializer(
             program,
             data=changes,
@@ -246,7 +245,6 @@ class ProgramEditRequestCreateSerializer(serializers.Serializer):
 
         validated_changes = program_serializer.validated_data
 
-        # Build proposed program values.
         proposed = {
             'start_date': program.start_date,
             'end_date': program.end_date,
@@ -263,7 +261,6 @@ class ProgramEditRequestCreateSerializer(serializers.Serializer):
         registration_end = proposed['registration_end']
         capacity = proposed['capacity']
 
-        # Validate program dates.
         if end_date is not None and end_date < start_date:
             raise serializers.ValidationError(
                 'تاریخ پایان نمی‌تواند قبل از تاریخ شروع باشد.'
@@ -279,7 +276,6 @@ class ProgramEditRequestCreateSerializer(serializers.Serializer):
                 'مهلت ثبت‌نام نمی‌تواند بعد از تاریخ شروع برنامه باشد.'
             )
 
-        # Validate capacity against active registrations.
         registered_count = ProgramRegistration.objects.filter(
             program=program,
             status='registered'
@@ -290,7 +286,6 @@ class ProgramEditRequestCreateSerializer(serializers.Serializer):
                 f'ظرفیت نمی‌تواند کمتر از {registered_count} ثبت‌نام فعال باشد.'
             )
 
-        # Normalize validated values for JSON storage.
         normalized_changes = {}
 
         for field, value in validated_changes.items():

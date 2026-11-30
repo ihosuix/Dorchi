@@ -81,6 +81,7 @@ class AdminCategoryDetailView(generics.RetrieveUpdateDestroyAPIView):
 # Programs
 # ==========================================
 
+
 class ProgramListView(generics.ListAPIView):
     serializer_class = ProgramSerializer
     permission_classes = [AllowAny]
@@ -89,8 +90,18 @@ class ProgramListView(generics.ListAPIView):
         queryset = Program.objects.filter(
             status='approved'
         ).select_related(
-            'category'
+            'category',
+            'organizer'
         ).order_by('-created_at')
+
+        program_type = self.request.query_params.get(
+            'type', ''
+        ).strip()
+
+        if program_type in ['course', 'event']:
+            queryset = queryset.filter(
+                type=program_type
+            )
 
         search = self.request.query_params.get(
             'search', ''
