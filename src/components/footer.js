@@ -16,7 +16,6 @@ export function footer() {
                         <span class="font-pelak font-bold text-3xl text-blue1">
                             دورچی
                         </span>
-                        <span class="w-2 h-2 rounded-full bg-[#FFD220]"></span>
                     </a>
 
                     <p class="mt-6 max-w-sm font-estedad font-medium text-sm leading-9 text-gray-700">
