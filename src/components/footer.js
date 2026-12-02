@@ -127,7 +127,7 @@ export function footer() {
 
 
             <!-- Trust section -->
-            <div class="border-t border-[#E5EAF3] py-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div class="border-t border-gray-300 py-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
 
                 <div>
                     <h3 class="font-pelak font-bold text-sm text-[#172B67]">

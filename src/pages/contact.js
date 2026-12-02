@@ -54,28 +54,35 @@ contactPage.innerHTML = `
     </section>
 
 
-    <!-- Contact Main -->
-    <section class="site-container px-5 xl:px-0 py-16 md:py-24">
+    
+<!-- Contact Main -->
+<section class="site-container px-5 xl:px-0 py-16 md:py-24">
 
-        <!-- Main Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
 
-            <!-- Contact Information -->
-            <aside class="lg:col-span-4">
+        <!-- Contact Information Box -->
+        <aside class="lg:col-span-4">
 
-                <h2 class="font-pelak text-xl text-gray-900 mb-3">
-                    اطلاعات تماس
-                </h2>
+            <div class="h-full rounded-2xl bg-[#F4F7FD] border border-[#E5ECFA] p-7 md:p-8">
 
-                <p class="font-estedad text-sm text-gray-500 leading-8 mb-7">
-                    برای ارتباط مستقیم با تیم دورچی از اطلاعات زیر استفاده کن.
-                </p>
+                <div class="mb-7">
+                    <span class="inline-block w-9 h-1 bg-blue1 rounded-full mb-4"></span>
 
-                <div class="border-t border-gray-300">
+                    <h2 class="font-pelak text-xl text-[#172B67] mb-3">
+                        اطلاعات تماس
+                    </h2>
 
+                    <p class="font-estedad text-sm text-gray-600 leading-8">
+                        برای ارتباط مستقیم با تیم دورچی از اطلاعات زیر استفاده کن.
+                    </p>
+                </div>
+
+                <div class="flex flex-col">
+
+                    <!-- Email -->
                     <a
                         href="mailto:info@dorchi.ir"
-                        class="group flex items-center justify-between gap-4 py-6 border-b border-gray-300"
+                        class="group flex items-center justify-between gap-4 py-6 border-b border-[#DCE5F5]"
                     >
                         <div>
                             <p class="font-estedad text-sm text-gray-500 mb-2">
@@ -93,10 +100,10 @@ contactPage.innerHTML = `
                         <span class="text-blue1 text-lg">←</span>
                     </a>
 
-
+                    <!-- Phone -->
                     <a
-                        href="tel:09123456789"
-                        class="group flex items-center justify-between gap-4 py-6 border-b border-gray-300"
+                        href="tel:09902041753"
+                        class="group flex items-center justify-between gap-4 py-6 border-b border-[#DCE5F5]"
                     >
                         <div>
                             <p class="font-estedad text-sm text-gray-500 mb-2">
@@ -114,8 +121,8 @@ contactPage.innerHTML = `
                         <span class="text-blue1 text-lg">←</span>
                     </a>
 
-
-                    <div class="py-6 border-b border-gray-300">
+                    <!-- Address -->
+                    <div class="py-6">
                         <p class="font-estedad text-sm text-gray-500 mb-2">
                             نشانی
                         </p>
@@ -127,9 +134,8 @@ contactPage.innerHTML = `
 
                 </div>
 
-
                 <!-- Support -->
-                <div class="mt-9 rounded-xl bg-[#F4F7FD] border border-blue1/15 p-6">
+                <div class="mt-5 rounded-xl bg-white border border-[#E5ECFA] p-5">
 
                     <p class="font-pelak text-base text-[#172B67]">
                         نیاز به راهنمایی داری؟
@@ -150,19 +156,25 @@ contactPage.innerHTML = `
 
                 </div>
 
-            </aside>
+            </div>
+
+        </aside>
 
 
-            <!-- Contact Form -->
-            <div class="lg:col-span-8">
+        <!-- Contact Form Box -->
+        <div class="lg:col-span-8">
+
+            <div class="rounded-2xl bg-[#F8FAFE] border border-[#E8EDF7] p-7 md:p-10">
 
                 <div class="mb-8">
+
+                    <span class="inline-block w-9 h-1 bg-blue1 rounded-full mb-4"></span>
 
                     <p class="font-estedad text-sm text-blue1 mb-3">
                         ارسال درخواست
                     </p>
 
-                    <h2 class="font-pelak text-xl md:text-2xl text-gray-900">
+                    <h2 class="font-pelak text-xl md:text-2xl text-[#172B67]">
                         پیام خودت رو برای ما بنویس
                     </h2>
 
@@ -193,7 +205,7 @@ contactPage.innerHTML = `
                                 type="text"
                                 autocomplete="name"
                                 placeholder="نام خود را وارد کنید"
-                                class="w-full h-12 px-4 rounded-lg border border-gray-300 bg-white outline-none focus:border-blue1 focus:ring-2 focus:ring-blue1/10 font-estedad text-sm transition-all"
+                                class="w-full h-12 px-4 rounded-lg border border-gray-200 bg-white outline-none focus:border-blue1 focus:ring-2 focus:ring-blue1/10 font-estedad text-sm transition-all"
                             >
 
                             <p class="contact-error text-red-500 text-xs mt-2 hidden"></p>
@@ -215,7 +227,7 @@ contactPage.innerHTML = `
                                 type="email"
                                 autocomplete="email"
                                 placeholder="example@email.com"
-                                class="w-full h-12 px-4 rounded-lg border border-gray-300 bg-white outline-none focus:border-blue1 focus:ring-2 focus:ring-blue1/10 font-estedad text-sm transition-all"
+                                class="w-full h-12 px-4 rounded-lg border border-gray-200 bg-white outline-none focus:border-blue1 focus:ring-2 focus:ring-blue1/10 font-estedad text-sm transition-all"
                             >
 
                             <p class="contact-error text-red-500 text-xs mt-2 hidden"></p>
@@ -238,7 +250,7 @@ contactPage.innerHTML = `
                         <select
                             id="contact-subject"
                             name="subject"
-                            class="w-full h-12 px-4 rounded-lg border border-gray-300 bg-white outline-none focus:border-blue1 focus:ring-2 focus:ring-blue1/10 font-estedad text-sm text-gray-700 transition-all"
+                            class="w-full h-12 px-4 rounded-lg border border-gray-200 bg-white outline-none focus:border-blue1 focus:ring-2 focus:ring-blue1/10 font-estedad text-sm text-gray-700 transition-all"
                         >
                             <option value="">موضوع درخواست را انتخاب کن</option>
                             <option value="راهنمایی و پشتیبانی">راهنمایی و پشتیبانی</option>
@@ -270,7 +282,7 @@ contactPage.innerHTML = `
                             name="message"
                             rows="7"
                             placeholder="جزئیات درخواست یا سوال خود را بنویس..."
-                            class="w-full p-4 rounded-lg border border-gray-300 bg-white outline-none focus:border-blue1 focus:ring-2 focus:ring-blue1/10 font-estedad text-sm resize-y transition-all"
+                            class="w-full p-4 rounded-lg border border-gray-200 bg-white outline-none focus:border-blue1 focus:ring-2 focus:ring-blue1/10 font-estedad text-sm resize-y transition-all"
                         ></textarea>
 
                         <div class="flex items-center justify-between mt-2">
@@ -315,58 +327,59 @@ contactPage.innerHTML = `
 
         </div>
 
-
-        <!-- Independent Working Hours & Social Media -->
-        <div class="mt-14 pt-8 border-t border-gray-200 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-8">
-
-            <!-- Working Hours -->
-            <div class="max-w-md">
-
-                <p class="font-pelak text-sm text-gray-900 mb-3">
-                    ساعات پاسخ‌گویی
-                </p>
-
-                <p class="font-estedad text-sm text-gray-500 leading-8">
-                    زمان پاسخ‌گویی تیم دورچی از طریق راه‌های ارتباطی اعلام‌شده قابل پیگیری است.
-                </p>
-
-            </div>
+    </div>
 
 
-            <!-- Social Media -->
-            <div>
+    <!-- Working Hours & Social Media -->
+    <div class="mt-14 pt-8 border-t border-gray-200 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-8">
 
-                <p class="font-pelak text-sm text-gray-900 mb-4">
-                    دورچی در شبکه‌های اجتماعی
-                </p>
+        <div class="max-w-md">
 
-                <div class="flex flex-wrap gap-2">
+            <p class="font-pelak text-sm text-gray-900 mb-3">
+                ساعات پاسخ‌گویی
+            </p>
 
-                    <a
-                        href="https://instagram.com/YOUR_INSTAGRAM"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 font-estedad text-sm hover:border-blue1 hover:text-blue1 transition-colors"
-                    >
-                        اینستاگرام
-                    </a>
+            <p class="font-estedad text-sm text-gray-500 leading-8">
+                زمان پاسخ‌گویی تیم دورچی از طریق راه‌های ارتباطی اعلام‌شده قابل پیگیری است.
+            </p>
 
-                    <a
-                        href="https://t.me/YOUR_TELEGRAM"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 font-estedad text-sm hover:border-blue1 hover:text-blue1 transition-colors"
-                    >
-                        تلگرام
-                    </a>
+        </div>
 
-                </div>
+
+        <div>
+
+            <p class="font-pelak text-sm text-gray-900 mb-4">
+                دورچی در شبکه‌های اجتماعی
+            </p>
+
+            <div class="flex flex-wrap gap-2">
+
+                <a
+                    href="https://instagram.com/YOUR_INSTAGRAM"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 font-estedad text-sm hover:border-blue1 hover:text-blue1 transition-colors"
+                >
+                    اینستاگرام
+                </a>
+
+                <a
+                    href="https://t.me/YOUR_TELEGRAM"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 font-estedad text-sm hover:border-blue1 hover:text-blue1 transition-colors"
+                >
+                    تلگرام
+                </a>
 
             </div>
 
         </div>
 
-    </section>
+    </div>
+
+</section>
+
 
 
     <!-- FAQ -->
