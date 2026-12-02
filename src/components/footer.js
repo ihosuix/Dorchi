@@ -160,7 +160,7 @@ export function footer() {
 
 
             <!-- Bottom -->
-            <div class="border-t border-[#E5EAF3] py-6">
+            <div class="border-t border-gray-300 py-6">
 
                 <div class="flex flex-col md:flex-row items-center justify-between gap-4">
 
