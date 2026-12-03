@@ -34,7 +34,7 @@ export function header() {
                     <a
                         id="login-button"
                         href="${isLoggedIn ? "/src/pages/dashboard.html" : "/src/pages/auth.html"}"
-                        class="flex h-14 w-[130px] items-center justify-center font-pelak font-semibold text-xs border border-gray-400 rounded-2xl ${isLoggedIn ? "hidden" : ""}">
+                        class="flex h-14 w-[130px] items-center justify-center font-pelak font-semibold text-xs !text-black bg-yellow rounded-2xl hover:brightness-95 transition-all duration-300 ${isLoggedIn ? "hidden" : ""}">
                         ورود کاربران
                     </a>
 

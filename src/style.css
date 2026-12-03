@@ -477,3 +477,68 @@ html.reveal-enabled [data-reveal].is-visible {
 }
 
 
+/* =========================================
+   Dorchi - Unified Course & Event Hover
+========================================= */
+
+/* کارت‌های دوره و رویداد */
+
+#program-list > article,
+#eventcard > div {
+    border: 1px solid rgba(43, 86, 221, 0.10);
+
+    transition:
+        transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 450ms ease,
+        border-color 350ms ease;
+}
+
+/* افکت هنگام رفتن موس روی کارت */
+
+#program-list > article:hover,
+#eventcard > div:hover {
+    transform: translateY(-7px);
+
+    border-color: rgba(43, 86, 221, 0.28);
+
+    box-shadow:
+        0 18px 35px rgba(43, 86, 221, 0.11),
+        0 5px 12px rgba(23, 43, 103, 0.04);
+}
+
+/* دکمه‌های کارت‌ها */
+
+#program-list .program-details-btn,
+#eventcard > div a {
+    transition:
+        transform 350ms ease,
+        box-shadow 350ms ease;
+}
+
+/* برجسته شدن دکمه هنگام Hover کارت */
+
+#program-list > article:hover .program-details-btn,
+#eventcard > div:hover a:last-child {
+    transform: translateY(-2px);
+
+    box-shadow: 0 7px 16px rgba(43, 86, 221, 0.18);
+}
+
+/* واکنش هنگام کلیک */
+
+#program-list .program-details-btn:active,
+#eventcard > div a:active {
+    transform: scale(0.97);
+}
+
+/* جلوگیری از انیمیشن برای کاربران حساس به حرکت */
+
+@media (prefers-reduced-motion: reduce) {
+    #program-list > article,
+    #eventcard > div,
+    #program-list .program-details-btn,
+    #eventcard > div a {
+        transition: none;
+    }
+}
+
